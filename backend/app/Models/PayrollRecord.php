@@ -15,6 +15,8 @@ class PayrollRecord extends Model
         'year',
         'payment_type',
         'base_salary',
+        'actual_working_days',
+        'prorated_salary',
         'task_earnings',
         'commission_earnings',
         'advances',

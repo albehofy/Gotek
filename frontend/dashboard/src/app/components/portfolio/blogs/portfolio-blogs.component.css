@@ -25,7 +25,7 @@
 
 .header-title i {
   font-size: 2rem;
-  color: var(--violet, #6366f1);
+  color: var(--violet, #2caaa0);
 }
 
 .header-title h2 {
@@ -71,7 +71,7 @@
 }
 
 .btn-primary {
-  background: var(--violet, #6366f1);
+  background: var(--violet, #2caaa0);
   color: white;
 }
 
@@ -219,8 +219,8 @@
 }
 
 .btn-action.edit:hover {
-  background: var(--violet-light, #e0e7ff);
-  color: var(--violet, #6366f1);
+  background: var(--violet-light, #ccfbf1);
+  color: var(--violet, #2caaa0);
 }
 
 .btn-action.delete:hover {
@@ -232,7 +232,7 @@
 .drawer-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(5, 5, 16, 0.75);
+  background: rgba(6, 10, 13, 0.75);
   backdrop-filter: blur(8px);
   z-index: 10000;
 }
@@ -325,8 +325,8 @@ input, textarea {
 
 input:focus, textarea:focus {
   outline: none;
-  border-color: var(--violet, #6366f1);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  border-color: var(--violet, #2caaa0);
+  box-shadow: 0 0 0 3px rgba(44, 170, 160, 0.15);
 }
 
 input[dir="ltr"], textarea[dir="ltr"] {
@@ -344,13 +344,13 @@ input[dir="ltr"], textarea[dir="ltr"] {
 }
 
 .upload-area:hover {
-  border-color: var(--violet, #6366f1);
-  background: var(--violet-light, #e0e7ff);
+  border-color: var(--violet, #2caaa0);
+  background: var(--violet-light, #ccfbf1);
 }
 
 .upload-area i {
   font-size: 2.5rem;
-  color: var(--violet, #6366f1);
+  color: var(--violet, #2caaa0);
   margin-bottom: 12px;
 }
 

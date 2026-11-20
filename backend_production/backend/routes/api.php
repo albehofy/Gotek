@@ -159,7 +159,13 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/partner-splits', [FinanceController::class, 'getPartnerProfitSplitReport']);
         Route::get('/fixed-assets', [FinanceController::class, 'getFixedAssets']);
         Route::post('/fixed-assets', [FinanceController::class, 'storeFixedAsset']);
+        Route::get('/partners', [FinanceController::class, 'getPartners']);
+        Route::post('/partners', [FinanceController::class, 'storePartner']);
+        Route::put('/partners/{id}', [FinanceController::class, 'updatePartner']);
+        Route::delete('/partners/{id}', [FinanceController::class, 'deletePartner']);
+        Route::get('/employee-salary-cap', [FinanceController::class, 'getEmployeeSalaryCap']);
         Route::get('/payroll', [FinanceController::class, 'getPayrollSummary']);
+        Route::post('/payroll/working-days', [FinanceController::class, 'updatePayrollWorkingDays']);
     });
 
     // Contact Hub (Messages & Inquiries - strictly super_admin and admin)

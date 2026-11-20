@@ -156,22 +156,22 @@ import { ToastService } from '../../../services/toast.service';
     }
 
     .header-title i {
-      color: #6366f1;
+      color: #2caaa0;
     }
 
     .badge-count {
       font-size: 0.7rem;
-      background: rgba(99, 102, 241, 0.2);
-      color: #818cf8;
+      background: rgba(44, 170, 160, 0.2);
+      color: #5eead4;
       padding: 2px 8px;
       border-radius: 8px;
-      border: 1px solid rgba(99, 102, 241, 0.3);
+      border: 1px solid rgba(44, 170, 160, 0.3);
     }
 
     .btn-sound-toggle {
-      background: rgba(99, 102, 241, 0.12);
-      border: 1px solid rgba(99, 102, 241, 0.28);
-      color: var(--violet-light, #a5b4fc);
+      background: rgba(44, 170, 160, 0.12);
+      border: 1px solid rgba(44, 170, 160, 0.28);
+      color: var(--violet-light, #5eead4);
       width: 28px;
       height: 28px;
       border-radius: 8px;
@@ -184,9 +184,9 @@ import { ToastService } from '../../../services/toast.service';
     }
 
     .btn-sound-toggle:hover {
-      background: var(--violet, #6366f1);
+      background: var(--violet, #2caaa0);
       color: #ffffff;
-      border-color: var(--violet, #6366f1);
+      border-color: var(--violet, #2caaa0);
     }
 
     .btn-sound-toggle.is-muted {
@@ -237,7 +237,7 @@ import { ToastService } from '../../../services/toast.service';
     }
 
     .notification-item.unread {
-      background: rgba(99, 102, 241, 0.08);
+      background: rgba(44, 170, 160, 0.08);
     }
 
     .notification-item.unread::before {
@@ -247,7 +247,7 @@ import { ToastService } from '../../../services/toast.service';
       top: 0;
       bottom: 0;
       width: 3px;
-      background: #6366f1;
+      background: #2caaa0;
     }
 
     .notif-icon {
@@ -263,7 +263,7 @@ import { ToastService } from '../../../services/toast.service';
       color: var(--text-2);
     }
 
-    .notif-icon.assignment { background: rgba(99, 102, 241, 0.15); color: #818cf8; }
+    .notif-icon.assignment { background: rgba(44, 170, 160, 0.15); color: #5eead4; }
     .notif-icon.mention { background: rgba(14, 165, 233, 0.15); color: #38bdf8; }
     .notif-icon.status_change { background: rgba(16, 185, 129, 0.15); color: #34d399; }
     .notif-icon.client_note { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
@@ -330,6 +330,31 @@ import { ToastService } from '../../../services/toast.service';
       margin-bottom: 8px;
       color: var(--text-3);
     }
+
+    :host-context(body.light-theme) .notification-dropdown {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.14);
+    }
+    :host-context(body.light-theme) .notification-header {
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    :host-context(body.light-theme) .header-title {
+      color: #0f172a;
+    }
+    :host-context(body.light-theme) .notification-item {
+      border-bottom: 1px solid #f1f5f9;
+    }
+    :host-context(body.light-theme) .notification-item:hover {
+      background: #f8fafc;
+    }
+    :host-context(body.light-theme) .notification-item.unread {
+      background: rgba(44, 170, 160, 0.06);
+    }
+    :host-context(body.light-theme) .notification-message {
+      color: #1e293b;
+    }
   `]
 })
 export class NotificationCenterComponent implements OnInit, OnDestroy {
@@ -357,8 +382,10 @@ export class NotificationCenterComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.loadNotifications();
     this.pollInterval = setInterval(() => {
-      this.loadNotifications();
-    }, 5000);
+      if (typeof document === 'undefined' || !document.hidden) {
+        this.loadNotifications();
+      }
+    }, 30000);
   }
 
   ngOnDestroy(): void {

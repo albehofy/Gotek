@@ -53,4 +53,9 @@ class LedgerEntry extends Model
     {
         return $this->belongsTo(User::class, 'created_by');
     }
+
+    public function clientPayment()
+    {
+        return $this->hasOne(ClientPayment::class, 'ledger_entry_id');
+    }
 }

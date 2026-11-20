@@ -26,6 +26,7 @@ class User extends Authenticatable
         'payment_type',
         'base_salary',
         'commission_rate',
+        'opening_balance',
     ];
 
     protected $hidden = [
@@ -42,6 +43,7 @@ class User extends Authenticatable
             'is_vip' => 'boolean',
             'base_salary' => 'decimal:2',
             'commission_rate' => 'decimal:2',
+            'opening_balance' => 'decimal:2',
         ];
     }
 

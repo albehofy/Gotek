@@ -190,6 +190,7 @@ class UserController extends Controller
             'payment_type' => 'nullable|in:task_based,salary_based,percentage_based,hybrid',
             'base_salary' => 'nullable|numeric|min:0',
             'commission_rate' => 'nullable|numeric|min:0',
+            'opening_balance' => 'nullable|numeric',
         ]);
 
         $roleModel = Role::where('slug', $validated['role'])->first();
@@ -249,6 +250,7 @@ class UserController extends Controller
             'payment_type' => $validated['payment_type'] ?? 'salary_based',
             'base_salary' => $validated['base_salary'] ?? 0,
             'commission_rate' => $validated['commission_rate'] ?? 0,
+            'opening_balance' => $validated['opening_balance'] ?? 0,
         ]);
 
         // Multi-role checkboxes assignment
@@ -300,6 +302,7 @@ class UserController extends Controller
             'payment_type' => 'nullable|in:task_based,salary_based,percentage_based,hybrid',
             'base_salary' => 'nullable|numeric|min:0',
             'commission_rate' => 'nullable|numeric|min:0',
+            'opening_balance' => 'nullable|numeric',
         ]);
 
         $newRank = $this->getRoleRank($validated['role']);
@@ -341,6 +344,7 @@ class UserController extends Controller
             'payment_type' => array_key_exists('payment_type', $validated) ? ($validated['payment_type'] ?? 'salary_based') : $user->payment_type,
             'base_salary' => array_key_exists('base_salary', $validated) ? ($validated['base_salary'] ?? 0) : $user->base_salary,
             'commission_rate' => array_key_exists('commission_rate', $validated) ? ($validated['commission_rate'] ?? 0) : $user->commission_rate,
+            'opening_balance' => array_key_exists('opening_balance', $validated) ? ($validated['opening_balance'] ?? 0) : ($user->opening_balance ?? 0),
         ];
 
         if (array_key_exists('is_hold', $validated)) {
@@ -534,7 +538,9 @@ class UserController extends Controller
             ->sum('client_price');
         $totalBilled += $standaloneTasksBilled;
 
-        $remainingBalance = max(0, $totalBilled - $totalPaid);
+        $openingBalance = (float) ($client->opening_balance ?? 0);
+        $remainingBalance = round($openingBalance + $totalBilled - $totalPaid, 2);
+        $balanceStatus = $remainingBalance < 0 ? 'credit' : ($remainingBalance > 0 ? 'due' : 'settled');
 
         // Categorize deals by execution phase
         $requiredDeals = $deals->filter(function($d) {
@@ -567,9 +573,11 @@ class UserController extends Controller
             'data' => [
                 'client' => $client,
                 'stats' => [
+                    'opening_balance' => $openingBalance,
                     'total_billed' => $totalBilled,
                     'total_paid' => $totalPaid,
                     'remaining_balance' => $remainingBalance,
+                    'balance_status' => $balanceStatus,
                     'deals_count' => $deals->count(),
                     'tasks_count' => $tasks->count(),
                     'completed_tasks_count' => $tasks->whereIn('status', ['done', 'approved', 'completed'])->count()

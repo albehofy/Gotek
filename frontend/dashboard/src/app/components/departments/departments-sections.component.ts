@@ -377,16 +377,16 @@ import { ConfirmService } from '../../services/confirm.service';
     /* Header */
     .module-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; gap: 16px; flex-wrap: wrap; }
     .header-title-wrapper { display: flex; align-items: center; gap: 14px; }
-    .header-icon-box { width: 48px; height: 48px; border-radius: 8px; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3); flex-shrink: 0; }
+    .header-icon-box { width: 48px; height: 48px; border-radius: 8px; background: linear-gradient(135deg, #2caaa0, #8b5cf6); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; box-shadow: 0 8px 20px rgba(44, 170, 160, 0.3); flex-shrink: 0; }
     .module-header h2 { font-size: 1.45rem; font-weight: 800; color: var(--text); margin: 0; letter-spacing: -0.3px; }
     .subtitle { color: var(--text-2); font-size: 0.86rem; margin-top: 3px; }
     .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-    .btn-glass-purple { background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.25); color: var(--text); padding: 10px 18px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s ease; font-family: inherit; }
-    .btn-glass-purple:hover { background: rgba(99, 102, 241, 0.2); border-color: rgba(99, 102, 241, 0.4); transform: translateY(-1px); }
+    .btn-glass-purple { background: rgba(44, 170, 160, 0.1); border: 1px solid rgba(44, 170, 160, 0.25); color: var(--text); padding: 10px 18px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s ease; font-family: inherit; }
+    .btn-glass-purple:hover { background: rgba(44, 170, 160, 0.2); border-color: rgba(44, 170, 160, 0.4); transform: translateY(-1px); }
 
-    .btn-primary-gradient { background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); border: none; color: #ffffff; padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35); transition: all 0.25s ease; font-family: inherit; }
-    .btn-primary-gradient:hover { box-shadow: 0 8px 24px rgba(99, 102, 241, 0.5); transform: translateY(-2px); }
+    .btn-primary-gradient { background: linear-gradient(135deg, #2caaa0 0%, #1a756e 100%); border: none; color: #ffffff; padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 16px rgba(44, 170, 160, 0.35); transition: all 0.25s ease; font-family: inherit; }
+    .btn-primary-gradient:hover { box-shadow: 0 8px 24px rgba(44, 170, 160, 0.5); transform: translateY(-2px); }
 
     /* Grid */
     .depts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
@@ -396,7 +396,7 @@ import { ConfirmService } from '../../services/confirm.service';
     .dept-card:hover { border-color: var(--border-v); box-shadow: var(--shadow-lg); transform: translateY(-3px); }
 
     .card-accent-bar { height: 4px; width: 100%; }
-    .accent-0 { background: linear-gradient(90deg, #6366f1, #8b5cf6); }
+    .accent-0 { background: linear-gradient(90deg, #2caaa0, #8b5cf6); }
     .accent-1 { background: linear-gradient(90deg, #06b6d4, #3b82f6); }
     .accent-2 { background: linear-gradient(90deg, #ec4899, #f43f5e); }
     .accent-3 { background: linear-gradient(90deg, #10b981, #06b6d4); }
@@ -406,7 +406,7 @@ import { ConfirmService } from '../../services/confirm.service';
     /* Header Row */
     .dept-header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
     .dept-title-box { display: flex; align-items: center; gap: 10px; }
-    .dept-icon-badge { width: 36px; height: 36px; border-radius: 8px; background: rgba(99, 102, 241, 0.1); color: var(--violet-light); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .dept-icon-badge { width: 36px; height: 36px; border-radius: 8px; background: rgba(44, 170, 160, 0.1); color: var(--violet-light); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
     .dept-header-row h3 { color: var(--text); font-size: 1.15rem; font-weight: 800; margin: 0; line-height: 1.3; }
     .partner-pill { font-size: 0.7rem; background: rgba(245, 158, 11, 0.12); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); padding: 4px 10px; border-radius: 8px; font-weight: 700; white-space: nowrap; }
 
@@ -414,9 +414,9 @@ import { ConfirmService } from '../../services/confirm.service';
 
     /* Manager Widget */
     .manager-widget { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); padding: 10px 14px; border-radius: 8px; display: flex; align-items: center; gap: 12px; transition: background 0.2s; }
-    .manager-widget.assigned { background: rgba(99, 102, 241, 0.05); border-color: rgba(99, 102, 241, 0.18); }
+    .manager-widget.assigned { background: rgba(44, 170, 160, 0.05); border-color: rgba(44, 170, 160, 0.18); }
 
-    .mgr-avatar { width: 34px; height: 34px; border-radius: 8px; background: rgba(99, 102, 241, 0.12); color: var(--violet-light); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0; }
+    .mgr-avatar { width: 34px; height: 34px; border-radius: 8px; background: rgba(44, 170, 160, 0.12); color: var(--violet-light); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0; }
     .mgr-details { display: flex; flex-direction: column; flex: 1; }
     .mgr-label { font-size: 0.7rem; color: var(--text-3); font-weight: 600; }
     .mgr-name { font-size: 0.88rem; font-weight: 800; color: var(--text); }
@@ -424,25 +424,25 @@ import { ConfirmService } from '../../services/confirm.service';
     .mgr-empty:hover { color: var(--violet-light); text-decoration: underline; }
 
     .btn-mgr-edit { background: transparent; border: none; color: var(--text-3); cursor: pointer; padding: 6px; border-radius: 6px; transition: all 0.2s; }
-    .btn-mgr-edit:hover { color: var(--violet-light); background: rgba(99, 102, 241, 0.1); }
+    .btn-mgr-edit:hover { color: var(--violet-light); background: rgba(44, 170, 160, 0.1); }
 
     /* Section Box */
     .section-box { background: rgba(0, 0, 0, 0.15); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
     .section-box-header { display: flex; justify-content: space-between; align-items: center; }
     .section-title { font-size: 0.78rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 6px; }
 
-    .btn-box-action { background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.2); color: var(--violet-light); padding: 3px 10px; border-radius: 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: inherit; }
-    .btn-box-action:hover { background: rgba(99, 102, 241, 0.2); color: #ffffff; }
+    .btn-box-action { background: rgba(44, 170, 160, 0.1); border: 1px solid rgba(44, 170, 160, 0.2); color: var(--violet-light); padding: 3px 10px; border-radius: 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+    .btn-box-action:hover { background: rgba(44, 170, 160, 0.2); color: #ffffff; }
 
     .chips-flex { display: flex; gap: 6px; flex-wrap: wrap; }
-    .emp-chip { background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.2); padding: 4px 10px; border-radius: 8px; display: flex; align-items: center; gap: 6px; }
+    .emp-chip { background: rgba(44, 170, 160, 0.1); border: 1px solid rgba(44, 170, 160, 0.2); padding: 4px 10px; border-radius: 8px; display: flex; align-items: center; gap: 6px; }
     .emp-initial { width: 18px; height: 18px; border-radius: 50%; background: var(--violet); color: #ffffff; font-size: 0.65rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
     .emp-name { font-size: 0.76rem; font-weight: 600; color: var(--text); }
 
     .sub-chip-wrapper { display: inline-flex; }
     .sub-chip { 
-      background: rgba(99, 102, 241, 0.08); 
-      border: 1px solid rgba(99, 102, 241, 0.2); 
+      background: rgba(44, 170, 160, 0.08); 
+      border: 1px solid rgba(44, 170, 160, 0.2); 
       padding: 5px 12px; 
       border-radius: 8px; 
       font-size: 0.78rem; 
@@ -454,8 +454,8 @@ import { ConfirmService } from '../../services/confirm.service';
       transition: all 0.2s ease;
     }
     .sub-chip:hover {
-      background: rgba(99, 102, 241, 0.18);
-      border-color: rgba(99, 102, 241, 0.45);
+      background: rgba(44, 170, 160, 0.18);
+      border-color: rgba(44, 170, 160, 0.45);
       color: #ffffff;
     }
     .sub-chip-actions {
@@ -481,8 +481,8 @@ import { ConfirmService } from '../../services/confirm.service';
       transition: all 0.2s ease;
     }
     .sub-action-btn.edit:hover {
-      background: rgba(99, 102, 241, 0.35);
-      color: #a5b4fc;
+      background: rgba(44, 170, 160, 0.35);
+      color: #5eead4;
     }
     .sub-action-btn.delete:hover {
       background: rgba(244, 63, 94, 0.35);
@@ -493,7 +493,7 @@ import { ConfirmService } from '../../services/confirm.service';
     /* Footer Actions */
     .card-footer-actions { display: flex; gap: 10px; margin-top: 4px; padding-top: 14px; border-top: 1px solid var(--border); }
     .btn-action { padding: 9px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; border: 1px solid transparent; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s; font-family: inherit; }
-    .btn-action.edit { flex: 1; background: rgba(99, 102, 241, 0.1); color: var(--violet-light); border-color: rgba(99, 102, 241, 0.25); }
+    .btn-action.edit { flex: 1; background: rgba(44, 170, 160, 0.1); color: var(--violet-light); border-color: rgba(44, 170, 160, 0.25); }
     .btn-action.edit:hover { background: var(--violet); color: #ffffff; border-color: var(--violet); }
     .btn-action.delete { background: rgba(244, 63, 94, 0.1); color: #fda4af; border-color: rgba(244, 63, 94, 0.25); padding: 9px 12px; }
     .btn-action.delete:hover { background: var(--rose); color: #ffffff; border-color: var(--rose); }
@@ -505,8 +505,8 @@ import { ConfirmService } from '../../services/confirm.service';
     .required { color: var(--rose-light); }
 
     .partner-toggle-card {
-      background: rgba(99, 102, 241, 0.04);
-      border: 1px solid rgba(99, 102, 241, 0.2);
+      background: rgba(44, 170, 160, 0.04);
+      border: 1px solid rgba(44, 170, 160, 0.2);
       border-radius: 8px;
       padding: 12px 16px;
       display: flex;
@@ -517,8 +517,8 @@ import { ConfirmService } from '../../services/confirm.service';
       transition: all 0.25s ease;
     }
     .partner-toggle-card:hover {
-      background: rgba(99, 102, 241, 0.08);
-      border-color: rgba(99, 102, 241, 0.35);
+      background: rgba(44, 170, 160, 0.08);
+      border-color: rgba(44, 170, 160, 0.35);
     }
     .partner-toggle-card.active {
       background: rgba(217, 119, 6, 0.08);
@@ -531,7 +531,7 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     .partner-toggle-info i {
       font-size: 1.2rem;
-      color: var(--violet-light, #818cf8);
+      color: var(--violet-light, #5eead4);
     }
     .partner-toggle-card.active .partner-toggle-info i {
       color: #f59e0b;
@@ -585,8 +585,8 @@ import { ConfirmService } from '../../services/confirm.service';
       border-radius: 50%;
     }
     .custom-switch input:checked + .switch-slider {
-      background-color: #6366f1;
-      border-color: #6366f1;
+      background-color: #2caaa0;
+      border-color: #2caaa0;
     }
     .custom-switch input:checked + .switch-slider:before {
       transform: translateX(20px);
@@ -632,8 +632,8 @@ import { ConfirmService } from '../../services/confirm.service';
     .dialog-footer-actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
     .btn-dialog-cancel { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text-2); padding: 9px 18px; border-radius: 8px; font-weight: 700; font-size: 0.86rem; cursor: pointer; transition: all 0.2s; font-family: inherit; }
     .btn-dialog-cancel:hover { background: rgba(255, 255, 255, 0.1); color: var(--text); }
-    .btn-dialog-submit { background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); border: none; color: #ffffff; padding: 9px 22px; border-radius: 8px; font-weight: 700; font-size: 0.86rem; cursor: pointer; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35); transition: all 0.2s; font-family: inherit; }
-    .btn-dialog-submit:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5); transform: translateY(-1px); }
+    .btn-dialog-submit { background: linear-gradient(135deg, #2caaa0 0%, #1a756e 100%); border: none; color: #ffffff; padding: 9px 22px; border-radius: 8px; font-weight: 700; font-size: 0.86rem; cursor: pointer; box-shadow: 0 4px 14px rgba(44, 170, 160, 0.35); transition: all 0.2s; font-family: inherit; }
+    .btn-dialog-submit:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(44, 170, 160, 0.5); transform: translateY(-1px); }
     .btn-dialog-submit:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
 
     /* ═══════════════════════════════════════════════════════════════════
@@ -665,34 +665,34 @@ import { ConfirmService } from '../../services/confirm.service';
        LIGHT THEME OVERRIDES (Pristine, High Contrast, Modern)
        ═══════════════════════════════════════════════════════════════════ */
     :host-context(body.light-theme) .crm-module-container { background: #f8fafc !important; }
-    :host-context(body.light-theme) .header-icon-box { background: linear-gradient(135deg, #4f46e5, #7c3aed) !important; color: #ffffff !important; }
+    :host-context(body.light-theme) .header-icon-box { background: linear-gradient(135deg, #1a756e, #7c3aed) !important; color: #ffffff !important; }
     :host-context(body.light-theme) .btn-glass-purple { background: #ffffff !important; border-color: #cbd5e1 !important; color: #1e293b !important; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05); }
-    :host-context(body.light-theme) .btn-glass-purple:hover { background: #f1f5f9 !important; border-color: #6366f1 !important; color: #4f46e5 !important; }
+    :host-context(body.light-theme) .btn-glass-purple:hover { background: #f1f5f9 !important; border-color: #2caaa0 !important; color: #1a756e !important; }
 
     :host-context(body.light-theme) .dept-card { background: #ffffff !important; border-color: #e2e8f0 !important; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important; }
-    :host-context(body.light-theme) .dept-card:hover { border-color: #a5b4fc !important; box-shadow: 0 12px 32px rgba(99, 102, 241, 0.12) !important; }
-    :host-context(body.light-theme) .dept-icon-badge { background: #eef2ff !important; color: #4f46e5 !important; }
+    :host-context(body.light-theme) .dept-card:hover { border-color: #5eead4 !important; box-shadow: 0 12px 32px rgba(44, 170, 160, 0.12) !important; }
+    :host-context(body.light-theme) .dept-icon-badge { background: #f0fdfa !important; color: #1a756e !important; }
     :host-context(body.light-theme) .partner-pill { background: #fffbeb !important; color: #b45309 !important; border-color: #fde68a !important; }
 
     :host-context(body.light-theme) .manager-widget { background: #f8fafc !important; border-color: #e2e8f0 !important; }
-    :host-context(body.light-theme) .manager-widget.assigned { background: #eef2ff !important; border-color: #c7d2fe !important; }
-    :host-context(body.light-theme) .mgr-avatar { background: #e0e7ff !important; color: #4338ca !important; }
+    :host-context(body.light-theme) .manager-widget.assigned { background: #f0fdfa !important; border-color: #99f6e4 !important; }
+    :host-context(body.light-theme) .mgr-avatar { background: #ccfbf1 !important; color: #15655e !important; }
     :host-context(body.light-theme) .mgr-label { color: #64748b !important; }
     :host-context(body.light-theme) .mgr-name { color: #0f172a !important; }
     :host-context(body.light-theme) .mgr-empty { color: #64748b !important; }
 
     :host-context(body.light-theme) .section-box { background: #f8fafc !important; border-color: #e2e8f0 !important; }
     :host-context(body.light-theme) .section-title { color: #1e293b !important; }
-    :host-context(body.light-theme) .btn-box-action { background: #ffffff !important; border-color: #c7d2fe !important; color: #4f46e5 !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); }
-    :host-context(body.light-theme) .btn-box-action:hover { background: #4f46e5 !important; color: #ffffff !important; }
+    :host-context(body.light-theme) .btn-box-action { background: #ffffff !important; border-color: #99f6e4 !important; color: #1a756e !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); }
+    :host-context(body.light-theme) .btn-box-action:hover { background: #1a756e !important; color: #ffffff !important; }
 
     :host-context(body.light-theme) .emp-chip { background: #ffffff !important; border-color: #cbd5e1 !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04); }
     :host-context(body.light-theme) .emp-name { color: #1e293b !important; }
     :host-context(body.light-theme) .sub-chip { background: #ffffff !important; border-color: #cbd5e1 !important; color: #334155 !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04); }
     :host-context(body.light-theme) .empty-chips-note { color: #64748b !important; }
 
-    :host-context(body.light-theme) .btn-action.edit { background: #eef2ff !important; color: #4338ca !important; border-color: #c7d2fe !important; }
-    :host-context(body.light-theme) .btn-action.edit:hover { background: #4f46e5 !important; color: #ffffff !important; }
+    :host-context(body.light-theme) .btn-action.edit { background: #f0fdfa !important; color: #15655e !important; border-color: #99f6e4 !important; }
+    :host-context(body.light-theme) .btn-action.edit:hover { background: #1a756e !important; color: #ffffff !important; }
 
     :host-context(body.light-theme) .btn-action.delete { background: #fff1f2 !important; color: #e11d48 !important; border-color: #fecdd3 !important; }
     :host-context(body.light-theme) .btn-action.delete:hover { background: #e11d48 !important; color: #ffffff !important; }
@@ -700,7 +700,7 @@ import { ConfirmService } from '../../services/confirm.service';
     :host-context(body.light-theme) .dialog-footer-actions { border-top-color: #e2e8f0 !important; }
     :host-context(body.light-theme) .btn-dialog-cancel { background: #f1f5f9 !important; border-color: #cbd5e1 !important; color: #334155 !important; }
     :host-context(body.light-theme) .btn-dialog-cancel:hover { background: #e2e8f0 !important; color: #0f172a !important; }
-    :host-context(body.light-theme) .btn-dialog-submit { background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%) !important; color: #ffffff !important; }
+    :host-context(body.light-theme) .btn-dialog-submit { background: linear-gradient(135deg, #1a756e 0%, #15655e 100%) !important; color: #ffffff !important; }
   `]
 })
 export class DepartmentsSectionsComponent implements OnInit {

@@ -24,44 +24,44 @@ export class ProjectDetailsComponent implements OnInit {
   nextProject: any = null;
 
   fallbackProject = {
-    id: 6,
+    id: 1,
     title: {
-      ar: 'حملة العطور الفاخرة "جوهر الشرق" — تصوير Phantom عالي السرعة',
-      en: '"Essence of Orient" Luxury Perfume Cinema Ad'
+      ar: 'حملة إطلاق وتوسيع مبيعات — سلسلة مطاعم قِرمز',
+      en: 'Grand Launch & Foot-Traffic Campaign — Qirmiz Restaurants'
     },
     description: {
-      ar: 'إعلان تلفزيوني فاخر لزجاجة عطر ماسية، تم استخدام كاميرا Phantom Flex4K بسرعة 2000 إطار في الثانية لالتقاط رذاذ العطر وجزيئات الذهب المعلقة مع إضاءة كريستالية متوهجة.',
-      en: 'A high-luxury commercial spot for a bespoke diamond-cut flacon. Captured on Phantom Flex4K at 2000fps to immortalize micro-droplet vapor and suspended gold leaf under crystal prism refractions.'
+      ar: 'خطة تسويق رقمي متكاملة تضمنت جلسات تصوير احترافي للأطباق، إدارة صفحات السوشيال ميديا، وإطلاق حملات إعلانات ممولة جغرافية دقيقة زادت المبيعات والإقبال بنسبة 340%.',
+      en: 'Full-funnel digital campaign including professional culinary food styling and photography, viral social reels, and geo-targeted conversion ads generating 340% sales growth.'
     },
-    main_image: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=1200&q=85',
+    main_image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=85',
     category: {
-      name: { ar: 'أفلام الهوية واستعراض العلامات', en: 'Brand Films & Corporate Profiles' }
+      name: { ar: 'إدارة وتنمية صفحات السوشيال ميديا', en: 'Social Media Management & Growth' }
     },
-    client: 'Royal Oud & Fragrances Paris-Riyadh',
-    timeline: '3 أسابيع (3 Weeks)',
-    tags: ['High Speed 2000fps', 'Phantom Flex4K', 'Liquid Simulation', 'Luxury Macro', 'Dolby Atmos'],
+    client: 'سلسلة مطاعم وكافيهات قِرمز — البحيرة والإسكندرية',
+    timeline: '3 أشهر (3 Months)',
+    tags: ['إدارة سوشيال ميديا', 'تصوير أطعمة ومطاعم', 'إعلانات ممولة جغرافية', 'زيادة المبيعات'],
     challenge: {
-      ar: 'التقاط حركة رذاذ السائل بدقة مجهرية متناهية دون تعرض الزجاجة للانعكاسات الضوئية المشوشة في سرعة 2000 إطار بالثانية.',
-      en: 'Capturing micro-droplet kinetic trajectory at 2000fps without generating unwanted hot-spot glass reflections.'
+      ar: 'افتتاح فروع جديدة في ظل منافسة شرسة واحتياج لجذب آلاف الزبائن في النطاق الجغرافي المستهدف.',
+      en: 'Opening new regional dining branches in a dense competitive landscape requiring high local footfall from day one.'
     },
     solution: {
-      ar: 'بناء منصة استوديو دائرية مانعة للانعكاسات مع فلاتر استقطاب خاصة وإضاءات HMI بقوة 18,000 واط مبردة مائياً لحماية العطر.',
-      en: 'Built an anti-reflective cylindrical light tent with linear polarizers and water-cooled 18K HMI continuous lighting banks.'
+      ar: 'صناعة محتوى فيديو سريع وجذاب (ريلز وتيك توك) يركز على جودة الأطباق وعروض الافتتاح مع إعلانات رسائل تفاعلية وتحديد دقيق للمنطقة المحيطة.',
+      en: 'Produced high-tempo viral reels and behind-the-scenes chef cuts combined with laser-focused radius ad targeting and interactive Messenger promotions.'
     },
     results: {
-      ar: 'نفدت الكمية الأولى من العطر (50,000 زجاجة) خلال 72 ساعة فقط من بدء الحملة الإعلانية على القنوات التلفزيونية والمنصات الرقمية.',
-      en: 'The premier run of 50,000 flacons sold out within 72 hours of campaign airing across luxury broadcast networks.'
+      ar: 'تحقيق أكثر من 2.4 مليون مشاهدة محلية وزيادة الإيرادات بنسبة 340% وتحقيق امتلاء كامل للصالات في أول أسبوعين.',
+      en: 'Generated 2.4M local organic & paid video impressions and drove sustained full-capacity table turnover within two weeks.'
     },
     deliverables: [
-      { ar: 'إعلان سينمائي 45 ثانية للشاشات الفاخرة و IMAX', en: '45s Master IMAX & Luxury Cinema Spot' },
-      { ar: 'سلسلة صور ماكرو فائقة الدقة 100 ميجابكسل للإعلانات الطرقية', en: '100MP Billboard Mega-Resolution Stills' },
-      { ar: 'مكساج صوتي محيطي Dolby Atmos 7.1.4 للمؤثرات المائية', en: 'Dolby Atmos 7.1.4 Fluid Soundscape Mix' }
+      { ar: 'جلسات تصوير فوتوغرافي وفيديو لجميع أطباق المنيو', en: 'Culinary Photo & Video Menu Shoot' },
+      { ar: 'إنتاج 24 فيديو ريلز وتيك توك شهرياً مع تعليق صوتي محترف', en: '24 Monthly Viral Reels & TikToks' },
+      { ar: 'إدارة ميزانية إعلانية ممولة تجاوزت 150 ألف جنيه بأعلى عائد ROAS', en: 'High-ROAS Radius Paid Ads Funnel' }
     ],
     testimonial: {
-      text: 'كل قطرة ظهرت في الإعلان بدت وكأنها لوحة فنية ساحرة. ميديا جلو نقلت قيمة علامتنا التجارية إلى قمة سوق المنتجات الفاخرة في باريس والرياض.',
-      name: 'لوران بونيفوا',
-      role: 'المدير الإبداعي — دار رويال عود',
-      avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80'
+      name: 'أ. حسام البنا',
+      role: 'المدير التنفيذي — مطاعم قِرمز',
+      text: 'فريق ميديا جلو نقل مطاعمنا لمستوى تاني تماماً. تصوير الأكل كان يفتح النفس والإعلانات ملأت الصالات والديليفري من أول يوم.',
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80'
     }
   };
 
@@ -155,7 +155,7 @@ export class ProjectDetailsComponent implements OnInit {
     if (typeof this.project.title_ar === 'string' || typeof this.project.title_en === 'string') {
       return (lang === 'en' ? (this.project.title_en || this.project.title_ar) : (this.project.title_ar || this.project.title_en)) || '';
     }
-    return typeof t === 'string' ? t : (lang === 'ar' ? 'مشروع ميديا جلو السينمائي' : 'Media Glow Cinema Project');
+    return typeof t === 'string' ? t : (lang === 'ar' ? 'مشروع ميديا جلو التسويقي' : 'Media Glow Marketing Project');
   }
 
   getProjectDesc(): string {
@@ -172,7 +172,7 @@ export class ProjectDetailsComponent implements OnInit {
   }
 
   getCategoryName(): string {
-    if (!this.project || !this.project.category) return this.translationService.currentLang() === 'ar' ? 'إنتاج سينمائي' : 'Film Production';
+    if (!this.project || !this.project.category) return this.translationService.currentLang() === 'ar' ? 'تسويق رقمي' : 'Digital Marketing';
     const cat = this.project.category;
     const lang = this.translationService.currentLang();
     if (typeof cat === 'string') return cat;
@@ -180,9 +180,9 @@ export class ProjectDetailsComponent implements OnInit {
       return cat.name[lang] || cat.name[lang === 'ar' ? 'en' : 'ar'] || '';
     }
     if (lang === 'en') {
-      return cat.name_en || cat.name || cat.name_ar || 'Film Production';
+      return cat.name_en || cat.name || cat.name_ar || 'Digital Marketing';
     }
-    return cat.name_ar || cat.name || cat.name_en || 'إنتاج سينمائي';
+    return cat.name_ar || cat.name || cat.name_en || 'تسويق رقمي';
   }
 
   getClient(): string {
@@ -193,10 +193,8 @@ export class ProjectDetailsComponent implements OnInit {
     return this.project?.timeline || (this.translationService.currentLang() === 'ar' ? '4 أسابيع' : '4 Weeks');
   }
 
-  getCameraFleet(): string {
-    const tags = this.getTags();
-    const camera = tags.find(t => t.toLowerCase().includes('arri') || t.toLowerCase().includes('red') || t.toLowerCase().includes('phantom') || t.toLowerCase().includes('cinema'));
-    return camera || 'ARRI ALEXA 35 / RED 8K';
+  getIndustryScope(): string {
+    return this.getCategoryName();
   }
 
   getFormat(): string {

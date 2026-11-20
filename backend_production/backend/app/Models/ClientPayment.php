@@ -11,6 +11,7 @@ class ClientPayment extends Model
 
     protected $fillable = [
         'deal_id',
+        'ledger_entry_id',
         'client_id',
         'amount',
         'payment_date',
@@ -19,6 +20,11 @@ class ClientPayment extends Model
         'notes',
         'created_by',
     ];
+
+    public function ledgerEntry()
+    {
+        return $this->belongsTo(LedgerEntry::class, 'ledger_entry_id');
+    }
 
     public function deal()
     {

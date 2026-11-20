@@ -102,8 +102,12 @@ class Deal extends Model
 
     public function getGrossTotalAttribute()
     {
-        $taskSum = $this->tasks()->whereNull('parent_id')->sum('client_price');
-        return $taskSum > 0 ? (float) $taskSum : (float) $this->total_price;
+        if ($this->relationLoaded('tasks')) {
+            $taskSum = (float) $this->tasks->whereNull('parent_id')->sum('client_price');
+        } else {
+            $taskSum = (float) $this->tasks()->whereNull('parent_id')->sum('client_price');
+        }
+        return $taskSum > 0 ? $taskSum : (float) $this->total_price;
     }
 
     public function getDiscountAmountAttribute()
@@ -126,8 +130,12 @@ class Deal extends Model
 
     public function getCalculatedPaidAttribute()
     {
-        $paymentSum = $this->payments()->sum('amount');
-        return $paymentSum > 0 ? (float) $paymentSum : (float) $this->paid_amount;
+        if ($this->relationLoaded('payments')) {
+            $paymentSum = (float) $this->payments->sum('amount');
+        } else {
+            $paymentSum = (float) $this->payments()->sum('amount');
+        }
+        return $paymentSum > 0 ? $paymentSum : (float) $this->paid_amount;
     }
 
     public function getRemainingBalanceAttribute()
@@ -137,6 +145,16 @@ class Deal extends Model
 
     public function getProgressAttribute()
     {
+        if ($this->relationLoaded('tasks')) {
+            $rootTasks = $this->tasks->whereNull('parent_id');
+            $totalTasks = $rootTasks->count();
+            if ($totalTasks === 0) {
+                return in_array($this->status, ['won', 'closed', 'completed']) ? 100 : 0;
+            }
+            $completedTasks = $rootTasks->whereIn('status', ['done', 'completed', 'approved'])->count();
+            return (int) round(($completedTasks / $totalTasks) * 100);
+        }
+
         $totalTasks = $this->tasks()->whereNull('parent_id')->count();
         if ($totalTasks === 0) {
             return in_array($this->status, ['won', 'closed', 'completed']) ? 100 : 0;
@@ -164,7 +182,11 @@ class Deal extends Model
 
     public function getDepartmentBreakdownAttribute()
     {
-        $tasks = $this->tasks()->with(['department', 'subCategory.department'])->whereNull('parent_id')->get();
+        if ($this->relationLoaded('tasks')) {
+            $tasks = $this->tasks->whereNull('parent_id');
+        } else {
+            $tasks = $this->tasks()->with(['department', 'subCategory.department'])->whereNull('parent_id')->get();
+        }
         $breakdown = [];
 
         foreach ($tasks as $task) {

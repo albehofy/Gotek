@@ -55,8 +55,8 @@ import { ConfirmService } from '../../../services/confirm.service';
     .confirm-modal-card {
       width: 100%;
       max-width: 440px;
-      background: #111228;
-      border: 1px solid rgba(99, 102, 241, 0.25);
+      background: #0e161b;
+      border: 1px solid rgba(44, 170, 160, 0.25);
       border-radius: 8px;
       padding: 28px 24px;
       display: flex;
@@ -97,9 +97,9 @@ import { ConfirmService } from '../../../services/confirm.service';
     }
 
     .badge-info {
-      background: rgba(99, 102, 241, 0.15);
-      border: 1px solid rgba(99, 102, 241, 0.35);
-      color: #818cf8;
+      background: rgba(44, 170, 160, 0.15);
+      border: 1px solid rgba(44, 170, 160, 0.35);
+      color: #5eead4;
     }
 
     .confirm-body {
@@ -180,11 +180,11 @@ import { ConfirmService } from '../../../services/confirm.service';
     }
 
     .btn-info {
-      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
-      box-shadow: 0 4px 18px rgba(99, 102, 241, 0.4);
+      background: linear-gradient(135deg, #2caaa0 0%, #1a756e 100%);
+      box-shadow: 0 4px 18px rgba(44, 170, 160, 0.4);
     }
     .btn-info:hover {
-      box-shadow: 0 6px 24px rgba(99, 102, 241, 0.6);
+      box-shadow: 0 6px 24px rgba(44, 170, 160, 0.6);
       transform: translateY(-1px);
     }
 

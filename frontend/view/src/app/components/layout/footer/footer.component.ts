@@ -117,4 +117,22 @@ export class FooterComponent implements OnInit {
   getLogoUrl(): string {
     return this.translationService.siteContent()?.branding?.logo_url || 'assets/media-glow-logo.png';
   }
+
+  getStudioBadge(): string {
+    return this.translationService.siteContent()?.navigation?.studio_badge || 'AGENCY';
+  }
+
+  getNewsletterBadge(): string {
+    const lang = this.translationService.currentLang();
+    return this.footerData?.newsletter?.badge?.[lang]
+      || this.footerData?.newsletter?.badge?.ar
+      || (lang === 'ar' ? 'النشرة البريدية الإبداعية' : 'VIP CREATIVE NEWSLETTER');
+  }
+
+  getNewsletterTitle(): string {
+    const lang = this.translationService.currentLang();
+    return this.footerData?.newsletter?.title?.[lang]
+      || this.footerData?.newsletter?.title?.ar
+      || (lang === 'ar' ? 'كن أول من يطّلع على أحدث إنتاجاتنا واستراتيجيات النمو' : 'Stay Ahead with Exclusive Production Insights & Industry Trends');
+  }
 }

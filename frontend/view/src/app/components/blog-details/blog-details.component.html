@@ -1,67 +1,95 @@
-<!-- ════════════════════════════════════════════
-   BLOG DETAILS — NOIR EDITORIAL
-   Media Glow — Egyptian Digital Agency
-   ════════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════════════════════════════
+     BLOG DETAILS — MARKETING INSIGHTS
+     Media Glow Marketing Agency
+     ══════════════════════════════════════════════════════════════════ -->
 
-@if (loading) {
-  <div class="loader-wrap" style="min-height:70vh;">
-    <div class="loader-spinner"></div>
+<div class="blog-details-page">
+
+  <!-- Ambient Light Mesh -->
+  <div class="blog-ambient-mesh"></div>
+
+  <!-- Loading State -->
+  <div class="blog-loader-container" *ngIf="loading">
+    <div class="cinema-pulse-spinner"></div>
+    <span class="loader-status-text">{{ translationService.currentLang() === 'ar' ? 'جاري تجهيز التحليل والمقال...' : 'Loading Editorial Paper...' }}</span>
   </div>
-}
 
-@if (!loading && blog) {
-  <section class="page-hero grid-bg">
-    <div class="container" style="max-width:900px;">
-      <div class="proj-hero-breadcrumb">
-        <a routerLink="/">{{ translationService.translate('nav.home') }}</a>
-        <span>/</span>
-        <a routerLink="/blogs">{{ translationService.translate('nav.blogs') }}</a>
-        <span>/</span>
-        <span class="current">{{ (blog?.category?.name || blog?.category) | translate }}</span>
-      </div>
+  <div *ngIf="!loading && blog" class="blog-content-flow">
+    
+    <section class="bd-hero">
+      <div class="wrap" style="max-width: 960px;">
+        
+        <!-- Back Navigation & Eyebrow -->
+        <div class="hero-top-nav">
+          <a routerLink="/blogs" class="cinema-back-link">
+            <i class="fa-solid fa-arrow-right nav-arrow"></i>
+            <span>{{ (translationService.currentLang() === 'ar' ? 'العودة لجميع المقالات' : 'Back to All Papers') }}</span>
+          </a>
 
-      <div class="label mt-16">{{ (blog?.category?.name || blog?.category || (translationService.currentLang() === 'ar' ? 'مقالات' : 'Articles')) | translate }}</div>
-
-      <h1 class="h-display mt-16" style="font-size:clamp(2.2rem, 4.5vw, 4rem);">
-        {{ blog?.title | translate }}
-      </h1>
-
-      <div class="bd-meta mt-24">
-        <div class="bd-author">
-          <div class="bd-author-av">{{ (blog?.author?.name || blog?.author || 'M').charAt(0) }}</div>
-          <span style="font-weight:700;color:var(--c-white);">{{ blog?.author?.name || blog?.author || (translationService.currentLang() === 'ar' ? 'فريق ميديا جلو' : 'Media Glow Team') }}</span>
+          <div class="cinema-live-pill">
+            <span class="live-dot"></span>
+            <span>{{ (blog?.category?.name || blog?.category || (translationService.currentLang() === 'ar' ? 'تحليل تقني' : 'Industry Paper')) | translate }}</span>
+          </div>
         </div>
-        <div class="bd-meta-dot"></div>
-        <div style="color:var(--c-muted);font-size:0.88rem;">{{ blog?.created_at | date:'dd MMMM yyyy' }}</div>
-      </div>
-    </div>
-  </section>
 
-  <section class="section bd-main">
-    <div class="container" style="max-width:900px;">
+        <h1 class="bd-main-title">
+          {{ blog?.title | translate }}
+        </h1>
 
-      @if (blog?.image || blog?.image_url) {
-        <div class="card bd-cover">
-          <img [src]="blog.image || blog.image_url" [alt]="blog.title | translate" />
+        <div class="bd-meta-strip">
+          <div class="bd-author-box">
+            <div class="bd-author-avatar">
+              <i class="fa-solid fa-user-pen"></i>
+            </div>
+            <div class="bd-author-info">
+              <span class="bd-author-name">{{ blog?.author?.name || blog?.author || (translationService.currentLang() === 'ar' ? 'فريق ميديا جلو الإبداعي' : 'Media Glow Editorial Team') }}</span>
+              <span class="bd-author-title">{{ translationService.currentLang() === 'ar' ? 'إشراف إدارة التسويق والاستراتيجية' : 'Marketing & Strategy Direction' }}</span>
+            </div>
+          </div>
+
+          <div class="bd-date-badge">
+            <i class="fa-solid fa-calendar-day"></i>
+            <span>{{ blog?.created_at | date:'dd MMMM yyyy' }}</span>
+          </div>
         </div>
-      }
 
-      <div class="card bd-article mt-32">
-        <div class="article-content" [innerHTML]="blog.content | translate"></div>
       </div>
+    </section>
 
-      <div class="bd-actions mt-32">
-        <button class="btn btn-outline" (click)="toggleLove()">
-          <svg width="18" height="18" viewBox="0 0 24 24" [attr.fill]="isLoved ? '#2DD4BF' : 'none'" stroke="#2DD4BF" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          <span>{{ isLoved ? (translationService.currentLang() === 'ar' ? 'أعجبني هذا المقال' : 'Liked') : (translationService.currentLang() === 'ar' ? 'إعجاب بالمقال' : 'Like Article') }}</span>
-        </button>
+    <!-- Main Article Body -->
+    <section class="section bd-body-section">
+      <div class="wrap" style="max-width: 960px;">
+        
+        <!-- Master Hero Image -->
+        <div class="bd-cover-frame card-interactive" *ngIf="blog?.image || blog?.image_url">
+          <img [src]="blog.image || blog.image_url" [alt]="blog.title | translate" class="bd-cover-img" />
+          <div class="bd-vignette-overlay"></div>
+          <div class="bd-image-hud">
+            <span class="rec-dot-pulse"></span>
+            <span>MEDIA GLOW &bull; MARKETING INSIGHTS</span>
+          </div>
+        </div>
 
-        <a routerLink="/blogs" class="btn btn-ghost">
-          <i class="fa-solid fa-arrow-left arrow-dir" style="margin-inline-end: 6px;"></i>
-          <span>{{ translationService.currentLang() === 'ar' ? 'العودة للمدونة' : 'Back to Blogs' }}</span>
-        </a>
+        <!-- Article Text Content -->
+        <div class="bd-article-card card-interactive">
+          <div class="article-prose" [innerHTML]="blog.content || blog.description | translate"></div>
+
+          <!-- Bottom Actions -->
+          <div class="bd-footer-bar">
+            <button type="button" class="btn btn-line like-action-btn" (click)="toggleLove()">
+              <i class="fa-solid fa-heart" [style.color]="isLoved ? '#f43f5e' : 'var(--ink-muted)'"></i>
+              <span>{{ isLoved ? (translationService.currentLang() === 'ar' ? 'أعجبني هذا المقال' : 'Favorited Paper') : (translationService.currentLang() === 'ar' ? 'إعجاب بالتحليل' : 'Favorite Paper') }}</span>
+            </button>
+
+            <a routerLink="/blogs" class="btn btn-solid">
+              <i class="fa-solid fa-arrow-left arrow-dir"></i>
+              <span>{{ translationService.currentLang() === 'ar' ? 'تصفح باقي المقالات' : 'Explore All Papers' }}</span>
+            </a>
+          </div>
+        </div>
+
       </div>
+    </section>
 
-    </div>
-  </section>
-}
+  </div>
+</div>

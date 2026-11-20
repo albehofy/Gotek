@@ -33,7 +33,7 @@ import { ConfirmService } from '../../services/confirm.service';
       <i class="fa-solid fa-shield-halved" style="font-size:3.5rem; color:var(--rose-light, #f43f5e);"></i>
       <h2 style="color:var(--text, #fff); font-weight:900; font-size:1.4rem; margin:0;">غير مسموح بفتح الإدارة والمالية العامة</h2>
       <p style="color:var(--text-2, #94a3b8); font-size:0.9rem; max-width:450px; margin:0;">هذه الصفحة خاصة بحسابات وإدارة الوكالة فقط ولا تتاح لحسابات العملاء.</p>
-      <button class="btn btn-primary" (click)="redirectToDashboard()" style="padding:10px 24px; border-radius: 8px; font-weight:700; cursor:pointer; background:linear-gradient(135deg, #6366f1, #4f46e5); color:#fff; border:none;">
+      <button class="btn btn-primary" (click)="redirectToDashboard()" style="padding:10px 24px; border-radius: 8px; font-weight:700; cursor:pointer; background:linear-gradient(135deg, #2caaa0, #1a756e); color:#fff; border:none;">
         <i class="fa-solid fa-arrow-right"></i> الرجوع للوحة التحكم
       </button>
     </div>
@@ -97,81 +97,92 @@ import { ConfirmService } from '../../services/confirm.service';
       <div class="tab-content" *ngIf="activeTab === 'summary'">
         <div class="metrics-grid">
           <!-- Card 1: Revenue -->
-          <div class="kpi-card kpi-emerald">
+          <div class="kpi-card kpi-emerald kpi-clickable" (click)="openKpiDrilldown('income')" title="اضغط لعرض تفاصيل وسجل الإيرادات والتحصيلات">
             <div class="kpi-card-head">
               <span class="kpi-label">إجمالي الإيرادات والدخل</span>
               <div class="kpi-icon-badge"><i class="fa-solid fa-arrow-trend-up"></i></div>
             </div>
             <div class="kpi-value text-emerald">{{ summary.total_income | number:'1.2-2' }} <small>ج.م</small></div>
-            <div class="kpi-footer">
+            <div class="kpi-footer" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <span class="kpi-subtext"><i class="fa-solid fa-circle-check"></i> المحصل وإجمالي مبيعات الصفقات والخدمات</span>
+              <span class="kpi-drill-pill"><i class="fa-solid fa-magnifying-glass-chart"></i> التفاصيل</span>
             </div>
           </div>
 
           <!-- Card 2: Expenses -->
-          <div class="kpi-card kpi-rose">
+          <div class="kpi-card kpi-rose kpi-clickable" (click)="openKpiDrilldown('expenses')" title="اضغط لعرض تحليل وسجل المصروفات التفصيلي">
             <div class="kpi-card-head">
               <span class="kpi-label">إجمالي المصروفات</span>
               <div class="kpi-icon-badge"><i class="fa-solid fa-arrow-trend-down"></i></div>
             </div>
             <div class="kpi-value text-rose">{{ summary.total_expenses | number:'1.2-2' }} <small>ج.م</small></div>
-            <div class="kpi-footer">
+            <div class="kpi-footer" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <span class="kpi-subtext"><i class="fa-solid fa-receipt"></i> مصروفات التشغيل والعهد والخدمات العامة</span>
+              <span class="kpi-drill-pill"><i class="fa-solid fa-magnifying-glass-chart"></i> التفاصيل</span>
             </div>
           </div>
 
           <!-- Card 3: Net Cashflow -->
-          <div class="kpi-card kpi-teal">
+          <div class="kpi-card kpi-teal kpi-clickable" (click)="openKpiDrilldown('net_balance')" title="اضغط لعرض تفاصيل السيولة النقدية وحركة الخزينة">
             <div class="kpi-card-head">
               <span class="kpi-label">صافي السيولة النقدية</span>
               <div class="kpi-icon-badge"><i class="fa-solid fa-scale-balanced"></i></div>
             </div>
             <div class="kpi-value text-teal">{{ summary.net_balance | number:'1.2-2' }} <small>ج.م</small></div>
-            <div class="kpi-footer">
+            <div class="kpi-footer" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <span class="kpi-subtext"><i class="fa-solid fa-wallet"></i> الرصيد الصافي (الإيرادات - المصروفات)</span>
+              <span class="kpi-drill-pill"><i class="fa-solid fa-magnifying-glass-chart"></i> التفاصيل</span>
             </div>
           </div>
 
           <!-- Card 4: Capital & Assets -->
-          <div class="kpi-card kpi-violet">
+          <div class="kpi-card kpi-violet kpi-clickable" (click)="openKpiDrilldown('capital')" title="اضغط لعرض تفاصيل رأس المال والأصول الثابتة">
             <div class="kpi-card-head">
               <span class="kpi-label">رأس المال واحتياطي الأصول</span>
               <div class="kpi-icon-badge"><i class="fa-solid fa-vault"></i></div>
             </div>
             <div class="kpi-value text-violet">{{ summary.company_capital | number:'1.2-2' }} <small>ج.م</small></div>
-            <div class="kpi-footer">
+            <div class="kpi-footer" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <span class="kpi-subtext"><i class="fa-solid fa-boxes-packing"></i> الأصول الثابتة: <strong>{{ summary.total_fixed_assets | number:'1.2-2' }} ج.م</strong></span>
+              <span class="kpi-drill-pill"><i class="fa-solid fa-magnifying-glass-chart"></i> التفاصيل</span>
             </div>
           </div>
 
           <!-- Card 5: Outstanding Receivables (Owed to Company) -->
-          <div class="kpi-card kpi-amber">
+          <div class="kpi-card kpi-amber kpi-clickable" (click)="openKpiDrilldown('receivables')" title="اضغط لعرض تفاصيل المديونيات والمبالغ المستحقة عند العملاء">
             <div class="kpi-card-head">
               <span class="kpi-label">المبالغ المستحقة للشركة بالخارج</span>
               <div class="kpi-icon-badge"><i class="fa-solid fa-file-invoice-dollar"></i></div>
             </div>
             <div class="kpi-value text-amber">{{ summary.total_receivables | number:'1.2-2' }} <small>ج.م</small></div>
-            <div class="kpi-footer">
+            <div class="kpi-footer" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <span class="kpi-subtext"><i class="fa-solid fa-clock-rotate-left"></i> آجل دفعات الصفقات والعقود المتبقية عند العملاء</span>
+              <span class="kpi-drill-pill"><i class="fa-solid fa-magnifying-glass-chart"></i> التفاصيل</span>
             </div>
           </div>
 
           <!-- Card 6: Obligations (Owed by Company) -->
-          <div class="kpi-card kpi-coral">
+          <div class="kpi-card kpi-coral kpi-clickable" (click)="openKpiDrilldown('obligations')" title="اضغط لعرض تفاصيل التزامات الشركة والمرتبات والمستحقات">
             <div class="kpi-card-head">
               <span class="kpi-label">المستحقات والالتزامات على الشركة</span>
               <div class="kpi-icon-badge"><i class="fa-solid fa-hand-holding-dollar"></i></div>
             </div>
             <div class="kpi-value text-coral">{{ summary.monthly_obligations | number:'1.2-2' }} <small>ج.م</small></div>
-            <div class="kpi-footer">
+            <div class="kpi-footer" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <span class="kpi-subtext"><i class="fa-solid fa-user-group"></i> مرتبات + مهام ({{ summary.total_task_earnings | number:'1.2-2' }} ج.م) + عمولات ({{ summary.total_commissions | number:'1.2-2' }} ج.م)</span>
+              <span class="kpi-drill-pill"><i class="fa-solid fa-magnifying-glass-chart"></i> التفاصيل</span>
             </div>
           </div>
         </div>
 
         <!-- Client Outstanding Balances Table -->
         <div class="section-card glass-panel margin-top">
-          <h3 style="font-size:1rem; font-weight:700; color:var(--text); display:flex; align-items:center; gap:8px;"><i class="fa-solid fa-file-invoice-dollar" style="color:var(--amber-light);"></i> أرصدة العملاء المستحقة</h3>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h3 style="font-size:1rem; font-weight:700; color:var(--text); display:flex; align-items:center; gap:8px; margin:0;"><i class="fa-solid fa-file-invoice-dollar" style="color:var(--amber-light);"></i> أرصدة العملاء المستحقة وكشف حساباتهم</h3>
+              <p style="font-size:0.78rem; color:var(--text-2); margin:4px 0 0 0;">اضغط على أي عميل لعرض تفاصيل صفقاته، فواتيره، وسجل دفعاته المالية أو تسجيل تحصيل جديد</p>
+            </div>
+          </div>
           <div class="table-responsive" style="margin-top:14px;">
             <table class="crm-table">
               <thead>
@@ -181,18 +192,32 @@ import { ConfirmService } from '../../services/confirm.service';
                   <th>إجمالي الفواتير</th>
                   <th>المحصل (المدفوع)</th>
                   <th>الرصيد المستحق (المتبقي)</th>
+                  <th style="text-align:center;">تفاصيل وسجل العميل</th>
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let item of clientBalances">
-                  <td style="font-weight:700; color:var(--text);">{{ item.client_name }}</td>
-                  <td>{{ item.deals_count }} صفقات</td>
-                  <td>{{ item.total_billed | number:'1.2-2' }} ج.م</td>
+                <tr *ngFor="let item of clientBalances" class="clickable-finance-row" (click)="openClientFinanceModal(item)" title="اضغط لعرض كشف حساب العميل التفصيلي وسجل دفعاته">
+                  <td style="font-weight:700; color:var(--text);">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <span class="row-avatar-mini">{{ (item.client_name || 'ع')[0] }}</span>
+                      <div>
+                        <div class="interactive-entity-link">{{ item.client_name }}</div>
+                        <small *ngIf="item.phone || item.client_code" style="color:var(--text-3); font-size:0.72rem; font-weight:500;">{{ item.client_code ? '#' + item.client_code + ' • ' : '' }}{{ item.phone || '' }}</small>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-v">{{ item.deals_count }} صفقات</span></td>
+                  <td style="font-weight:700;">{{ item.total_billed | number:'1.2-2' }} ج.م</td>
                   <td style="color:var(--emerald-light); font-weight:700;">{{ item.total_paid | number:'1.2-2' }} ج.م</td>
                   <td style="color:var(--rose-light); font-weight:700;">{{ item.outstanding_balance | number:'1.2-2' }} ج.م</td>
+                  <td style="text-align:center;" (click)="$event.stopPropagation()">
+                    <button type="button" class="btn-action primary" (click)="openClientFinanceModal(item)">
+                      <i class="fa-solid fa-eye"></i> كشف الحساب والدفعات
+                    </button>
+                  </td>
                 </tr>
                 <tr *ngIf="clientBalances.length === 0">
-                  <td colspan="5">
+                  <td colspan="6">
                     <div class="empty-state">
                       <div class="empty-state-icon"><i class="fa-solid fa-receipt"></i></div>
                       <div class="empty-state-title">لا توجد أرصدة للعملاء</div>
@@ -208,11 +233,11 @@ import { ConfirmService } from '../../services/confirm.service';
           <div class="table-pagination-bar" *ngIf="clientBalances.length > 0">
             <div class="pagination-info-group">
               <div class="pagination-info">
-                عرض {{ (clientBalancesPage - 1) * pageSize + 1 }} إلى {{ clientBalancesPage * pageSize > totalClientBalancesRecords ? totalClientBalancesRecords : clientBalancesPage * pageSize }} من أصل {{ totalClientBalancesRecords }} رصيد
+                عرض {{ (clientBalancesPage - 1) * clientBalancesPageSize + 1 }} إلى {{ clientBalancesPage * clientBalancesPageSize > totalClientBalancesRecords ? totalClientBalancesRecords : clientBalancesPage * clientBalancesPageSize }} من أصل {{ totalClientBalancesRecords }} رصيد
               </div>
               <div class="pagination-per-page">
                 <span>عرض</span>
-                <select [(ngModel)]="pageSize" (change)="onClientBalancesPerPageChange()" class="pg-select">
+                <select [(ngModel)]="clientBalancesPageSize" (change)="onClientBalancesPerPageChange()" class="pg-select">
                   <option [ngValue]="5">5</option>
                   <option [ngValue]="10">10</option>
                   <option [ngValue]="25">25</option>
@@ -233,7 +258,7 @@ import { ConfirmService } from '../../services/confirm.service';
               >
                 {{ p }}
               </button>
-              <button class="pg-btn" [disabled]="clientBalancesPage * pageSize >= totalClientBalancesRecords" (click)="changeClientBalancesPage(clientBalancesPage + 1)">
+              <button class="pg-btn" [disabled]="clientBalancesPage * clientBalancesPageSize >= totalClientBalancesRecords" (click)="changeClientBalancesPage(clientBalancesPage + 1)">
                 التالي <i class="fa-solid fa-chevron-left"></i>
               </button>
             </div>
@@ -243,37 +268,102 @@ import { ConfirmService } from '../../services/confirm.service';
 
       <!-- TAB 2: LEDGER (المصروفات والإيرادات) -->
       <div class="tab-content" *ngIf="activeTab === 'ledger'">
+        <!-- Quick Ledger Type Filter Bar & Summary Strip -->
+        <div class="ledger-quick-bar glass-panel" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:14px 20px; margin-bottom:16px; border-radius:12px; border:1px solid var(--border);">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span style="font-size:0.82rem; font-weight:800; color:var(--text-2); margin-left:4px;"><i class="fa-solid fa-filter" style="color:var(--teal-light);"></i> عرض سريع:</span>
+            <button type="button" class="hdr-date-chip" [class.active]="!filterType" (click)="filterType = ''; onFilterChange()">
+              الكل ({{ totalLedgerRecords }})
+            </button>
+            <button type="button" class="hdr-date-chip" [class.active]="filterType === 'expense'" (click)="filterType = 'expense'; onFilterChange()">
+              <i class="fa-solid fa-arrow-trend-down" style="color:#f43f5e;"></i> المصروفات فقط
+            </button>
+            <button type="button" class="hdr-date-chip" [class.active]="filterType === 'income'" (click)="filterType = 'income'; onFilterChange()">
+              <i class="fa-solid fa-arrow-trend-up" style="color:#10b981;"></i> الإيرادات فقط
+            </button>
+
+            <div style="min-width:170px;">
+              <app-prime-picker-select
+                [(ngModel)]="filterClientId"
+                [ngModelOptions]="{standalone: true}"
+                [items]="clientsList"
+                optionLabel="name"
+                optionValue="id"
+                placeholder="فرز بالعميل..."
+                (ngModelChange)="onFilterChange()"
+              ></app-prime-picker-select>
+            </div>
+
+            <div style="min-width:170px;">
+              <app-prime-picker-select
+                [(ngModel)]="filterEmployeeId"
+                [ngModelOptions]="{standalone: true}"
+                [items]="employees"
+                optionLabel="name"
+                optionValue="id"
+                placeholder="فرز بالموظف..."
+                (ngModelChange)="onFilterChange()"
+              ></app-prime-picker-select>
+            </div>
+
+            <button type="button" class="btn-action primary" (click)="openKpiDrilldown('expenses')" style="margin-right:6px;">
+              <i class="fa-solid fa-chart-pie"></i> تحليل وتفاصيل المصروفات بالتصنيف
+            </button>
+          </div>
+          <div style="font-size:0.78rem; color:var(--text-2);">
+            <i class="fa-solid fa-circle-info" style="color:var(--teal-light);"></i> اضغط على أي حركة مالية أو مصروف لفتح بطاقة التفاصيل والسجل الكامل
+          </div>
+        </div>
+
         <div class="table-card glass-panel">
           <div class="table-responsive">
             <table class="crm-table">
               <thead>
                 <tr>
-                  <th>التاريخ</th>
+                  <th (click)="toggleLedgerDateSort()" style="cursor:pointer; user-select:none;" title="اضغط لتبديل ترتيب التاريخ">
+                    التاريخ
+                    <i class="fa-solid" [ngClass]="ledgerSortDir === 'asc' ? 'fa-arrow-up-short-wide' : 'fa-arrow-down-wide-short'" style="color:var(--teal-light); margin-right:4px;"></i>
+                  </th>
                   <th>نوع الحركة</th>
                   <th>التصنيف</th>
-                  <th>الموظف المرتبط</th>
+                  <th>الموظف / الجهة المرتبطة</th>
                   <th>طريقة الدفع</th>
                   <th>المبلغ (ج.م)</th>
                   <th>الوصف والبيان</th>
-                  <th style="text-align:center; width:90px;">الإجراءات</th>
+                  <th style="text-align:center; width:130px;">التفاصيل والإجراءات</th>
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let entry of ledgerEntries">
-                  <td style="color:var(--text-2);">{{ entry.date }}</td>
-                  <td><span class="badge" [ngClass]="entry.type === 'income' ? 'badge-e' : 'badge-r'">{{ entry.type === 'income' ? 'إيراد' : 'مصروف' }}</span></td>
-                  <td>{{ entry.category?.name_ar || entry.category?.name_en || 'عام' }}</td>
+                <tr *ngFor="let entry of ledgerEntries" class="clickable-finance-row" (click)="openLedgerDetailModal(entry)" title="اضغط لعرض تفاصيل وسجل هذه المعاملة المالية">
+                  <td style="color:var(--text-2); white-space:nowrap;">{{ entry.date }}</td>
+                  <td>
+                    <span class="badge" [ngClass]="entry.type === 'income' || entry.type === 'custody_returned' ? 'badge-e' : 'badge-r'">
+                      {{ getLedgerTypeLabel(entry.type) }}
+                    </span>
+                  </td>
+                  <td style="font-weight:700; color:var(--text);">{{ entry.category?.name_ar || entry.category?.name_en || 'عام' }}</td>
                   <td style="font-weight:600; color:var(--text);">
-                    <span *ngIf="entry.employee"><i class="fa-solid fa-user" style="color:var(--violet-light); margin-left:4px;"></i>{{ entry.employee.name }}</span>
-                    <span *ngIf="!entry.employee" style="color:var(--text-3); font-size:0.8rem;">-</span>
+                    <span *ngIf="entry.employee" class="interactive-entity-pill" title="اضغط لفتح كشف حساب الموظف الكامل" (click)="$event.stopPropagation(); openEmployeeStatementById(entry.employee.id, entry.employee.name)">
+                      <i class="fa-solid fa-user-tie" style="color:var(--violet-light); margin-left:4px;"></i>{{ entry.employee.name }}
+                    </span>
+                    <span *ngIf="!entry.employee && entry.client" class="interactive-entity-pill">
+                      <i class="fa-solid fa-building" style="color:var(--amber-light); margin-left:4px;"></i>{{ entry.client.name }}
+                    </span>
+                    <span *ngIf="!entry.employee && !entry.client && entry.department" style="color:var(--text-2); font-size:0.82rem;">
+                      <i class="fa-solid fa-sitemap" style="margin-left:4px;"></i>{{ entry.department.name }}
+                    </span>
+                    <span *ngIf="!entry.employee && !entry.client && !entry.department" style="color:var(--text-3); font-size:0.8rem;">-</span>
                   </td>
                   <td><span class="method-badge">{{ getPaymentMethodLabel(entry.payment_method) }}</span></td>
-                  <td style="font-weight:700;" [ngClass]="entry.type === 'income' ? 'text-success' : 'text-danger'">
-                    {{ entry.type === 'income' ? '+' : '-' }}{{ entry.amount | number:'1.2-2' }} ج.م
+                  <td style="font-weight:800; white-space:nowrap;" [ngClass]="entry.type === 'income' || entry.type === 'custody_returned' ? 'text-success' : 'text-danger'">
+                    {{ entry.type === 'income' || entry.type === 'custody_returned' ? '+' : '-' }}{{ entry.amount | number:'1.2-2' }} ج.م
                   </td>
-                  <td style="color:var(--text-2);">{{ entry.description }}</td>
-                  <td style="text-align:center;">
+                  <td style="color:var(--text-2); max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ entry.description || '-' }}</td>
+                  <td style="text-align:center;" (click)="$event.stopPropagation()">
                     <div style="display:flex; gap:6px; justify-content:center; align-items:center;">
+                      <button type="button" class="action-icon-btn btn-emerald" (click)="openLedgerDetailModal(entry)" data-tooltip="عرض تفاصيل وسجل القيد" title="عرض تفاصيل وسجل القيد">
+                        <i class="fa-solid fa-eye"></i>
+                      </button>
                       <button type="button" class="action-icon-btn btn-teal" (click)="openEditLedgerModal(entry)" data-tooltip="تعديل المعاملة" title="تعديل المعاملة">
                         <i class="fa-solid fa-pen-to-square"></i>
                       </button>
@@ -284,7 +374,7 @@ import { ConfirmService } from '../../services/confirm.service';
                   </td>
                 </tr>
                 <tr *ngIf="ledgerEntries.length === 0">
-                  <td colspan="7">
+                  <td colspan="8">
                     <div class="empty-state">
                       <div class="empty-state-icon"><i class="fa-solid fa-folder-open"></i></div>
                       <div class="empty-state-title">لا توجد قيود مالية</div>
@@ -341,7 +431,7 @@ import { ConfirmService } from '../../services/confirm.service';
               <i class="fa-solid fa-hand-holding-dollar" style="color:var(--teal-light);"></i> حسابات عهدة الموظفين
             </h3>
             <p style="font-size:0.8rem; color:var(--text-2); margin-top:4px; margin-bottom:0;">
-              متابعة وتسوية العهد المالية المباشرة والمسلمة لمدراء الأقسام والموظفين
+              متابعة وتسوية العهد المالية المباشرة والمسلمة لمدراء الأقسام والموظفين — اضغط على أي عهدة لعرض تفاصيلها أو على اسم الموظف لفتح كشف حسابه
             </p>
           </div>
           <button type="button" class="btn btn-action primary" (click)="openIssueCustodyModal()" style="padding:9px 18px; font-weight:700;">
@@ -355,27 +445,38 @@ import { ConfirmService } from '../../services/confirm.service';
                 <tr>
                   <th>الموظف</th>
                   <th>العهدة المصروفة</th>
-                  <th>المسترد</th>
+                  <th>المسترد للخزينة</th>
                   <th>المنصرف الفعلي</th>
+                  <th>ملاحظات وبيان العهدة</th>
                   <th>الحالة</th>
-                  <th>الإجراءات</th>
+                  <th style="text-align:center;">التفاصيل والإجراءات</th>
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let custody of custodyAccounts">
-                  <td style="font-weight:700; color:var(--text);">{{ custody.employee?.name }}</td>
-                  <td>{{ custody.issued_amount | number:'1.2-2' }} ج.م</td>
-                  <td style="color:var(--emerald-light);">{{ custody.returned_amount | number:'1.2-2' }} ج.م</td>
+                <tr *ngFor="let custody of custodyAccounts" class="clickable-finance-row" (click)="openCustodyDetailModal(custody)" title="اضغط لعرض تفاصيل العهدة وسجلها">
+                  <td style="font-weight:700; color:var(--text);" (click)="$event.stopPropagation(); openEmployeeStatementById(custody.employee_id || custody.employee?.id, custody.employee?.name)">
+                    <span class="interactive-entity-pill" title="اضغط لفتح كشف حساب الموظف الكامل">
+                      <i class="fa-solid fa-user-tie" style="color:var(--teal-light); margin-left:5px;"></i>{{ custody.employee?.name || 'موظف' }}
+                    </span>
+                  </td>
+                  <td style="font-weight:700;">{{ custody.issued_amount | number:'1.2-2' }} ج.م</td>
+                  <td style="color:var(--emerald-light); font-weight:700;">{{ custody.returned_amount | number:'1.2-2' }} ج.م</td>
                   <td style="color:var(--rose-light); font-weight:700;">{{ (custody.issued_amount - custody.returned_amount) | number:'1.2-2' }} ج.م</td>
+                  <td style="color:var(--text-2); font-size:0.82rem; max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ custody.notes || 'بدون ملاحظات' }}</td>
                   <td><span class="badge" [ngClass]="getCustodyStatusClass(custody.status)">{{ getCustodyStatusLabel(custody.status) }}</span></td>
-                  <td>
-                    <button *ngIf="custody.status === 'open'" class="action-icon-btn btn-emerald" (click)="openReturnCustodyModal(custody)" data-tooltip="تسوية وتصفية حساب العهدة" title="تسوية وتصفية حساب العهدة">
-                      <i class="fa-solid fa-file-invoice-dollar"></i>
-                    </button>
+                  <td style="text-align:center;" (click)="$event.stopPropagation()">
+                    <div style="display:flex; gap:6px; justify-content:center; align-items:center;">
+                      <button type="button" class="action-icon-btn btn-teal" (click)="openCustodyDetailModal(custody)" data-tooltip="تفاصيل العهدة" title="تفاصيل العهدة">
+                        <i class="fa-solid fa-eye"></i>
+                      </button>
+                      <button *ngIf="custody.status === 'open'" class="action-icon-btn btn-emerald" (click)="openReturnCustodyModal(custody)" data-tooltip="تسوية وتصفية حساب العهدة" title="تسوية وتصفية حساب العهدة">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                      </button>
+                    </div>
                   </td>
                 </tr>
                 <tr *ngIf="custodyAccounts.length === 0">
-                  <td colspan="6">
+                  <td colspan="7">
                     <div class="empty-state" style="padding:28px 16px; text-align:center;">
                       <div class="empty-state-icon" style="font-size:1.6rem; color:var(--violet-light); margin-bottom:8px;"><i class="fa-solid fa-hand-holding-dollar"></i></div>
                       <div class="empty-state-title" style="font-size:0.92rem; font-weight:700; color:var(--text);">لا توجد عهد مالية مصروفة</div>
@@ -392,7 +493,12 @@ import { ConfirmService } from '../../services/confirm.service';
       <!-- TAB 4: PARTNER SPLITS -->
       <div class="tab-content" *ngIf="activeTab === 'partners'">
         <div class="section-card glass-panel">
-          <h3 style="font-size:1rem; color:var(--text); font-weight:700;"><i class="fa-solid fa-users-rectangle" style="color:var(--amber-light);"></i> تقرير توزيع أرباح الشركاء في المراكز والأقسام</h3>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h3 style="font-size:1rem; color:var(--text); font-weight:700; margin:0;"><i class="fa-solid fa-users-rectangle" style="color:var(--amber-light);"></i> تقرير توزيع أرباح الشركاء في المراكز والأقسام</h3>
+              <p style="font-size:0.78rem; color:var(--text-2); margin:4px 0 0 0;">اضغط على أي قسم أو شريك لعرض تفاصيل الإيرادات والمصروفات وتكلفة المهام وحساب الشراكة</p>
+            </div>
+          </div>
           <div class="table-responsive margin-top">
             <table class="crm-table">
               <thead>
@@ -405,21 +511,27 @@ import { ConfirmService } from '../../services/confirm.service';
                   <th>صافي الربح</th>
                   <th>حصة الشريك الصافية</th>
                   <th>حصة الوكالة الصافية</th>
+                  <th style="text-align:center;">التفاصيل</th>
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let ps of partnerSplits">
-                  <td style="font-weight:700; color:var(--text);">{{ ps.department_name }}</td>
-                  <td style="color:var(--text-2);">{{ ps.partner_name }}</td>
+                <tr *ngFor="let ps of partnerSplits" class="clickable-finance-row" (click)="openPartnerDetailModal(ps)" title="اضغط لعرض تفاصيل إيرادات ومصروفات القسم والشريك">
+                  <td style="font-weight:700; color:var(--text);"><span class="interactive-entity-link">{{ ps.department_name }}</span></td>
+                  <td style="color:var(--text-2); font-weight:600;">{{ ps.partner_name }}</td>
                   <td><span class="badge badge-a">{{ ps.partner_percentage }}%</span></td>
-                  <td style="color:var(--emerald-light);">{{ ps.total_income | number:'1.2-2' }} ج.م</td>
-                  <td style="color:var(--rose-light);">{{ ps.total_expenses | number:'1.2-2' }} ج.م</td>
+                  <td style="color:var(--emerald-light); font-weight:700;">{{ ps.total_income | number:'1.2-2' }} ج.م</td>
+                  <td style="color:var(--rose-light); font-weight:700;">{{ ps.total_expenses | number:'1.2-2' }} ج.م</td>
                   <td style="font-weight:700; color:var(--text);">{{ ps.net_profit | number:'1.2-2' }} ج.م</td>
                   <td style="color:var(--amber-light); font-weight:700;">{{ ps.partner_share | number:'1.2-2' }} ج.م</td>
                   <td style="color:var(--emerald-light); font-weight:700;">{{ ps.company_share | number:'1.2-2' }} ج.م</td>
+                  <td style="text-align:center;" (click)="$event.stopPropagation()">
+                    <button type="button" class="btn-action primary" (click)="openPartnerDetailModal(ps)">
+                      <i class="fa-solid fa-eye"></i> كشف الشريك
+                    </button>
+                  </td>
                 </tr>
                 <tr *ngIf="partnerSplits.length === 0">
-                  <td colspan="8">
+                  <td colspan="9">
                     <div class="empty-state" style="padding:28px 16px; text-align:center;">
                       <div class="empty-state-icon" style="font-size:1.6rem; color:var(--amber-light); margin-bottom:8px;"><i class="fa-solid fa-users-slash"></i></div>
                       <div class="empty-state-title" style="font-size:0.92rem; font-weight:700; color:var(--text);">لا توجد بيانات أرباح شركاء</div>
@@ -439,7 +551,7 @@ import { ConfirmService } from '../../services/confirm.service';
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
             <div>
               <h3 style="font-size:1rem; color:var(--text); font-weight:700; margin:0;"><i class="fa-solid fa-money-check-dollar" style="color:var(--teal-light); margin-left:6px;"></i> ملخص المرتبات والمستحقات المالية للموظفين</h3>
-              <p style="font-size:0.78rem; color:var(--text-2); margin-top:4px; margin-bottom:0;">المعادلة: المستحق الصافي = الراتب الأساسي + أرباح المهام + العمولات - السلف - الخصومات + المكافآت</p>
+              <p style="font-size:0.78rem; color:var(--text-2); margin-top:4px; margin-bottom:0;">اضغط على أي موظف لفتح كشف حسابه التفصيلي (الراتب، أرباح المهام، العمولات، الحوافز والمكافآت، الخصومات، السلف، وسجل الأعمال)</p>
             </div>
             <div style="min-width:280px;">
               <app-prime-picker-select
@@ -463,27 +575,37 @@ import { ConfirmService } from '../../services/confirm.service';
                   <th>العمولات</th>
                   <th>السلف (-)</th>
                   <th>الخصومات (-)</th>
-                  <th>المكافآت (+)</th>
+                  <th>الحوافز والمكافآت (+)</th>
                   <th>الصافي المستحق</th>
-                  <th class="no-print">إجراءات والكشف</th>
+                  <th class="no-print" style="text-align:center;">إجراءات والكشف</th>
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let p of payrollSummary">
-                  <td style="font-weight:700; color:var(--text);">{{ p.employee_name }}</td>
+                <tr *ngFor="let p of payrollSummary" class="clickable-finance-row" (click)="selectEmployeeForStatement(p)" title="اضغط لفتح كشف الحساب التفصيلي للموظف (المرتب، الحوافز، الخصومات، السلف، والمهام)">
+                  <td style="font-weight:700; color:var(--text);">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <span class="row-avatar-mini">{{ (p.employee_name || 'م')[0] }}</span>
+                      <div>
+                        <div class="interactive-entity-link">{{ p.employee_name }}</div>
+                        <small style="color:var(--text-3); font-size:0.72rem; font-weight:500;">{{ p.tasks_count || 0 }} مهام منجزة • {{ (p.ledger_entries?.length || 0) }} حركات مالية</small>
+                      </div>
+                    </div>
+                  </td>
                   <td style="color:var(--text-2);">{{ p.department_name }}</td>
                   <td><span class="badge badge-v">{{ getPaymentTypeLabel(p.payment_type) }}</span></td>
-                  <td>{{ p.base_salary | number:'1.2-2' }}</td>
-                  <td>{{ p.task_earnings | number:'1.2-2' }}</td>
-                  <td style="color:var(--teal-light);">{{ p.commission_earnings | number:'1.2-2' }}</td>
-                  <td style="color:var(--rose-light);">-{{ p.advances | number:'1.2-2' }}</td>
-                  <td style="color:var(--rose-light);">-{{ p.deductions | number:'1.2-2' }}</td>
-                  <td style="color:var(--emerald-light);">+{{ p.bonuses | number:'1.2-2' }}</td>
+                  <td style="font-weight:700;">{{ p.base_salary | number:'1.2-2' }}</td>
+                  <td style="font-weight:600;">{{ p.task_earnings | number:'1.2-2' }}</td>
+                  <td style="color:var(--teal-light); font-weight:600;">{{ p.commission_earnings | number:'1.2-2' }}</td>
+                  <td style="color:var(--rose-light); font-weight:700;">-{{ p.advances | number:'1.2-2' }}</td>
+                  <td style="color:var(--rose-light); font-weight:700;">-{{ p.deductions | number:'1.2-2' }}</td>
+                  <td style="color:var(--emerald-light); font-weight:700;">+{{ p.bonuses | number:'1.2-2' }}</td>
                   <td style="color:var(--teal-light); font-weight:800; font-size:0.95rem;">{{ p.net_payable | number:'1.2-2' }} ج.م</td>
-                  <td class="no-print">
-                    <button type="button" class="btn-action primary" (click)="selectEmployeeForStatement(p)" title="عرض كشف حساب وأعمال الموظف">
-                      <i class="fa-solid fa-file-invoice-dollar"></i> كشف العمل والحساب
-                    </button>
+                  <td class="no-print" style="text-align:center;" (click)="$event.stopPropagation()">
+                    <div style="display:flex; gap:6px; justify-content:center; align-items:center;">
+                      <button type="button" class="btn-action primary" (click)="selectEmployeeForStatement(p)" title="عرض كشف حساب وأعمال الموظف">
+                        <i class="fa-solid fa-file-invoice-dollar"></i> كشف الحساب والسجل
+                      </button>
+                    </div>
                   </td>
                 </tr>
                 <tr *ngIf="payrollSummary.length === 0">
@@ -499,12 +621,102 @@ import { ConfirmService } from '../../services/confirm.service';
             </table>
           </div>
         </div>
-
-
       </div>
 
       <!-- TAB 6: FIXED ASSETS & CAPITAL -->
       <div class="tab-content" *ngIf="activeTab === 'assets'">
+        <!-- Capital & Assets KPI Strip -->
+        <div class="kpi-grid" style="margin-bottom:16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+          <div class="kpi-card glass-panel">
+            <div class="kpi-header">
+              <span class="kpi-title">إجمالي رأس مال الشركاء</span>
+              <div class="kpi-icon icon-violet"><i class="fa-solid fa-users"></i></div>
+            </div>
+            <div class="kpi-value text-violet">{{ (partnersMeta.total_capital || 0) | number:'1.2-2' }} <small>ج.م</small></div>
+            <div class="kpi-footer"><span class="kpi-subtext">{{ partners.length }} شركاء مسجلين</span></div>
+          </div>
+
+          <div class="kpi-card glass-panel">
+            <div class="kpi-header">
+              <span class="kpi-title">المسحوب للأصول الثابتة</span>
+              <div class="kpi-icon icon-rose"><i class="fa-solid fa-boxes-packing"></i></div>
+            </div>
+            <div class="kpi-value text-rose">-{{ (partnersMeta.total_fixed_assets || 0) | number:'1.2-2' }} <small>ج.م</small></div>
+            <div class="kpi-footer"><span class="kpi-subtext">تُخصم تلقائياً من رأس مال الشركة</span></div>
+          </div>
+
+          <div class="kpi-card glass-panel">
+            <div class="kpi-header">
+              <span class="kpi-title">صافي رأس المال المتبقي</span>
+              <div class="kpi-icon icon-emerald"><i class="fa-solid fa-vault"></i></div>
+            </div>
+            <div class="kpi-value" [ngClass]="(partnersMeta.remaining_capital || 0) >= 0 ? 'text-emerald' : 'text-rose'">
+              {{ (partnersMeta.remaining_capital || 0) | number:'1.2-2' }} <small>ج.م</small>
+            </div>
+            <div class="kpi-footer"><span class="kpi-subtext">رأس المال المدفوع - الأصول الثابتة</span></div>
+          </div>
+        </div>
+
+        <!-- Partners & Capital Table -->
+        <div class="section-card glass-panel" style="margin-bottom:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+            <div>
+              <h3 style="font-size:1rem; color:var(--text); font-weight:700; margin:0;">
+                <i class="fa-solid fa-handshake" style="color:var(--teal-light); margin-left:6px;"></i> الشركاء وحصص رأس المال
+              </h3>
+              <p style="font-size:0.78rem; color:var(--text-2); margin-top:4px; margin-bottom:0;">
+                سجل الشركاء والمبالغ المدفوعة من كل شريك — تُحسب نسبة الشراكة المئوية تلقائياً من إجمالي رأس المال.
+              </p>
+            </div>
+            <button type="button" class="btn-action primary" (click)="openAddPartnerModal()">
+              <i class="fa-solid fa-user-plus"></i> إضافة شريك جديد
+            </button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="crm-table">
+              <thead>
+                <tr>
+                  <th>اسم الشريك</th>
+                  <th>الهاتف</th>
+                  <th>البريد الإلكتروني</th>
+                  <th>المبلغ المدفوع (ج.م)</th>
+                  <th>نسبة الشراكة (%)</th>
+                  <th>ملاحظات</th>
+                  <th style="text-align:center;">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let partner of partners">
+                  <td style="font-weight:700; color:var(--text);">{{ partner.name }}</td>
+                  <td style="color:var(--text-2); direction:ltr; text-align:right;">{{ partner.phone || '-' }}</td>
+                  <td style="color:var(--text-2);">{{ partner.email || '-' }}</td>
+                  <td style="color:var(--emerald-light); font-weight:800;">{{ partner.paid_amount | number:'1.2-2' }} ج.م</td>
+                  <td>
+                    <span class="badge badge-v" style="font-weight:800;">{{ partner.partnership_percentage | number:'1.2-2' }}%</span>
+                  </td>
+                  <td style="color:var(--text-2); font-size:0.82rem;">{{ partner.notes || '-' }}</td>
+                  <td style="text-align:center;">
+                    <div style="display:flex; gap:6px; justify-content:center;">
+                      <button type="button" class="action-icon-btn btn-teal" (click)="openEditPartnerModal(partner)" title="تعديل بيانات الشريك">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                      </button>
+                      <button type="button" class="action-icon-btn btn-rose" (click)="deletePartner(partner)" title="حذف الشريك">
+                        <i class="fa-solid fa-trash-can"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngIf="partners.length === 0">
+                  <td colspan="7" style="text-align:center; padding:24px; color:var(--text-2);">
+                    لا يوجد شركاء مسجلون حالياً. انقر على "إضافة شريك جديد" لتسجيل حصص رأس المال.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         <div class="section-card glass-panel">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
             <div>
@@ -512,7 +724,7 @@ import { ConfirmService } from '../../services/confirm.service';
                 <i class="fa-solid fa-vault" style="color:var(--violet-light); margin-left:6px;"></i> سجل الأصول الثابتة ورأس المال
               </h3>
               <p style="font-size:0.78rem; color:var(--text-2); margin-top:4px; margin-bottom:0;">
-                سجل الأجهزة والمعدات والأصول المملوكة للشركة وتقييمها المالي.
+                سجل الأجهزة والمعدات والأصول المملوكة للشركة وتقييمها المالي — اضغط على أي أصل لعرض بطاقة تفاصيله الكاملة.
               </p>
             </div>
             <button type="button" class="btn-action primary" (click)="openAddAssetModal()">
@@ -529,18 +741,24 @@ import { ConfirmService } from '../../services/confirm.service';
                   <th>قيمة الأصل (ج.م)</th>
                   <th>تاريخ الشراء / الاستحواذ</th>
                   <th>التفاصيل والملاحظات</th>
+                  <th style="text-align:center;">عرض</th>
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let a of fixedAssets">
-                  <td style="font-weight:700; color:var(--text);">{{ a.name }}</td>
+                <tr *ngFor="let a of fixedAssets" class="clickable-finance-row" (click)="openAssetDetailModal(a)">
+                  <td style="font-weight:700; color:var(--text);"><span class="interactive-entity-link">{{ a.name }}</span></td>
                   <td style="color:var(--text-2);">{{ a.department?.name || 'عام / الشركة' }}</td>
                   <td style="color:var(--emerald-light); font-weight:800; font-size:0.95rem;">{{ a.value | number:'1.2-2' }} ج.م</td>
                   <td style="color:var(--text-2);">{{ a.purchase_date || 'غير محدد' }}</td>
                   <td style="color:var(--text-2); font-size:0.82rem;">{{ a.notes || '-' }}</td>
+                  <td style="text-align:center;" (click)="$event.stopPropagation()">
+                    <button type="button" class="action-icon-btn btn-teal" (click)="openAssetDetailModal(a)" title="تفاصيل الأصل">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                  </td>
                 </tr>
                 <tr *ngIf="fixedAssets.length === 0">
-                  <td colspan="5" style="text-align:center; padding:24px; color:var(--text-2);">
+                  <td colspan="6" style="text-align:center; padding:24px; color:var(--text-2);">
                     لا توجد أصول ثابتة مسجلة حالياً. انقر على "إضافة أصل ثابت جديد" لإضافة أصل.
                   </td>
                 </tr>
@@ -590,7 +808,7 @@ import { ConfirmService } from '../../services/confirm.service';
                 placeholder="اختر طريقة الدفع..."
               ></app-prime-picker-select>
             </div>
-            <div class="form-group">
+            <div class="form-group" *ngIf="ledgerForm.get('type')?.value !== 'income'">
               <label>القسم / المركز المرتبط</label>
               <app-prime-picker-select
                 formControlName="department_id"
@@ -600,7 +818,7 @@ import { ConfirmService } from '../../services/confirm.service';
                 placeholder="اختر القسم..."
               ></app-prime-picker-select>
             </div>
-            <div class="form-group">
+            <div class="form-group" *ngIf="ledgerForm.get('type')?.value !== 'income'">
               <label>الموظف المستلم / المرتبط بالحركة</label>
               <app-prime-picker-select
                 formControlName="employee_id"
@@ -610,9 +828,45 @@ import { ConfirmService } from '../../services/confirm.service';
                 placeholder="اختر الموظف (سلفة، حافز، مرتب...)..."
               ></app-prime-picker-select>
             </div>
+            <div class="form-group" *ngIf="ledgerForm.get('type')?.value === 'income'">
+              <label>العميل <span class="required">*</span></label>
+              <app-prime-picker-select
+                formControlName="client_id"
+                [items]="clientsList"
+                optionLabel="name"
+                optionValue="id"
+                placeholder="اختر العميل..."
+              ></app-prime-picker-select>
+            </div>
+            <div class="form-group" *ngIf="ledgerForm.get('type')?.value === 'income'">
+              <label>الصفقة المرتبطة (اختياري)</label>
+              <app-prime-picker-select
+                formControlName="deal_id"
+                [items]="filteredClientDeals"
+                optionLabel="title"
+                optionValue="id"
+                placeholder="اختر الصفقة (اختياري)..."
+              ></app-prime-picker-select>
+            </div>
             <div class="form-group">
               <label>تاريخ القيد</label>
               <p-datepicker formControlName="date" dateFormat="yy-mm-dd" [showIcon]="true" [iconDisplay]="'input'" [appendTo]="'body'" placeholder="اختر تاريخ القيد..." styleClass="w-full"></p-datepicker>
+            </div>
+            <div class="form-group full-width" *ngIf="salaryCapInfo && salaryCapInfo.base_salary > 0 && ledgerForm.get('type')?.value === 'expense'">
+              <div style="padding:10px 14px; border-radius:10px; border:1px solid;"
+                   [style.border-color]="isSalaryCapExceeded ? 'rgba(244,63,94,0.5)' : 'rgba(20,184,166,0.35)'"
+                   [style.background]="isSalaryCapExceeded ? 'rgba(244,63,94,0.12)' : 'rgba(20,184,166,0.08)'">
+                <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.82rem; font-weight:700;">
+                  <span>المرتب الأساسي: <strong>{{ salaryCapInfo.base_salary | number:'1.2-2' }} ج.م</strong></span>
+                  <span>المسحوب هذا الشهر (مرتب/سلف/خصم/غياب): <strong>{{ salaryCapInfo.used_amount | number:'1.2-2' }} ج.م</strong></span>
+                  <span [style.color]="isSalaryCapExceeded ? '#fb7185' : '#2dd4bf'">
+                    المتبقي المسموح به: <strong>{{ salaryCapInfo.remaining_amount | number:'1.2-2' }} ج.م</strong>
+                  </span>
+                </div>
+                <div *ngIf="isSalaryCapExceeded" style="margin-top:6px; color:#fb7185; font-size:0.82rem; font-weight:800;">
+                  <i class="fa-solid fa-triangle-exclamation"></i> تنبيه: المبلغ المدخل أكبر من المتبقي من حق الموظف في مرتب هذا الشهر! لا يمكن صرف أكثر من المتبقي ({{ salaryCapInfo.remaining_amount | number:'1.2-2' }} ج.م).
+                </div>
+              </div>
             </div>
             <div class="form-group full-width">
               <label>الوصف والملاحظات</label>
@@ -622,7 +876,7 @@ import { ConfirmService } from '../../services/confirm.service';
 
           <div class="dialog-footer-actions">
             <button type="button" class="btn-dialog-cancel" (click)="closeLedgerModal()">إلغاء</button>
-            <button type="submit" class="btn-dialog-submit" [disabled]="ledgerForm.invalid || loading">
+            <button type="submit" class="btn-dialog-submit" [disabled]="ledgerForm.invalid || loading || isSalaryCapExceeded">
               {{ loading ? 'جاري المعالجة...' : (editingLedgerId ? 'تأكيد وتعديل القيد' : 'تأكيد وحفظ القيد') }}
             </button>
           </div>
@@ -686,7 +940,7 @@ import { ConfirmService } from '../../services/confirm.service';
       <p-dialog [(visible)]="showReturnCustodyModal" [modal]="true" [dismissableMask]="true" [appendTo]="'body'" (onHide)="closeReturnCustodyModal()" header="تسوية وتصفية عهدة مالية" [style]="{ width: '92vw', maxWidth: '500px' }">
         <div style="padding:10px 0; display:flex; flex-direction:column; gap:16px;" *ngIf="selectedCustody">
           
-          <div style="background:rgba(99, 102, 241, 0.08); border:1px solid var(--border); border-radius: 8px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div style="background:rgba(44, 170, 160, 0.08); border:1px solid var(--border); border-radius: 8px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <span style="font-size:0.88rem; color:var(--text-2);">الموظف: <strong style="color:var(--text);">{{ selectedCustody.employee?.name }}</strong></span>
             <span style="font-size:0.88rem; color:var(--text-2);">مبلغ العهدة الأصلي: <strong style="color:var(--violet-light);">{{ selectedCustody.issued_amount | number:'1.2-2' }} ج.م</strong></span>
           </div>
@@ -730,92 +984,211 @@ import { ConfirmService } from '../../services/confirm.service';
         </div>
       </p-dialog>
 
-      <!-- PrimeNG Dialog: Employee Statement & Performance Modal -->
+      <!-- PrimeNG Dialog: Comprehensive Employee Statement, Salary, Bonuses, Deductions & Work History Modal -->
       <p-dialog
         [(visible)]="showStatementModal"
         [modal]="true"
         [dismissableMask]="true"
         [appendTo]="'body'"
-        [header]="'كشف حساب وتقرير أداء الموظف: ' + (selectedEmployeeStatement?.employee_name || '')"
-        [style]="{ width: '92vw', maxWidth: '960px' }"
+        [header]="'كشف الحساب والسجل المالي التفصيلي للموظف: ' + (selectedEmployeeStatement?.employee_name || '')"
+        [style]="{ width: '94vw', maxWidth: '1080px' }"
       >
         <div *ngIf="selectedEmployeeStatement" style="padding: 8px 0;">
-          <!-- Employee Meta Subtitle -->
-          <div style="background:rgba(99, 102, 241, 0.06); border:1px solid var(--border); border-radius: 8px; padding:12px 16px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <div>
-              <h4 style="font-size:0.95rem; font-weight:800; color:var(--text); margin:0;">
-                {{ selectedEmployeeStatement.employee_name }}
-              </h4>
-              <span style="font-size:0.8rem; color:var(--text-2);">
-                القسم: <strong>{{ selectedEmployeeStatement.department_name }}</strong> | نظام الدفع: <span class="badge badge-v">{{ getPaymentTypeLabel(selectedEmployeeStatement.payment_type) }}</span>
+          <!-- Employee Header Banner & Quick Financial Actions -->
+          <div class="emp-statement-hero">
+            <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+              <div class="emp-statement-avatar">{{ (selectedEmployeeStatement.employee_name || 'م')[0] }}</div>
+              <div>
+                <h4 style="font-size:1.1rem; font-weight:800; color:var(--text); margin:0 0 4px 0; display:flex; align-items:center; gap:8px;">
+                  {{ selectedEmployeeStatement.employee_name }}
+                  <span class="badge badge-v">{{ getPaymentTypeLabel(selectedEmployeeStatement.payment_type) }}</span>
+                </h4>
+                <div style="font-size:0.8rem; color:var(--text-2); display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                  <span><i class="fa-solid fa-sitemap" style="color:var(--teal-light); margin-left:4px;"></i> القسم: <strong>{{ selectedEmployeeStatement.department_name }}</strong></span>
+                  <span *ngIf="selectedEmployeeStatement.employee_phone"><i class="fa-solid fa-phone" style="color:var(--teal-light); margin-left:4px;"></i> {{ selectedEmployeeStatement.employee_phone }}</span>
+                  <span *ngIf="selectedEmployeeStatement.employee_email"><i class="fa-solid fa-envelope" style="color:var(--teal-light); margin-left:4px;"></i> {{ selectedEmployeeStatement.employee_email }}</span>
+                  <span *ngIf="filterFromDate || filterToDate"><i class="fa-regular fa-calendar" style="color:var(--amber-light); margin-left:4px;"></i> الفترة: {{ filterFromDate ? formatDatePayload(filterFromDate) : 'البداية' }} إلى {{ filterToDate ? formatDatePayload(filterToDate) : 'اليوم' }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Actions for Employee Financials -->
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn-quick-fin bonus" (click)="openQuickEmployeeEntry(selectedEmployeeStatement, 'bonus')">
+                <i class="fa-solid fa-gift"></i> + مكافأة / حافز
+              </button>
+              <button type="button" class="btn-quick-fin deduction" (click)="openQuickEmployeeEntry(selectedEmployeeStatement, 'deduction')">
+                <i class="fa-solid fa-circle-minus"></i> - خصم / جزاء
+              </button>
+              <button type="button" class="btn-quick-fin advance" (click)="openQuickEmployeeEntry(selectedEmployeeStatement, 'advance')">
+                <i class="fa-solid fa-hand-holding-dollar"></i> - تسجيل سلفة
+              </button>
+              <button type="button" class="btn-quick-fin salary" (click)="openQuickEmployeeEntry(selectedEmployeeStatement, 'salary')">
+                <i class="fa-solid fa-money-check-dollar"></i> صرف راتب
+              </button>
+            </div>
+          </div>
+
+          <!-- Actual Working Days (30-Day Standard) Control -->
+          <div class="glass-panel" style="padding:12px 16px; border-radius:10px; border:1px solid var(--border); margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+            <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:0.84rem;">
+              <span><i class="fa-solid fa-calendar-days" style="color:var(--teal-light); margin-left:4px;"></i> أيام الشهر الثابتة: <strong>30 يوم</strong></span>
+              <span>المرتب الأساسي الثابت: <strong>{{ selectedEmployeeStatement.base_salary | number:'1.2-2' }} ج.م</strong></span>
+              <span style="color:var(--amber-light);">
+                المستحق الفعلي للشهر ({{ workingDaysInput }} يوم):
+                <strong>{{ ((selectedEmployeeStatement.base_salary / 30) * (workingDaysInput || 0)) | number:'1.2-2' }} ج.م</strong>
               </span>
             </div>
-            <div style="font-size:0.8rem; color:var(--text-2);" *ngIf="filterFromDate || filterToDate">
-              الفترة: من {{ filterFromDate ? formatDatePayload(filterFromDate) : 'بداية السجل' }} إلى {{ filterToDate ? formatDatePayload(filterToDate) : 'اليوم' }}
+            <div style="display:flex; align-items:center; gap:8px;">
+              <label style="font-size:0.8rem; font-weight:700; color:var(--text-2); margin:0;">أيام العمل الفعلي:</label>
+              <input type="number" min="0" max="30" pInputText [(ngModel)]="workingDaysInput" [ngModelOptions]="{standalone: true}" style="width:76px; text-align:center; padding:6px 8px;" />
+              <button type="button" class="btn-action primary" (click)="saveEmployeeWorkingDays()" [disabled]="savingWorkingDays">
+                <i class="fa-solid fa-check"></i> {{ savingWorkingDays ? 'جاري الحفظ...' : 'حفظ الأيام' }}
+              </button>
             </div>
           </div>
 
-          <!-- KPI Cards for Employee Statement -->
-          <div class="metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin-bottom:24px;">
-            <div class="kpi-card kpi-violet" style="min-height:120px; padding:16px;">
-              <span class="kpi-label">الراتب الأساسي</span>
-              <div class="kpi-value text-violet">{{ selectedEmployeeStatement.base_salary | number:'1.2-2' }} <small>ج.م</small></div>
+          <!-- 7 Detailed Financial Breakdown Cards for Employee -->
+          <div class="emp-breakdown-grid">
+            <div class="emp-fin-box violet" (click)="employeeStatementTab = 'ledger'; employeeLedgerSubFilter = 'salary'">
+              <div class="efb-head">
+                <span>الراتب الأساسي</span>
+                <i class="fa-solid fa-building-user"></i>
+              </div>
+              <div class="efb-val">{{ selectedEmployeeStatement.base_salary | number:'1.2-2' }} <small>ج.م</small></div>
+              <div class="efb-sub">المنصرف من الرواتب: {{ (selectedEmployeeStatement.salaries_paid || 0) | number:'1.2-2' }} ج.م</div>
             </div>
 
-            <div class="kpi-card kpi-teal" style="min-height:120px; padding:16px;">
-              <span class="kpi-label">أرباح المهام والإنتاج</span>
-              <div class="kpi-value text-teal">+{{ selectedEmployeeStatement.task_earnings | number:'1.2-2' }} <small>ج.م</small></div>
-              <small style="color:var(--text-2);">({{ selectedEmployeeStatement.tasks_count }} مهمة مكتملة)</small>
+            <div class="emp-fin-box teal" (click)="employeeStatementTab = 'tasks'">
+              <div class="efb-head">
+                <span>أرباح المهام والإنتاج</span>
+                <i class="fa-solid fa-list-check"></i>
+              </div>
+              <div class="efb-val text-teal">+{{ selectedEmployeeStatement.task_earnings | number:'1.2-2' }} <small>ج.م</small></div>
+              <div class="efb-sub">إجمالي {{ selectedEmployeeStatement.tasks_count || 0 }} مهمة مكتملة</div>
             </div>
 
-            <div class="kpi-card kpi-emerald" style="min-height:120px; padding:16px;">
-              <span class="kpi-label">العمولات والمبيعات</span>
-              <div class="kpi-value text-emerald">+{{ selectedEmployeeStatement.commission_earnings | number:'1.2-2' }} <small>ج.م</small></div>
+            <div class="emp-fin-box cyan" (click)="employeeStatementTab = 'commissions'">
+              <div class="efb-head">
+                <span>العمولات والمبيعات</span>
+                <i class="fa-solid fa-percent"></i>
+              </div>
+              <div class="efb-val" style="color:#06b6d4;">+{{ selectedEmployeeStatement.commission_earnings | number:'1.2-2' }} <small>ج.م</small></div>
+              <div class="efb-sub">{{ (selectedEmployeeStatement.sales_deals_list?.length || 0) }} صفقات مبيعات</div>
             </div>
 
-            <div class="kpi-card kpi-rose" style="min-height:120px; padding:16px;">
-              <span class="kpi-label">السلف والخصومات</span>
-              <div class="kpi-value text-rose">-{{ (selectedEmployeeStatement.advances + selectedEmployeeStatement.deductions) | number:'1.2-2' }} <small>ج.م</small></div>
+            <div class="emp-fin-box emerald" (click)="employeeStatementTab = 'ledger'; employeeLedgerSubFilter = 'bonus'">
+              <div class="efb-head">
+                <span>الحوافز والمكافآت (+)</span>
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <div class="efb-val text-emerald">+{{ (selectedEmployeeStatement.bonuses || 0) | number:'1.2-2' }} <small>ج.م</small></div>
+              <div class="efb-sub">{{ getEmployeeEntriesBySubtype('bonus').length }} حركات مكافأة وحافز</div>
             </div>
 
-            <div class="kpi-card kpi-amber" style="min-height:120px; padding:16px;">
-              <span class="kpi-label">الصافي المستحق للموظف</span>
-              <div class="kpi-value text-amber" style="font-size:1.6rem; font-weight:900;">{{ selectedEmployeeStatement.net_payable | number:'1.2-2' }} <small>ج.م</small></div>
+            <div class="emp-fin-box rose" (click)="employeeStatementTab = 'ledger'; employeeLedgerSubFilter = 'deduction'">
+              <div class="efb-head">
+                <span>الخصومات والجزاءات (-)</span>
+                <i class="fa-solid fa-arrow-trend-down"></i>
+              </div>
+              <div class="efb-val text-rose">-{{ (selectedEmployeeStatement.deductions || 0) | number:'1.2-2' }} <small>ج.م</small></div>
+              <div class="efb-sub">{{ getEmployeeEntriesBySubtype('deduction').length }} حركات خصم مسجلة</div>
+            </div>
+
+            <div class="emp-fin-box coral" (click)="employeeStatementTab = 'ledger'; employeeLedgerSubFilter = 'advance'">
+              <div class="efb-head">
+                <span>السلف والمسحوبات (-)</span>
+                <i class="fa-solid fa-Money-bill-transfer"></i>
+              </div>
+              <div class="efb-val text-rose">-{{ (selectedEmployeeStatement.advances || 0) | number:'1.2-2' }} <small>ج.م</small></div>
+              <div class="efb-sub">{{ getEmployeeEntriesBySubtype('advance').length }} سلف مسجلة على الموظف</div>
+            </div>
+
+            <div class="emp-fin-box amber highlight-net">
+              <div class="efb-head">
+                <span>الصافي المستحق للموظف</span>
+                <i class="fa-solid fa-scale-balanced"></i>
+              </div>
+              <div class="efb-val text-amber" style="font-size:1.55rem;">{{ selectedEmployeeStatement.net_payable | number:'1.2-2' }} <small>ج.م</small></div>
+              <div class="efb-sub">شامل الراتب + المهام + الحوافز - الخصومات والسلف</div>
             </div>
           </div>
 
-          <!-- Direct Ledger Transactions (سجل السلف، الحوافز، الخصومات) -->
-          <div style="margin-top:20px; background:rgba(255,255,255,0.02); border:1px solid var(--border); border-radius:8px; padding:16px;">
-            <h4 style="font-size:0.95rem; font-weight:800; color:var(--text); margin-bottom:12px; display:flex; align-items:center; gap:8px;">
-              <i class="fa-solid fa-receipt" style="color:var(--amber);"></i> سجل القيود المالية المباشرة (السلف، الحوافز، الخصومات، الرواتب)
-            </h4>
+          <!-- Equation Formula Strip -->
+          <div class="formula-explain-bar">
+            <span class="feb-title"><i class="fa-solid fa-calculator"></i> تفصيل معادلة المستحق:</span>
+            <span>المستحق الفعلي ({{ (selectedEmployeeStatement.prorated_salary ?? selectedEmployeeStatement.base_salary) | number:'1.0-0' }})</span>
+            <span>+ المهام ({{ selectedEmployeeStatement.task_earnings | number:'1.0-0' }})</span>
+            <span>+ العمولات ({{ selectedEmployeeStatement.commission_earnings | number:'1.0-0' }})</span>
+            <span style="color:var(--emerald-light);">+ الحوافز ({{ (selectedEmployeeStatement.bonuses || 0) | number:'1.0-0' }})</span>
+            <span style="color:var(--rose-light);">- الخصومات ({{ (selectedEmployeeStatement.deductions || 0) | number:'1.0-0' }})</span>
+            <span style="color:var(--rose-light);">- السلف ({{ (selectedEmployeeStatement.advances || 0) | number:'1.0-0' }})</span>
+            <strong style="color:var(--amber-light);">= {{ selectedEmployeeStatement.net_payable | number:'1.2-2' }} ج.م</strong>
+          </div>
 
-            <div class="table-responsive" style="max-height: 260px; overflow-y: auto;">
+          <!-- Sub-Tabs inside Employee Statement -->
+          <div class="finance-tabs-nav glass-panel" style="margin-top:16px; margin-bottom:16px;">
+            <button type="button" [class.active]="employeeStatementTab === 'ledger'" (click)="employeeStatementTab = 'ledger'">
+              <i class="fa-solid fa-receipt"></i> سجل الحركات المالية ({{ selectedEmployeeStatement.ledger_entries?.length || 0 }})
+            </button>
+            <button type="button" [class.active]="employeeStatementTab === 'tasks'" (click)="employeeStatementTab = 'tasks'">
+              <i class="fa-solid fa-list-check"></i> سجل المهام والإنتاج ({{ selectedEmployeeStatement.tasks_count || 0 }})
+            </button>
+            <button type="button" [class.active]="employeeStatementTab === 'commissions'" (click)="employeeStatementTab = 'commissions'">
+              <i class="fa-solid fa-handshake"></i> الصفقات والعمولات ({{ selectedEmployeeStatement.sales_deals_list?.length || 0 }})
+            </button>
+            <button type="button" [class.active]="employeeStatementTab === 'custody'" (click)="employeeStatementTab = 'custody'">
+              <i class="fa-solid fa-hand-holding-dollar"></i> سجل العهد المالية ({{ selectedEmployeeStatement.custody_list?.length || 0 }})
+            </button>
+          </div>
+
+          <!-- SUB-TAB 1: Direct Ledger Transactions (الرواتب، الحوافز، الخصومات، السلف) -->
+          <div *ngIf="employeeStatementTab === 'ledger'" class="statement-subpanel">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+              <h4 style="font-size:0.95rem; font-weight:800; color:var(--text); margin:0; display:flex; align-items:center; gap:8px;">
+                <i class="fa-solid fa-receipt" style="color:var(--amber);"></i> سجل القيود المالية للموظف (المرتب، الحوافز، الخصومات، السلف)
+              </h4>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="hdr-date-chip" [class.active]="employeeLedgerSubFilter === 'all'" (click)="employeeLedgerSubFilter = 'all'">الكل ({{ selectedEmployeeStatement.ledger_entries?.length || 0 }})</button>
+                <button type="button" class="hdr-date-chip" [class.active]="employeeLedgerSubFilter === 'bonus'" (click)="employeeLedgerSubFilter = 'bonus'">الحوافز والمكافآت ({{ getEmployeeEntriesBySubtype('bonus').length }})</button>
+                <button type="button" class="hdr-date-chip" [class.active]="employeeLedgerSubFilter === 'deduction'" (click)="employeeLedgerSubFilter = 'deduction'">الخصومات ({{ getEmployeeEntriesBySubtype('deduction').length }})</button>
+                <button type="button" class="hdr-date-chip" [class.active]="employeeLedgerSubFilter === 'advance'" (click)="employeeLedgerSubFilter = 'advance'">السلف ({{ getEmployeeEntriesBySubtype('advance').length }})</button>
+                <button type="button" class="hdr-date-chip" [class.active]="employeeLedgerSubFilter === 'salary'" (click)="employeeLedgerSubFilter = 'salary'">الرواتب ({{ getEmployeeEntriesBySubtype('salary').length }})</button>
+              </div>
+            </div>
+
+            <div class="table-responsive" style="max-height: 320px; overflow-y: auto;">
               <table class="crm-table">
                 <thead>
                   <tr>
                     <th>التاريخ</th>
+                    <th>نوع البند</th>
                     <th>التصنيف</th>
-                    <th>نوع الحركة</th>
                     <th>طريقة الدفع</th>
                     <th>المبلغ (ج.م)</th>
-                    <th>البيان والملاحظات</th>
+                    <th>البيان والتفاصيل</th>
+                    <th>بواسطة</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngFor="let le of selectedEmployeeStatement.ledger_entries">
-                    <td style="color:var(--text-2); font-size:0.85rem;">{{ le.date }}</td>
+                  <tr *ngFor="let le of getFilteredEmployeeLedgerEntries()" class="clickable-finance-row" (click)="openLedgerDetailModal(le)">
+                    <td style="color:var(--text-2); font-size:0.84rem; white-space:nowrap;">{{ le.date }}</td>
+                    <td>
+                      <span class="badge" [ngClass]="getEmployeeEntrySubtypeBadgeClass(le)">
+                        {{ getEmployeeEntrySubtypeLabel(le) }}
+                      </span>
+                    </td>
                     <td style="font-weight:700;">{{ le.category_name }}</td>
-                    <td><span class="badge" [ngClass]="le.type === 'income' ? 'badge-e' : 'badge-r'">{{ le.type === 'income' ? 'إيراد / استرداد' : 'صرف / استحقاق' }}</span></td>
                     <td><span class="method-badge">{{ getPaymentMethodLabel(le.payment_method) }}</span></td>
-                    <td style="font-weight:800;" [ngClass]="le.type === 'income' ? 'text-success' : 'text-danger'">
-                      {{ le.type === 'income' ? '+' : '-' }}{{ le.amount | number:'1.2-2' }} ج.م
+                    <td style="font-weight:800; white-space:nowrap;" [ngClass]="getEmployeeEntryAmountClass(le)">
+                      {{ getEmployeeEntrySign(le) }}{{ le.amount | number:'1.2-2' }} ج.م
                     </td>
                     <td style="color:var(--text-2); font-size:0.85rem;">{{ le.description || '-' }}</td>
+                    <td style="color:var(--text-3); font-size:0.78rem;">{{ le.created_by_name || 'الإدارة المالية' }}</td>
                   </tr>
-                  <tr *ngIf="!selectedEmployeeStatement.ledger_entries || selectedEmployeeStatement.ledger_entries.length === 0">
-                    <td colspan="6" style="text-align:center; padding:18px; color:var(--text-2); font-size:0.85rem;">
-                      لا توجد قيود مالية مباشرة مسجلة باسم هذا الموظف.
+                  <tr *ngIf="getFilteredEmployeeLedgerEntries().length === 0">
+                    <td colspan="7" style="text-align:center; padding:22px; color:var(--text-2); font-size:0.85rem;">
+                      لا توجد قيود مسجلة في هذا التصنيف للموظف خلال الفترة المحددة.
                     </td>
                   </tr>
                 </tbody>
@@ -823,50 +1196,814 @@ import { ConfirmService } from '../../services/confirm.service';
             </div>
           </div>
 
-          <!-- Work Log Table -->
-          <h4 style="font-size:0.95rem; font-weight:800; color:var(--text); margin-top:24px; margin-bottom:14px; display:flex; align-items:center; gap:8px;">
-            <i class="fa-solid fa-list-check" style="color:var(--violet-light);"></i> سجل المهام والأعمال المنجزة خلال الفترة ({{ selectedEmployeeStatement.tasks_count }} مهمة)
-          </h4>
+          <!-- SUB-TAB 2: Work Log Table -->
+          <div *ngIf="employeeStatementTab === 'tasks'" class="statement-subpanel">
+            <h4 style="font-size:0.95rem; font-weight:800; color:var(--text); margin:0 0 14px 0; display:flex; align-items:center; gap:8px;">
+              <i class="fa-solid fa-list-check" style="color:var(--violet-light);"></i> سجل المهام والأعمال المنجزة خلال الفترة ({{ selectedEmployeeStatement.tasks_count }} مهمة)
+            </h4>
 
-          <div class="table-responsive" style="max-height: 300px; overflow-y: auto;">
+            <div class="table-responsive" style="max-height: 320px; overflow-y: auto;">
+              <table class="crm-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>اسم المهمة / العمل</th>
+                    <th>العقد / الصفقة التابعة</th>
+                    <th>تاريخ الإنجاز</th>
+                    <th>حالة المهمة</th>
+                    <th>المقابل المالي للموظف (ج.م)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let t of selectedEmployeeStatement.tasks_list">
+                    <td style="color:var(--text-3); font-size:0.8rem;">#{{ t.id }}</td>
+                    <td style="font-weight:700; color:var(--text);">{{ t.title }}</td>
+                    <td style="color:var(--text-2);">{{ t.deal_title || 'عام' }}</td>
+                    <td style="color:var(--text-2); font-size:0.82rem;">{{ t.date || 'تم حديثاً' }}</td>
+                    <td><span class="badge badge-e">مكتمل ومستلم</span></td>
+                    <td style="color:var(--teal-light); font-weight:800;">+{{ t.price | number:'1.2-2' }} ج.م</td>
+                  </tr>
+                  <tr *ngIf="!selectedEmployeeStatement.tasks_list || selectedEmployeeStatement.tasks_list.length === 0">
+                    <td colspan="6">
+                      <div class="empty-state" style="padding:24px 16px; text-align:center;">
+                        <div class="empty-state-icon" style="font-size:1.5rem; color:var(--violet-light); margin-bottom:6px;"><i class="fa-solid fa-clipboard-check"></i></div>
+                        <div class="empty-state-title" style="font-size:0.9rem; font-weight:700; color:var(--text);">لا توجد مهام منجزة لهذا الموظف</div>
+                        <div class="empty-state-desc" style="font-size:0.78rem; color:var(--text-2); margin-top:4px;">لم يقُم الموظف بإكمال مهام لها مقابل مالي في النطاق الزمني المحدد.</div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 3: Sales Commissions Log -->
+          <div *ngIf="employeeStatementTab === 'commissions'" class="statement-subpanel">
+            <h4 style="font-size:0.95rem; font-weight:800; color:var(--text); margin:0 0 14px 0; display:flex; align-items:center; gap:8px;">
+              <i class="fa-solid fa-handshake" style="color:var(--emerald-light);"></i> سجل الصفقات والعمولات البيعية للموظف
+            </h4>
+            <div class="table-responsive" style="max-height: 320px; overflow-y: auto;">
+              <table class="crm-table">
+                <thead>
+                  <tr>
+                    <th>الصفقة / العقد</th>
+                    <th>العميل</th>
+                    <th>التاريخ</th>
+                    <th>إجمالي الصفقة</th>
+                    <th>نظام العمولة</th>
+                    <th>العمولة المستحقة</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let sd of (selectedEmployeeStatement.sales_deals_list || [])">
+                    <td style="font-weight:700; color:var(--text);">{{ sd.title }}</td>
+                    <td style="color:var(--text-2);">{{ sd.client_name }}</td>
+                    <td style="color:var(--text-2); font-size:0.82rem;">{{ sd.date }}</td>
+                    <td style="font-weight:700;">{{ sd.deal_total | number:'1.2-2' }} ج.م</td>
+                    <td><span class="badge badge-v">{{ sd.commission_type === 'percentage' ? sd.commission_value + '%' : 'مبلغ ثابت' }}</span></td>
+                    <td style="color:var(--emerald-light); font-weight:800;">+{{ sd.commission_earned | number:'1.2-2' }} ج.م</td>
+                  </tr>
+                  <tr *ngIf="!selectedEmployeeStatement.sales_deals_list || selectedEmployeeStatement.sales_deals_list.length === 0">
+                    <td colspan="6" style="text-align:center; padding:24px; color:var(--text-2);">
+                      لا توجد عمولات مبيعات مسجلة لهذا الموظف في الفترة المحددة.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 4: Custody Log for Employee -->
+          <div *ngIf="employeeStatementTab === 'custody'" class="statement-subpanel">
+            <h4 style="font-size:0.95rem; font-weight:800; color:var(--text); margin:0 0 14px 0; display:flex; align-items:center; gap:8px;">
+              <i class="fa-solid fa-hand-holding-dollar" style="color:var(--teal-light);"></i> سجل العهد المالية المسلمة للموظف
+            </h4>
+            <div class="table-responsive" style="max-height: 320px; overflow-y: auto;">
+              <table class="crm-table">
+                <thead>
+                  <tr>
+                    <th>التاريخ</th>
+                    <th>العهدة المصروفة</th>
+                    <th>المسترد للخزينة</th>
+                    <th>المنصرف الفعلي</th>
+                    <th>الحالة</th>
+                    <th>البيان والملاحظات</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let c of getEmployeeCustodyRecords()">
+                    <td style="color:var(--text-2);">{{ c.date || (c.created_at | date:'yyyy-MM-dd') }}</td>
+                    <td style="font-weight:700;">{{ c.issued_amount | number:'1.2-2' }} ج.م</td>
+                    <td style="color:var(--emerald-light); font-weight:700;">{{ c.returned_amount | number:'1.2-2' }} ج.م</td>
+                    <td style="color:var(--rose-light); font-weight:700;">{{ (c.issued_amount - c.returned_amount) | number:'1.2-2' }} ج.م</td>
+                    <td><span class="badge" [ngClass]="getCustodyStatusClass(c.status)">{{ getCustodyStatusLabel(c.status) }}</span></td>
+                    <td style="color:var(--text-2); font-size:0.84rem;">{{ c.notes || '-' }}</td>
+                  </tr>
+                  <tr *ngIf="getEmployeeCustodyRecords().length === 0">
+                    <td colspan="6" style="text-align:center; padding:24px; color:var(--text-2);">
+                      لا توجد عهد مالية مسجلة باسم هذا الموظف.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="dialog-footer-actions" style="margin-top:20px; justify-content:space-between;">
+          <button type="button" class="btn-action primary" (click)="windowPrint()">
+            <i class="fa-solid fa-print"></i> طباعة كشف حساب الموظف
+          </button>
+          <button type="button" class="btn-dialog-cancel" (click)="showStatementModal = false" style="display:flex; align-items:center; gap:8px;">
+            <i class="fa-solid fa-xmark"></i> إغلاق الكشف
+          </button>
+        </div>
+      </p-dialog>
+
+      <!-- PrimeNG Dialog: Ledger / Expense / Income Entry Full Details & History Modal -->
+      <p-dialog
+        [(visible)]="showLedgerDetailModal"
+        [modal]="true"
+        [dismissableMask]="true"
+        [appendTo]="'body'"
+        [header]="'تفاصيل وسجل المعاملة المالية #' + (selectedLedgerEntry?.id || '')"
+        [style]="{ width: '92vw', maxWidth: '760px' }"
+      >
+        <div *ngIf="selectedLedgerEntry" style="padding: 8px 0;">
+          <!-- Hero Amount & Status Banner -->
+          <div class="ledger-detail-hero" [ngClass]="selectedLedgerEntry.type === 'income' || selectedLedgerEntry.type === 'custody_returned' ? 'income-hero' : 'expense-hero'">
+            <div>
+              <span class="badge" [ngClass]="selectedLedgerEntry.type === 'income' || selectedLedgerEntry.type === 'custody_returned' ? 'badge-e' : 'badge-r'">
+                {{ getLedgerTypeLabel(selectedLedgerEntry.type) }}
+              </span>
+              <h3 style="margin:8px 0 4px 0; font-size:1.15rem; font-weight:800; color:var(--text);">
+                {{ selectedLedgerEntry.category?.name_ar || selectedLedgerEntry.category_name || 'قيد مالي عام' }}
+              </h3>
+              <div style="font-size:0.8rem; color:var(--text-2);">
+                <i class="fa-regular fa-calendar" style="margin-left:4px;"></i> تاريخ القيد: <strong>{{ selectedLedgerEntry.date }}</strong>
+                <span style="margin:0 8px;">•</span>
+                <i class="fa-solid fa-wallet" style="margin-left:4px;"></i> طريقة الدفع: <strong>{{ getPaymentMethodLabel(selectedLedgerEntry.payment_method) }}</strong>
+              </div>
+            </div>
+            <div style="text-align:left;">
+              <div style="font-size:0.75rem; color:var(--text-2); font-weight:700;">قيمة المعاملة</div>
+              <div style="font-size:1.75rem; font-weight:900;" [ngClass]="selectedLedgerEntry.type === 'income' || selectedLedgerEntry.type === 'custody_returned' ? 'text-success' : 'text-danger'">
+                {{ selectedLedgerEntry.type === 'income' || selectedLedgerEntry.type === 'custody_returned' ? '+' : '-' }}{{ selectedLedgerEntry.amount | number:'1.2-2' }} <small style="font-size:0.9rem;">ج.م</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed Metadata Grid -->
+          <div class="detail-meta-grid">
+            <div class="dmg-item">
+              <span class="dmg-label"><i class="fa-solid fa-hashtag"></i> رقم القيد المرجعي</span>
+              <span class="dmg-val">#{{ selectedLedgerEntry.id }}</span>
+            </div>
+            <div class="dmg-item">
+              <span class="dmg-label"><i class="fa-solid fa-tags"></i> التصنيف المالي</span>
+              <span class="dmg-val">{{ selectedLedgerEntry.category?.name_ar || selectedLedgerEntry.category_name || 'عام' }}</span>
+            </div>
+            <div class="dmg-item">
+              <span class="dmg-label"><i class="fa-solid fa-building-user"></i> القسم / المركز المرتبط</span>
+              <span class="dmg-val">{{ selectedLedgerEntry.department?.name || selectedLedgerEntry.department_name || 'الإدارة العامة' }}</span>
+            </div>
+            <div class="dmg-item">
+              <span class="dmg-label"><i class="fa-solid fa-user-shield"></i> تم التسجيل بواسطة</span>
+              <span class="dmg-val">{{ selectedLedgerEntry.creator?.name || selectedLedgerEntry.created_by_name || 'مدير الحسابات' }}</span>
+            </div>
+            <div class="dmg-item" *ngIf="selectedLedgerEntry.employee || selectedLedgerEntry.employee_id">
+              <span class="dmg-label"><i class="fa-solid fa-user-tie"></i> الموظف المرتبط بالمعاملة</span>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <span class="dmg-val">{{ selectedLedgerEntry.employee?.name || selectedEmployeeStatement?.employee_name || ('موظف #' + selectedLedgerEntry.employee_id) }}</span>
+                <button type="button" class="btn-action primary" style="padding:3px 10px; font-size:0.74rem;" (click)="showLedgerDetailModal = false; openEmployeeStatementById(selectedLedgerEntry.employee?.id || selectedLedgerEntry.employee_id)">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> فتح كشف الموظف
+                </button>
+              </div>
+            </div>
+            <div class="dmg-item" *ngIf="selectedLedgerEntry.client || selectedLedgerEntry.deal">
+              <span class="dmg-label"><i class="fa-solid fa-handshake"></i> العميل / الصفقة المرتبطة</span>
+              <span class="dmg-val">{{ selectedLedgerEntry.client?.name || '' }} {{ selectedLedgerEntry.deal ? ' - ' + selectedLedgerEntry.deal.title : '' }}</span>
+            </div>
+          </div>
+
+          <!-- Full Description Box -->
+          <div class="detail-desc-box">
+            <div style="font-size:0.8rem; font-weight:800; color:var(--teal-light); margin-bottom:6px;">
+              <i class="fa-solid fa-file-lines"></i> البيان والتفاصيل الكاملة للمعاملة:
+            </div>
+            <p style="margin:0; font-size:0.92rem; color:var(--text); line-height:1.6;">
+              {{ selectedLedgerEntry.description || 'لا يوجد بيان نصي إضافي مسجل لهذه المعاملة.' }}
+            </p>
+          </div>
+
+          <!-- Related Transactions in Same Category -->
+          <div *ngIf="getRelatedCategoryEntries(selectedLedgerEntry).length > 0" style="margin-top:18px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <h4 style="font-size:0.9rem; font-weight:800; color:var(--text); margin:0;">
+                <i class="fa-solid fa-clock-rotate-left" style="color:var(--violet-light); margin-left:6px;"></i>
+                سجل الحركات الأخرى في نفس البند ({{ selectedLedgerEntry.category?.name_ar || selectedLedgerEntry.category_name || 'عام' }})
+              </h4>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--teal-light);">
+                إجمالي البند: {{ getCategoryTotalForEntry(selectedLedgerEntry) | number:'1.2-2' }} ج.م
+              </span>
+            </div>
+            <div class="table-responsive" style="max-height:280px; overflow-y:auto;">
+              <table class="crm-table">
+                <thead>
+                  <tr>
+                    <th>التاريخ</th>
+                    <th>الموظف / الجهة</th>
+                    <th>طريقة الدفع</th>
+                    <th>المبلغ</th>
+                    <th>البيان</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let rel of getRelatedCategoryEntries(selectedLedgerEntry)" class="clickable-finance-row" (click)="selectedLedgerEntry = rel">
+                    <td style="font-size:0.8rem; color:var(--text-2);">{{ rel.date }}</td>
+                    <td style="font-size:0.82rem; font-weight:600;">{{ rel.employee?.name || rel.client?.name || '-' }}</td>
+                    <td><span class="method-badge">{{ getPaymentMethodLabel(rel.payment_method) }}</span></td>
+                    <td style="font-weight:700;" [ngClass]="rel.type === 'income' ? 'text-success' : 'text-danger'">{{ rel.amount | number:'1.2-2' }} ج.م</td>
+                    <td style="font-size:0.8rem; color:var(--text-2);">{{ rel.description || '-' }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="dialog-footer-actions" style="justify-content:space-between;">
+          <div style="display:flex; gap:8px;" *ngIf="selectedLedgerEntry?.id">
+            <button type="button" class="btn-action primary" (click)="showLedgerDetailModal = false; openEditLedgerModal(selectedLedgerEntry)">
+              <i class="fa-solid fa-pen-to-square"></i> تعديل المعاملة
+            </button>
+            <button type="button" class="btn-action" style="color:var(--rose-light); border-color:rgba(244,63,94,0.3);" (click)="showLedgerDetailModal = false; deleteLedgerEntry(selectedLedgerEntry)">
+              <i class="fa-solid fa-trash-can"></i> حذف
+            </button>
+          </div>
+          <button type="button" class="btn-dialog-cancel" (click)="showLedgerDetailModal = false">إغلاق</button>
+        </div>
+      </p-dialog>
+
+      <!-- PrimeNG Dialog: KPI Drilldown Modal (Expenses Breakdown, Income Breakdown, Cashflow, Obligations, Receivables, Capital) -->
+      <p-dialog
+        [(visible)]="showKpiDrilldownModal"
+        [modal]="true"
+        [dismissableMask]="true"
+        [appendTo]="'body'"
+        [header]="getKpiDrilldownTitle()"
+        [style]="{ width: '94vw', maxWidth: '1020px' }"
+      >
+        <div style="padding: 8px 0;">
+          <!-- CASE 1 & 2: EXPENSES OR INCOME BREAKDOWN -->
+          <div *ngIf="kpiDrilldownType === 'expenses' || kpiDrilldownType === 'income'">
+            <div class="emp-statement-hero" style="margin-bottom:18px;">
+              <div>
+                <h4 style="margin:0 0 4px 0; font-size:1.05rem; font-weight:800; color:var(--text);">
+                  {{ kpiDrilldownType === 'expenses' ? 'تحليل وتفاصيل إجمالي المصروفات حسب البنود والتصنيفات' : 'تحليل وتفاصيل إجمالي الإيرادات والتحصيلات المالية' }}
+                </h4>
+                <span style="font-size:0.82rem; color:var(--text-2);">
+                  انقر على أي بند تصنيف لفلترة الجدول بالأسفل وعرض كافة حركاته، أو اضغط على أي قيد لفتح بطاقة تفاصيله
+                </span>
+              </div>
+              <div style="text-align:left;">
+                <div style="font-size:1.6rem; font-weight:900;" [ngClass]="kpiDrilldownType === 'expenses' ? 'text-rose' : 'text-emerald'">
+                  {{ (kpiDrilldownType === 'expenses' ? summary.total_expenses : summary.total_income) | number:'1.2-2' }} <small style="font-size:0.9rem;">ج.م</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category Breakdown Cards -->
+            <h5 style="font-size:0.88rem; font-weight:800; color:var(--text-2); margin:0 0 10px 0;">
+              <i class="fa-solid fa-layer-group" style="color:var(--teal-light); margin-left:6px;"></i>
+              توزيع {{ kpiDrilldownType === 'expenses' ? 'المصروفات' : 'الإيرادات' }} حسب التصنيف (اضغط على التصنيف لعرض سجله):
+            </h5>
+            <div class="cat-breakdown-grid">
+              <div
+                class="cat-breakdown-card"
+                [class.active]="drilldownCategoryFilter === ''"
+                (click)="drilldownCategoryFilter = ''"
+              >
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <strong style="font-size:0.86rem; color:var(--text);">كافة البنود والتصنيفات</strong>
+                  <span class="badge badge-v">100%</span>
+                </div>
+                <div style="font-size:1.15rem; font-weight:900; margin-top:6px;" [ngClass]="kpiDrilldownType === 'expenses' ? 'text-rose' : 'text-emerald'">
+                  {{ (kpiDrilldownType === 'expenses' ? summary.total_expenses : summary.total_income) | number:'1.2-2' }} ج.م
+                </div>
+              </div>
+
+              <div
+                *ngFor="let cat of getDrilldownCategoryBreakdown()"
+                class="cat-breakdown-card"
+                [class.active]="drilldownCategoryFilter === cat.category_name"
+                (click)="drilldownCategoryFilter = (drilldownCategoryFilter === cat.category_name ? '' : cat.category_name)"
+              >
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <strong style="font-size:0.86rem; color:var(--text);">{{ cat.category_name }}</strong>
+                  <span class="badge" [ngClass]="kpiDrilldownType === 'expenses' ? 'badge-r' : 'badge-e'">{{ cat.percentage }}%</span>
+                </div>
+                <div style="font-size:1.1rem; font-weight:800; margin:6px 0 4px 0; color:var(--text);">
+                  {{ cat.total | number:'1.2-2' }} <small style="font-size:0.76rem; color:var(--text-2);">ج.م ({{ cat.count }} حركة)</small>
+                </div>
+                <div class="mini-progress-track">
+                  <div class="mini-progress-fill" [style.width.%]="cat.percentage" [style.background]="kpiDrilldownType === 'expenses' ? '#f43f5e' : '#10b981'"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Detailed Entries Table for Expenses / Income -->
+            <div style="display:flex; justify-content:space-between; align-items:center; margin:18px 0 10px 0; flex-wrap:wrap; gap:10px;">
+              <h5 style="font-size:0.92rem; font-weight:800; color:var(--text); margin:0;">
+                <i class="fa-solid fa-list-ul" style="color:var(--teal-light); margin-left:6px;"></i>
+                سجل الحركات التفصيلي {{ drilldownCategoryFilter ? '— تصنيف: ' + drilldownCategoryFilter : '' }} ({{ getDrilldownLedgerList().length }} قيد)
+              </h5>
+              <button type="button" class="btn-action primary" (click)="showKpiDrilldownModal = false; openAddLedgerModal()">
+                <i class="fa-solid fa-plus"></i> تسجيل {{ kpiDrilldownType === 'expenses' ? 'مصروف جديد' : 'إيراد جديد' }}
+              </button>
+            </div>
+
+            <div class="table-responsive" style="max-height:320px; overflow-y:auto;">
+              <table class="crm-table">
+                <thead>
+                  <tr>
+                    <th>التاريخ</th>
+                    <th>التصنيف</th>
+                    <th>الموظف / الجهة</th>
+                    <th>طريقة الدفع</th>
+                    <th>المبلغ (ج.م)</th>
+                    <th>البيان والتفاصيل</th>
+                    <th style="text-align:center;">عرض</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of getDrilldownLedgerList()" class="clickable-finance-row" (click)="openLedgerDetailModal(item)">
+                    <td style="color:var(--text-2); white-space:nowrap;">{{ item.date }}</td>
+                    <td style="font-weight:700;">{{ item.category?.name_ar || item.category_name || 'عام' }}</td>
+                    <td style="font-weight:600;">{{ item.employee?.name || item.client?.name || item.department?.name || '-' }}</td>
+                    <td><span class="method-badge">{{ getPaymentMethodLabel(item.payment_method) }}</span></td>
+                    <td style="font-weight:800;" [ngClass]="item.type === 'income' ? 'text-success' : 'text-danger'">
+                      {{ item.type === 'income' ? '+' : '-' }}{{ item.amount | number:'1.2-2' }} ج.م
+                    </td>
+                    <td style="color:var(--text-2); font-size:0.84rem;">{{ item.description || '-' }}</td>
+                    <td style="text-align:center;" (click)="$event.stopPropagation()">
+                      <button type="button" class="action-icon-btn btn-teal" (click)="openLedgerDetailModal(item)">
+                        <i class="fa-solid fa-eye"></i>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr *ngIf="getDrilldownLedgerList().length === 0">
+                    <td colspan="7" style="text-align:center; padding:22px; color:var(--text-2);">لا توجد حركات مطابقة في هذا التصنيف.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- CASE 3: OBLIGATIONS & PAYROLL BREAKDOWN -->
+          <div *ngIf="kpiDrilldownType === 'obligations'">
+            <div class="emp-breakdown-grid" style="margin-bottom:18px;">
+              <div class="emp-fin-box violet">
+                <div class="efb-head"><span>إجمالي الرواتب الأساسية</span><i class="fa-solid fa-users"></i></div>
+                <div class="efb-val">{{ getTotalPayrollField('base_salary') | number:'1.2-2' }} <small>ج.م</small></div>
+              </div>
+              <div class="emp-fin-box teal">
+                <div class="efb-head"><span>إجمالي أرباح المهام</span><i class="fa-solid fa-list-check"></i></div>
+                <div class="efb-val text-teal">+{{ summary.total_task_earnings | number:'1.2-2' }} <small>ج.م</small></div>
+              </div>
+              <div class="emp-fin-box emerald">
+                <div class="efb-head"><span>إجمالي الحوافز والمكافآت</span><i class="fa-solid fa-gift"></i></div>
+                <div class="efb-val text-emerald">+{{ getTotalPayrollField('bonuses') | number:'1.2-2' }} <small>ج.م</small></div>
+              </div>
+              <div class="emp-fin-box rose">
+                <div class="efb-head"><span>إجمالي الخصومات والسلف</span><i class="fa-solid fa-circle-minus"></i></div>
+                <div class="efb-val text-rose">-{{ (getTotalPayrollField('deductions') + getTotalPayrollField('advances')) | number:'1.2-2' }} <small>ج.م</small></div>
+              </div>
+              <div class="emp-fin-box amber highlight-net">
+                <div class="efb-head"><span>صافي الالتزامات المستحقة</span><i class="fa-solid fa-scale-balanced"></i></div>
+                <div class="efb-val text-amber">{{ summary.monthly_obligations | number:'1.2-2' }} <small>ج.م</small></div>
+              </div>
+            </div>
+
+            <h5 style="font-size:0.9rem; font-weight:800; color:var(--text); margin:0 0 10px 0;">
+              <i class="fa-solid fa-user-check" style="color:var(--teal-light); margin-left:6px;"></i>
+              قائمة مستحقات الموظفين التفصيلية (اضغط على أي موظف لفتح كشف حسابه الكامل):
+            </h5>
+            <div class="table-responsive" style="max-height:340px; overflow-y:auto;">
+              <table class="crm-table">
+                <thead>
+                  <tr>
+                    <th>الموظف</th>
+                    <th>القسم</th>
+                    <th>الراتب الأساسي</th>
+                    <th>أرباح المهام</th>
+                    <th>الحوافز (+)</th>
+                    <th>الخصومات (-)</th>
+                    <th>السلف (-)</th>
+                    <th>الصافي المستحق</th>
+                    <th>كشف الحساب</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let p of payrollSummary" class="clickable-finance-row" (click)="showKpiDrilldownModal = false; selectEmployeeForStatement(p)">
+                    <td style="font-weight:700;" class="interactive-entity-link">{{ p.employee_name }}</td>
+                    <td style="color:var(--text-2);">{{ p.department_name }}</td>
+                    <td>{{ p.base_salary | number:'1.2-2' }}</td>
+                    <td>{{ p.task_earnings | number:'1.2-2' }}</td>
+                    <td style="color:var(--emerald-light); font-weight:700;">+{{ p.bonuses | number:'1.2-2' }}</td>
+                    <td style="color:var(--rose-light); font-weight:700;">-{{ p.deductions | number:'1.2-2' }}</td>
+                    <td style="color:var(--rose-light); font-weight:700;">-{{ p.advances | number:'1.2-2' }}</td>
+                    <td style="color:var(--teal-light); font-weight:800;">{{ p.net_payable | number:'1.2-2' }} ج.م</td>
+                    <td (click)="$event.stopPropagation()">
+                      <button type="button" class="btn-action primary" (click)="showKpiDrilldownModal = false; selectEmployeeForStatement(p)">
+                        <i class="fa-solid fa-eye"></i> التفاصيل
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- CASE 4: RECEIVABLES BREAKDOWN (أرصدة العملاء المستحقة) -->
+          <div *ngIf="kpiDrilldownType === 'receivables'">
+            <div class="table-responsive" style="max-height:380px; overflow-y:auto;">
+              <table class="crm-table">
+                <thead>
+                  <tr>
+                    <th>العميل</th>
+                    <th>عدد الصفقات</th>
+                    <th>إجمالي الفواتير</th>
+                    <th>المدفوع</th>
+                    <th>المتبقي المستحق</th>
+                    <th>كشف حساب العميل</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let c of allClientBalances" class="clickable-finance-row" (click)="showKpiDrilldownModal = false; openClientFinanceModal(c)">
+                    <td style="font-weight:700;" class="interactive-entity-link">{{ c.client_name }}</td>
+                    <td>{{ c.deals_count }} صفقات</td>
+                    <td>{{ c.total_billed | number:'1.2-2' }} ج.م</td>
+                    <td style="color:var(--emerald-light); font-weight:700;">{{ c.total_paid | number:'1.2-2' }} ج.م</td>
+                    <td style="color:var(--rose-light); font-weight:800;">{{ c.outstanding_balance | number:'1.2-2' }} ج.م</td>
+                    <td (click)="$event.stopPropagation()">
+                      <button type="button" class="btn-action primary" (click)="showKpiDrilldownModal = false; openClientFinanceModal(c)">
+                        <i class="fa-solid fa-eye"></i> كشف العميل
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- CASE 5 & 6: NET BALANCE OR CAPITAL BREAKDOWN -->
+          <div *ngIf="kpiDrilldownType === 'net_balance' || kpiDrilldownType === 'capital'">
+            <div class="emp-breakdown-grid" style="margin-bottom:18px;">
+              <div class="emp-fin-box emerald">
+                <div class="efb-head"><span>إجمالي الإيرادات المحصلة</span><i class="fa-solid fa-arrow-trend-up"></i></div>
+                <div class="efb-val text-emerald">+{{ summary.total_income | number:'1.2-2' }} <small>ج.م</small></div>
+              </div>
+              <div class="emp-fin-box rose">
+                <div class="efb-head"><span>إجمالي المصروفات المنصرفة</span><i class="fa-solid fa-arrow-trend-down"></i></div>
+                <div class="efb-val text-rose">-{{ summary.total_expenses | number:'1.2-2' }} <small>ج.م</small></div>
+              </div>
+              <div class="emp-fin-box teal">
+                <div class="efb-head"><span>صافي السيولة بالخزينة</span><i class="fa-solid fa-wallet"></i></div>
+                <div class="efb-val text-teal">{{ summary.net_balance | number:'1.2-2' }} <small>ج.م</small></div>
+              </div>
+              <div class="emp-fin-box violet">
+                <div class="efb-head"><span>إجمالي الأصول الثابتة</span><i class="fa-solid fa-vault"></i></div>
+                <div class="efb-val">{{ summary.total_fixed_assets | number:'1.2-2' }} <small>ج.م</small></div>
+              </div>
+              <div class="emp-fin-box amber highlight-net">
+                <div class="efb-head"><span>إجمالي رأس المال والأصول</span><i class="fa-solid fa-landmark"></i></div>
+                <div class="efb-val text-amber">{{ summary.company_capital | number:'1.2-2' }} <small>ج.م</small></div>
+              </div>
+            </div>
+
+            <h5 style="font-size:0.9rem; font-weight:800; color:var(--text); margin:0 0 10px 0;">
+              <i class="fa-solid fa-vault" style="color:var(--violet-light); margin-left:6px;"></i> سجل الأصول الثابتة المسجلة في الشركة ({{ fixedAssets.length }} أصل):
+            </h5>
+            <div class="table-responsive" style="max-height:280px; overflow-y:auto;">
+              <table class="crm-table">
+                <thead>
+                  <tr>
+                    <th>اسم الأصل</th>
+                    <th>القسم المستفيد</th>
+                    <th>قيمة الأصل</th>
+                    <th>تاريخ الشراء</th>
+                    <th>ملاحظات</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let a of fixedAssets">
+                    <td style="font-weight:700;">{{ a.name }}</td>
+                    <td>{{ a.department?.name || 'عام / الشركة' }}</td>
+                    <td style="color:var(--emerald-light); font-weight:800;">{{ a.value | number:'1.2-2' }} ج.م</td>
+                    <td>{{ a.purchase_date || '-' }}</td>
+                    <td style="color:var(--text-2);">{{ a.notes || '-' }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="dialog-footer-actions">
+          <button type="button" class="btn-dialog-cancel" (click)="showKpiDrilldownModal = false">إغلاق</button>
+        </div>
+      </p-dialog>
+
+      <!-- PrimeNG Dialog: Client Financial Statement & Payment History Modal -->
+      <p-dialog
+        [(visible)]="showClientFinanceModal"
+        [modal]="true"
+        [dismissableMask]="true"
+        [appendTo]="'body'"
+        [header]="'كشف الحساب المالي للعميل: ' + (selectedClientFinance?.client_name || '')"
+        [style]="{ width: '94vw', maxWidth: '980px' }"
+      >
+        <div *ngIf="selectedClientFinance" style="padding: 8px 0;">
+          <div class="emp-statement-hero" style="margin-bottom:18px;">
+            <div>
+              <h4 style="margin:0 0 4px 0; font-size:1.1rem; font-weight:800; color:var(--text);">
+                {{ selectedClientFinance.client_name }}
+                <span *ngIf="selectedClientFinance.client_code" class="badge badge-v">#{{ selectedClientFinance.client_code }}</span>
+              </h4>
+              <div style="font-size:0.82rem; color:var(--text-2); display:flex; gap:14px; flex-wrap:wrap;">
+                <span *ngIf="selectedClientFinance.phone"><i class="fa-solid fa-phone" style="color:var(--teal-light); margin-left:4px;"></i> {{ selectedClientFinance.phone }}</span>
+                <span *ngIf="selectedClientFinance.email"><i class="fa-solid fa-envelope" style="color:var(--teal-light); margin-left:4px;"></i> {{ selectedClientFinance.email }}</span>
+                <span><i class="fa-solid fa-handshake" style="color:var(--amber-light); margin-left:4px;"></i> إجمالي الصفقات: <strong>{{ selectedClientFinance.deals_count }}</strong></span>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-action primary" (click)="navigateToClientDetail(selectedClientFinance.client_id || selectedClientFinance.id)">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> فتح ملف العميل الكامل وتسجيل الدفعات
+              </button>
+            </div>
+          </div>
+
+          <!-- Client Financial Summary Cards -->
+          <div class="emp-breakdown-grid" style="margin-bottom:20px;">
+            <div class="emp-fin-box violet">
+              <div class="efb-head"><span>إجمالي قيمة العقود والفواتير</span><i class="fa-solid fa-file-invoice-dollar"></i></div>
+              <div class="efb-val">{{ selectedClientFinance.total_billed | number:'1.2-2' }} <small>ج.م</small></div>
+            </div>
+            <div class="emp-fin-box emerald">
+              <div class="efb-head"><span>إجمالي المدفوع والمحصل</span><i class="fa-solid fa-circle-check"></i></div>
+              <div class="efb-val text-emerald">{{ selectedClientFinance.total_paid | number:'1.2-2' }} <small>ج.م</small></div>
+            </div>
+            <div class="emp-fin-box rose">
+              <div class="efb-head"><span>الرصيد المتبقي المستحق</span><i class="fa-solid fa-clock-rotate-left"></i></div>
+              <div class="efb-val text-rose">{{ selectedClientFinance.outstanding_balance | number:'1.2-2' }} <small>ج.م</small></div>
+            </div>
+            <div class="emp-fin-box teal">
+              <div class="efb-head"><span>نسبة التحصيل المالي</span><i class="fa-solid fa-chart-pie"></i></div>
+              <div class="efb-val text-teal">
+                {{ selectedClientFinance.total_billed > 0 ? ((selectedClientFinance.total_paid / selectedClientFinance.total_billed) * 100 | number:'1.0-1') : 0 }}%
+              </div>
+            </div>
+          </div>
+
+          <!-- Client Deals Breakdown -->
+          <h4 style="font-size:0.95rem; font-weight:800; color:var(--text); margin:0 0 10px 0;">
+            <i class="fa-solid fa-briefcase" style="color:var(--teal-light); margin-left:6px;"></i>
+            تفاصيل صفقات وعقود العميل ({{ selectedClientFinance.deals_list?.length || selectedClientFinance.deals_count || 0 }} صفقة):
+          </h4>
+          <div class="table-responsive" style="max-height:240px; overflow-y:auto; margin-bottom:20px;">
             <table class="crm-table">
               <thead>
                 <tr>
-                  <th>اسم المهمة / العمل</th>
-                  <th>العقد / الصفقة التابعة</th>
-                  <th>تاريخ الإنجاز</th>
-                  <th>حالة المهمة</th>
-                  <th>المقابل المالي للمهمة (ج.م)</th>
+                  <th>اسم الصفقة / العقد</th>
+                  <th>التاريخ</th>
+                  <th>إجمالي العقد</th>
+                  <th>المدفوع</th>
+                  <th>المتبقي</th>
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let t of selectedEmployeeStatement.tasks_list">
-                  <td style="font-weight:700; color:var(--text);">{{ t.title }}</td>
-                  <td style="color:var(--text-2);">{{ t.deal_title || 'عام' }}</td>
-                  <td style="color:var(--text-2); font-size:0.82rem;">{{ t.date || 'تم حديثاً' }}</td>
-                  <td><span class="badge badge-v" style="background:rgba(16,185,129,0.15); color:var(--emerald-light);">مكتمل ومستلم</span></td>
-                  <td style="color:var(--teal-light); font-weight:700;">{{ t.price | number:'1.2-2' }} ج.م</td>
+                <tr *ngFor="let d of (selectedClientFinance.deals_list || [])">
+                  <td style="font-weight:700; color:var(--text);">{{ d.title }}</td>
+                  <td style="color:var(--text-2); font-size:0.82rem;">{{ d.created_at || '-' }}</td>
+                  <td style="font-weight:700;">{{ d.total_amount | number:'1.2-2' }} ج.م</td>
+                  <td style="color:var(--emerald-light); font-weight:700;">{{ d.paid_amount | number:'1.2-2' }} ج.م</td>
+                  <td style="color:var(--rose-light); font-weight:700;">{{ d.remaining_amount | number:'1.2-2' }} ج.م</td>
                 </tr>
-                <tr *ngIf="!selectedEmployeeStatement.tasks_list || selectedEmployeeStatement.tasks_list.length === 0">
-                  <td colspan="5">
-                    <div class="empty-state" style="padding:24px 16px; text-align:center;">
-                      <div class="empty-state-icon" style="font-size:1.5rem; color:var(--violet-light); margin-bottom:6px;"><i class="fa-solid fa-clipboard-check"></i></div>
-                      <div class="empty-state-title" style="font-size:0.9rem; font-weight:700; color:var(--text);">لا توجد مهام منجزة لهذا الموظف</div>
-                      <div class="empty-state-desc" style="font-size:0.78rem; color:var(--text-2); margin-top:4px;">لم يقُم الموظف بإكمال مهام لها مقابل مالي في النطاق الزمني المحدد.</div>
-                    </div>
-                  </td>
+                <tr *ngIf="!selectedClientFinance.deals_list || selectedClientFinance.deals_list.length === 0">
+                  <td colspan="5" style="text-align:center; padding:18px; color:var(--text-2);">لا توجد صفقات مفصلة مسجلة لهذا العميل.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Client Payments Log -->
+          <h4 style="font-size:0.95rem; font-weight:800; color:var(--text); margin:0 0 10px 0;">
+            <i class="fa-solid fa-receipt" style="color:var(--emerald-light); margin-left:6px;"></i>
+            سجل الدفعات والتحصيلات المالية من العميل ({{ selectedClientFinance.payments_list?.length || 0 }} دفعة):
+          </h4>
+          <div class="table-responsive" style="max-height:240px; overflow-y:auto;">
+            <table class="crm-table">
+              <thead>
+                <tr>
+                  <th>تاريخ الدفعة</th>
+                  <th>العقد / الصفقة</th>
+                  <th>طريقة الدفع</th>
+                  <th>المبلغ المحصل</th>
+                  <th>رقم الإيصال / الملاحظات</th>
+                  <th>بواسطة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let pay of (selectedClientFinance.payments_list || [])">
+                  <td style="color:var(--text-2); font-size:0.84rem;">{{ pay.payment_date }}</td>
+                  <td style="font-weight:700;">{{ pay.deal_title }}</td>
+                  <td><span class="method-badge">{{ getPaymentMethodLabel(pay.payment_method) }}</span></td>
+                  <td style="color:var(--emerald-light); font-weight:800;">+{{ pay.amount | number:'1.2-2' }} ج.م</td>
+                  <td style="color:var(--text-2); font-size:0.82rem;">{{ pay.receipt_ref || pay.notes || '-' }}</td>
+                  <td style="color:var(--text-3); font-size:0.78rem;">{{ pay.created_by_name || 'الإدارة المالية' }}</td>
+                </tr>
+                <tr *ngIf="!selectedClientFinance.payments_list || selectedClientFinance.payments_list.length === 0">
+                  <td colspan="6" style="text-align:center; padding:18px; color:var(--text-2);">لم يتم تسجيل دفعات تحصيل مباشرة لهذا العميل بعد.</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
-
-        <div class="dialog-footer-actions" style="margin-top:20px;">
-          <button type="button" class="btn-dialog-cancel" (click)="showStatementModal = false" style="display:flex; align-items:center; gap:8px;">
-            <i class="fa-solid fa-arrow-right"></i> الرجوع للصفحة الخاصة بالمرتبات
-          </button>
+        <div class="dialog-footer-actions">
+          <button type="button" class="btn-dialog-cancel" (click)="showClientFinanceModal = false">إغلاق</button>
         </div>
       </p-dialog>
+
+      <!-- PrimeNG Dialog: Custody Detail Modal -->
+      <p-dialog
+        [(visible)]="showCustodyDetailModal"
+        [modal]="true"
+        [dismissableMask]="true"
+        [appendTo]="'body'"
+        [header]="'تفاصيل وسجل العهدة المالية #' + (selectedCustodyDetail?.id || '')"
+        [style]="{ width: '92vw', maxWidth: '640px' }"
+      >
+        <div *ngIf="selectedCustodyDetail" style="padding: 8px 0;">
+          <div class="emp-breakdown-grid" style="margin-bottom:18px;">
+            <div class="emp-fin-box violet">
+              <div class="efb-head"><span>المبلغ المصروف</span><i class="fa-solid fa-hand-holding-dollar"></i></div>
+              <div class="efb-val">{{ selectedCustodyDetail.issued_amount | number:'1.2-2' }} <small>ج.م</small></div>
+            </div>
+            <div class="emp-fin-box emerald">
+              <div class="efb-head"><span>المبلغ المسترد</span><i class="fa-solid fa-rotate-left"></i></div>
+              <div class="efb-val text-emerald">{{ selectedCustodyDetail.returned_amount | number:'1.2-2' }} <small>ج.م</small></div>
+            </div>
+            <div class="emp-fin-box rose">
+              <div class="efb-head"><span>المنصرف الفعلي</span><i class="fa-solid fa-receipt"></i></div>
+              <div class="efb-val text-rose">{{ (selectedCustodyDetail.issued_amount - selectedCustodyDetail.returned_amount) | number:'1.2-2' }} <small>ج.م</small></div>
+            </div>
+          </div>
+
+          <div class="detail-meta-grid">
+            <div class="dmg-item">
+              <span class="dmg-label">الموظف المستلم للعهدة</span>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="dmg-val">{{ selectedCustodyDetail.employee?.name || 'موظف' }}</span>
+                <button type="button" class="btn-action primary" style="padding:3px 10px; font-size:0.74rem;" (click)="showCustodyDetailModal = false; openEmployeeStatementById(selectedCustodyDetail.employee_id || selectedCustodyDetail.employee?.id)">
+                  كشف حساب الموظف
+                </button>
+              </div>
+            </div>
+            <div class="dmg-item">
+              <span class="dmg-label">حالة العهدة</span>
+              <span class="dmg-val"><span class="badge" [ngClass]="getCustodyStatusClass(selectedCustodyDetail.status)">{{ getCustodyStatusLabel(selectedCustodyDetail.status) }}</span></span>
+            </div>
+            <div class="dmg-item">
+              <span class="dmg-label">تاريخ الصرف</span>
+              <span class="dmg-val">{{ selectedCustodyDetail.created_at | date:'yyyy-MM-dd HH:mm' }}</span>
+            </div>
+            <div class="dmg-item">
+              <span class="dmg-label">تم الصرف بواسطة</span>
+              <span class="dmg-val">{{ selectedCustodyDetail.creator?.name || 'الإدارة المالية' }}</span>
+            </div>
+          </div>
+
+          <div class="detail-desc-box">
+            <div style="font-size:0.8rem; font-weight:800; color:var(--teal-light); margin-bottom:6px;">
+              <i class="fa-solid fa-file-lines"></i> بيان وملاحظات صرف وتسوية العهدة:
+            </div>
+            <p style="margin:0; font-size:0.9rem; color:var(--text); line-height:1.6;">
+              {{ selectedCustodyDetail.notes || 'لا توجد ملاحظات إضافية مسجلة على هذه العهدة.' }}
+            </p>
+          </div>
+        </div>
+        <div class="dialog-footer-actions" style="justify-content:space-between;">
+          <button *ngIf="selectedCustodyDetail?.status === 'open'" type="button" class="btn-dialog-submit" (click)="showCustodyDetailModal = false; openReturnCustodyModal(selectedCustodyDetail)">
+            <i class="fa-solid fa-file-invoice-dollar"></i> تسوية وتصفية العهدة الآن
+          </button>
+          <button type="button" class="btn-dialog-cancel" (click)="showCustodyDetailModal = false">إغلاق</button>
+        </div>
+      </p-dialog>
+
+      <!-- PrimeNG Dialog: Partner Profit Split Detail Modal -->
+      <p-dialog
+        [(visible)]="showPartnerDetailModal"
+        [modal]="true"
+        [dismissableMask]="true"
+        [appendTo]="'body'"
+        [header]="'تفاصيل حساب أرباح الشريك والمركز: ' + (selectedPartnerDetail?.department_name || '')"
+        [style]="{ width: '94vw', maxWidth: '940px' }"
+      >
+        <div *ngIf="selectedPartnerDetail" style="padding: 8px 0;">
+          <div class="emp-breakdown-grid" style="margin-bottom:18px;">
+            <div class="emp-fin-box emerald">
+              <div class="efb-head"><span>إجمالي إيرادات القسم</span><i class="fa-solid fa-arrow-trend-up"></i></div>
+              <div class="efb-val text-emerald">{{ selectedPartnerDetail.total_income | number:'1.2-2' }} <small>ج.م</small></div>
+            </div>
+            <div class="emp-fin-box rose">
+              <div class="efb-head"><span>إجمالي المصروفات والتكاليف</span><i class="fa-solid fa-arrow-trend-down"></i></div>
+              <div class="efb-val text-rose">{{ selectedPartnerDetail.total_expenses | number:'1.2-2' }} <small>ج.م</small></div>
+            </div>
+            <div class="emp-fin-box teal">
+              <div class="efb-head"><span>صافي الربح القابل للتوزيع</span><i class="fa-solid fa-scale-balanced"></i></div>
+              <div class="efb-val text-teal">{{ selectedPartnerDetail.net_profit | number:'1.2-2' }} <small>ج.م</small></div>
+            </div>
+            <div class="emp-fin-box amber">
+              <div class="efb-head"><span>حصة الشريك ({{ selectedPartnerDetail.partner_percentage }}%)</span><i class="fa-solid fa-handshake"></i></div>
+              <div class="efb-val text-amber">{{ selectedPartnerDetail.partner_share | number:'1.2-2' }} <small>ج.م</small></div>
+              <div class="efb-sub">{{ selectedPartnerDetail.partner_name }}</div>
+            </div>
+            <div class="emp-fin-box violet">
+              <div class="efb-head"><span>حصة الوكالة الصافية</span><i class="fa-solid fa-building"></i></div>
+              <div class="efb-val">{{ selectedPartnerDetail.company_share | number:'1.2-2' }} <small>ج.م</small></div>
+            </div>
+          </div>
+
+          <div *ngIf="selectedPartnerDetail.expenses_list?.length" style="margin-top:14px;">
+            <h5 style="font-size:0.9rem; font-weight:800; color:var(--text); margin:0 0 8px 0;">سجل المصروفات المباشرة على القسم:</h5>
+            <div class="table-responsive" style="max-height:220px; overflow-y:auto;">
+              <table class="crm-table">
+                <thead>
+                  <tr>
+                    <th>التاريخ</th>
+                    <th>التصنيف</th>
+                    <th>الموظف</th>
+                    <th>المبلغ</th>
+                    <th>البيان</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let ex of selectedPartnerDetail.expenses_list">
+                    <td>{{ ex.date }}</td>
+                    <td style="font-weight:700;">{{ ex.category_name }}</td>
+                    <td>{{ ex.employee_name }}</td>
+                    <td style="color:var(--rose-light); font-weight:700;">-{{ ex.amount | number:'1.2-2' }} ج.م</td>
+                    <td>{{ ex.description || '-' }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="dialog-footer-actions">
+          <button type="button" class="btn-dialog-cancel" (click)="showPartnerDetailModal = false">إغلاق</button>
+        </div>
+      </p-dialog>
+
+      <!-- PrimeNG Dialog: Fixed Asset Detail Modal -->
+      <p-dialog
+        [(visible)]="showAssetDetailModal"
+        [modal]="true"
+        [dismissableMask]="true"
+        [appendTo]="'body'"
+        [header]="'بطاقة تفاصيل الأصل الثابت: ' + (selectedAssetDetail?.name || '')"
+        [style]="{ width: '90vw', maxWidth: '540px' }"
+      >
+        <div *ngIf="selectedAssetDetail" style="padding: 8px 0;">
+          <div class="detail-meta-grid">
+            <div class="dmg-item">
+              <span class="dmg-label">اسم الأصل الثابت</span>
+              <span class="dmg-val">{{ selectedAssetDetail.name }}</span>
+            </div>
+            <div class="dmg-item">
+              <span class="dmg-label">القيمة المالية للأصل</span>
+              <span class="dmg-val text-emerald" style="font-size:1.15rem; font-weight:900;">{{ selectedAssetDetail.value | number:'1.2-2' }} ج.م</span>
+            </div>
+            <div class="dmg-item">
+              <span class="dmg-label">القسم المستفيد</span>
+              <span class="dmg-val">{{ selectedAssetDetail.department?.name || 'عام / الشركة' }}</span>
+            </div>
+            <div class="dmg-item">
+              <span class="dmg-label">تاريخ الشراء / الاستحواذ</span>
+              <span class="dmg-val">{{ selectedAssetDetail.purchase_date || 'غير محدد' }}</span>
+            </div>
+          </div>
+          <div class="detail-desc-box">
+            <div style="font-size:0.8rem; font-weight:800; color:var(--teal-light); margin-bottom:6px;">تفاصيل ومواصفات الأصل:</div>
+            <p style="margin:0; font-size:0.9rem; color:var(--text);">{{ selectedAssetDetail.notes || 'لا توجد ملاحظات إضافية.' }}</p>
+          </div>
+        </div>
+        <div class="dialog-footer-actions">
+          <button type="button" class="btn-dialog-cancel" (click)="showAssetDetailModal = false">إغلاق</button>
+        </div>
+      </p-dialog>
+
       <p-dialog [(visible)]="showAssetModal" [modal]="true" [dismissableMask]="true" [appendTo]="'body'" (onHide)="closeAssetModal()" header="إضافة أصل ثابت جديد" [style]="{ width: '92vw', maxWidth: '520px' }">
         <form [formGroup]="assetForm" (ngSubmit)="saveAsset()">
           <div style="padding:10px 0; display:flex; flex-direction:column; gap:14px;">
@@ -901,6 +2038,41 @@ import { ConfirmService } from '../../services/confirm.service';
             <button type="button" class="btn-dialog-cancel" (click)="closeAssetModal()">إلغاء</button>
             <button type="submit" class="btn-dialog-submit" [disabled]="assetForm.invalid || loading">
               {{ loading ? 'جاري الحفظ...' : 'حفظ وتسجيل الأصل' }}
+            </button>
+          </div>
+        </form>
+      </p-dialog>
+
+      <!-- Partner Add / Edit Modal -->
+      <p-dialog [(visible)]="showPartnerModal" [modal]="true" [dismissableMask]="true" [appendTo]="'body'" (onHide)="closePartnerModal()" [header]="editingPartnerId ? 'تعديل بيانات الشريك' : 'إضافة شريك جديد في رأس المال'" [style]="{ width: '92vw', maxWidth: '500px' }">
+        <form [formGroup]="partnerForm" (ngSubmit)="savePartner()">
+          <div style="padding:10px 0; display:flex; flex-direction:column; gap:14px;">
+            <div class="form-group">
+              <label>اسم الشريك <span class="required">*</span></label>
+              <input type="text" pInputText formControlName="name" placeholder="مثال: أ. محمد أحمد..." />
+            </div>
+            <div class="form-group">
+              <label>رقم الهاتف</label>
+              <input type="text" pInputText formControlName="phone" placeholder="01xxxxxxxxx" />
+            </div>
+            <div class="form-group">
+              <label>البريد الإلكتروني</label>
+              <input type="email" pInputText formControlName="email" placeholder="partner@example.com" />
+            </div>
+            <div class="form-group">
+              <label>المبلغ المدفوع في رأس المال (ج.م) <span class="required">*</span></label>
+              <input type="number" step="0.01" pInputText formControlName="paid_amount" placeholder="0" />
+              <span style="font-size:0.75rem; color:var(--text-3);">يتم حساب نسبة الشراكة المئوية تلقائياً من إجمالي رأس المال المدفوع لجميع الشركاء.</span>
+            </div>
+            <div class="form-group">
+              <label>ملاحظات</label>
+              <textarea pTextarea formControlName="notes" rows="2" placeholder="تفاصيل إضافية عن الشراكة..."></textarea>
+            </div>
+          </div>
+          <div class="dialog-footer-actions">
+            <button type="button" class="btn-dialog-cancel" (click)="closePartnerModal()">إلغاء</button>
+            <button type="submit" class="btn-dialog-submit" [disabled]="partnerForm.invalid || loading">
+              {{ loading ? 'جاري الحفظ...' : (editingPartnerId ? 'تحديث بيانات الشريك' : 'حفظ الشريك') }}
             </button>
           </div>
         </form>
@@ -1092,26 +2264,26 @@ import { ConfirmService } from '../../services/confirm.service';
     }
 
     .header-actions .btn-primary {
-      background: linear-gradient(135deg, #6366f1, #4f46e5) !important;
+      background: linear-gradient(135deg, #2caaa0, #1a756e) !important;
       color: #ffffff !important;
-      border: 1px solid rgba(99, 102, 241, 0.4) !important;
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35) !important;
+      border: 1px solid rgba(44, 170, 160, 0.4) !important;
+      box-shadow: 0 4px 14px rgba(44, 170, 160, 0.35) !important;
     }
     .header-actions .btn-primary:hover {
       transform: translateY(-2px) !important;
-      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5) !important;
+      box-shadow: 0 6px 20px rgba(44, 170, 160, 0.5) !important;
     }
 
     .header-actions .btn-action {
       background: var(--bg-card, rgba(255, 255, 255, 0.04)) !important;
       color: var(--text, #f3f4f6) !important;
-      border: 1px solid var(--border, rgba(99, 102, 241, 0.22)) !important;
+      border: 1px solid var(--border, rgba(44, 170, 160, 0.22)) !important;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
     }
     .header-actions .btn-action:hover {
-      background: rgba(99, 102, 241, 0.12) !important;
-      color: var(--violet-light, #a5b4fc) !important;
-      border-color: rgba(99, 102, 241, 0.4) !important;
+      background: rgba(44, 170, 160, 0.12) !important;
+      color: var(--violet-light, #5eead4) !important;
+      border-color: rgba(44, 170, 160, 0.4) !important;
       transform: translateY(-2px) !important;
     }
 
@@ -1123,12 +2295,12 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     body.light-theme .header-actions .btn-action:hover {
       background: #f8fafc !important;
-      color: #4f46e5 !important;
+      color: #1a756e !important;
       border-color: #94a3b8 !important;
     }
     .finance-tabs-nav { display: flex; gap: 6px; background: var(--bg-card); border: 1px solid var(--border); padding: 6px; border-radius: var(--r-lg); margin-bottom: 24px; overflow-x: auto; }
     .finance-tabs-nav button { background: transparent; border: 1px solid transparent; color: var(--text-2); padding: 9px 16px; border-radius: var(--r); font-weight: 600; cursor: pointer; font-size: 0.84rem; display: flex; align-items: center; gap: 7px; white-space: nowrap; transition: all 0.2s; font-family: inherit; }
-    .finance-tabs-nav button:hover { background: rgba(99, 102, 241, 0.12); color: var(--violet-light); }
+    .finance-tabs-nav button:hover { background: rgba(44, 170, 160, 0.12); color: var(--violet-light); }
     .finance-tabs-nav button.active { background: linear-gradient(135deg, var(--emerald), var(--teal)); color: #ffffff !important; box-shadow: 0 4px 16px var(--emerald-soft); border-color: transparent; }
     /* Ultra Modern Balanced KPI Cards Grid (3 Columns x 2 Rows) */
     .metrics-grid {
@@ -1145,8 +2317,8 @@ import { ConfirmService } from '../../services/confirm.service';
     }
 
     .kpi-card {
-      background: var(--bg-card, #111228);
-      border: 1px solid var(--border, rgba(99, 102, 241, 0.18));
+      background: var(--bg-card, #0e161b);
+      border: 1px solid var(--border, rgba(44, 170, 160, 0.18));
       border-radius: 8px;
       padding: 22px 24px;
       position: relative;
@@ -1170,7 +2342,7 @@ import { ConfirmService } from '../../services/confirm.service';
     .kpi-card:hover {
       transform: translateY(-4px);
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
-      border-color: rgba(99, 102, 241, 0.4);
+      border-color: rgba(44, 170, 160, 0.4);
     }
 
     .kpi-card-head {
@@ -1242,7 +2414,7 @@ import { ConfirmService } from '../../services/confirm.service';
     .kpi-teal .kpi-icon-badge { background: rgba(20, 184, 166, 0.15); color: #2dd4bf; }
     .text-teal { color: #14b8a6 !important; }
 
-    .kpi-violet::before { background: linear-gradient(90deg, #8b5cf6, #6366f1); }
+    .kpi-violet::before { background: linear-gradient(90deg, #8b5cf6, #2caaa0); }
     .kpi-violet .kpi-icon-badge { background: rgba(139, 92, 246, 0.15); color: #a78bfa; }
     .text-violet { color: #a78bfa !important; }
 
@@ -1268,13 +2440,13 @@ import { ConfirmService } from '../../services/confirm.service';
     body.light-theme .kpi-subtext { color: #64748b !important; }
     .section-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 24px; }
     .crm-table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: right; direction: rtl; }
-    .crm-table th { text-align: right; padding: 14px 20px; border-bottom: 1px solid rgba(99, 102, 241, 0.18); color: var(--violet-light); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; background: rgba(99, 102, 241, 0.05); white-space: nowrap; }
+    .crm-table th { text-align: right; padding: 14px 20px; border-bottom: 1px solid rgba(44, 170, 160, 0.18); color: var(--violet-light); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; background: rgba(44, 170, 160, 0.05); white-space: nowrap; }
     .crm-table td { padding: 13px 16px; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 0.86rem; color: var(--text); vertical-align: middle; }
     .crm-table tr:last-child td { border-bottom: none; }
-    .crm-table tr:hover td { background: rgba(99, 102, 241, 0.04); }
+    .crm-table tr:hover td { background: rgba(44, 170, 160, 0.04); }
     .method-badge { background: rgba(255,255,255,0.06); border: 1px solid var(--border); padding: 3px 8px; border-radius: 8px; font-size: 0.7rem; font-weight: 600; color: var(--text-2); }
     .btn-action { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text-2); padding: 6px 12px; border-radius: var(--r); font-size: 0.76rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-family: inherit; }
-    .btn-action:hover { background: rgba(99, 102, 241, 0.12); color: var(--violet-light); border-color: rgba(99, 102, 241, 0.25); }
+    .btn-action:hover { background: rgba(44, 170, 160, 0.12); color: var(--violet-light); border-color: rgba(44, 170, 160, 0.25); }
     .btn-action.primary { color: var(--violet-light); background: var(--violet-soft); border-color: rgba(124,58,237,0.2); }
     .btn-action.primary:hover { background: rgba(124,58,237,0.22); color: var(--violet-light); }
     .text-success { color: var(--emerald-light); font-weight: 700; }
@@ -1287,7 +2459,7 @@ import { ConfirmService } from '../../services/confirm.service';
       inset: 0;
       width: 100vw;
       height: 100vh;
-      background: rgba(10, 11, 26, 0.75);
+      background: rgba(11, 18, 23, 0.75);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       z-index: 2990;
@@ -1307,8 +2479,8 @@ import { ConfirmService } from '../../services/confirm.service';
       max-width: 92vw;
       height: auto;
       max-height: 90vh;
-      background: var(--bg-card, #111228);
-      border: 1px solid var(--border-v, rgba(99, 102, 241, 0.3));
+      background: var(--bg-card, #0e161b);
+      border: 1px solid var(--border-v, rgba(44, 170, 160, 0.3));
       border-radius: 8px;
       box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
       z-index: 3000;
@@ -1331,7 +2503,7 @@ import { ConfirmService } from '../../services/confirm.service';
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(99, 102, 241, 0.06);
+      background: rgba(44, 170, 160, 0.06);
     }
     .filter-drawer-header h3 {
       font-size: 1.1rem;
@@ -1378,7 +2550,7 @@ import { ConfirmService } from '../../services/confirm.service';
     .filter-field-group label {
       font-size: 0.84rem;
       font-weight: 700;
-      color: var(--violet-light, #a5b4fc) !important;
+      color: var(--violet-light, #5eead4) !important;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -1386,7 +2558,7 @@ import { ConfirmService } from '../../services/confirm.service';
     .filter-drawer-body input[pInputText] {
       width: 100% !important;
       background: var(--bg-input, rgba(255, 255, 255, 0.04)) !important;
-      border: 1px solid var(--border, rgba(99, 102, 241, 0.25)) !important;
+      border: 1px solid var(--border, rgba(44, 170, 160, 0.25)) !important;
       border-radius: 8px !important;
       color: var(--text, #f3f4f6) !important;
       font-family: 'Cairo', 'Inter', sans-serif !important;
@@ -1396,8 +2568,8 @@ import { ConfirmService } from '../../services/confirm.service';
       box-sizing: border-box !important;
     }
     .filter-drawer-body input[pInputText]:focus {
-      border-color: var(--violet-light, #a5b4fc) !important;
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+      border-color: var(--violet-light, #5eead4) !important;
+      box-shadow: 0 0 0 3px rgba(44, 170, 160, 0.2) !important;
     }
     .filter-drawer-body p-datepicker,
     .filter-drawer-body p-calendar {
@@ -1416,8 +2588,8 @@ import { ConfirmService } from '../../services/confirm.service';
       border-radius: 8px;
       font-size: 0.8rem;
       font-weight: 700;
-      border: 1px solid rgba(99, 102, 241, 0.25);
-      background: rgba(99, 102, 241, 0.08);
+      border: 1px solid rgba(44, 170, 160, 0.25);
+      background: rgba(44, 170, 160, 0.08);
       color: var(--text-2, #94a3b8);
       cursor: pointer;
       transition: all 0.2s ease;
@@ -1427,15 +2599,15 @@ import { ConfirmService } from '../../services/confirm.service';
       gap: 6px;
     }
     .preset-chip:hover {
-      background: rgba(99, 102, 241, 0.18);
-      border-color: var(--violet, #6366f1);
+      background: rgba(44, 170, 160, 0.18);
+      border-color: var(--violet, #2caaa0);
       color: var(--text, #ffffff);
     }
     .preset-chip.active {
-      background: var(--violet, #6366f1) !important;
+      background: var(--violet, #2caaa0) !important;
       color: #ffffff !important;
-      border-color: var(--violet, #6366f1) !important;
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+      border-color: var(--violet, #2caaa0) !important;
+      box-shadow: 0 4px 14px rgba(44, 170, 160, 0.35);
     }
     .hdr-date-chip {
       padding: 6px 14px;
@@ -1450,15 +2622,15 @@ import { ConfirmService } from '../../services/confirm.service';
       font-family: inherit;
     }
     .hdr-date-chip:hover {
-      background: rgba(99, 102, 241, 0.15);
-      border-color: var(--violet, #6366f1);
+      background: rgba(44, 170, 160, 0.15);
+      border-color: var(--violet, #2caaa0);
       color: var(--text, #ffffff);
     }
     .hdr-date-chip.active {
-      background: var(--violet, #6366f1) !important;
+      background: var(--violet, #2caaa0) !important;
       color: #ffffff !important;
-      border-color: var(--violet, #6366f1) !important;
-      box-shadow: 0 2px 10px rgba(99, 102, 241, 0.35);
+      border-color: var(--violet, #2caaa0) !important;
+      box-shadow: 0 2px 10px rgba(44, 170, 160, 0.35);
     }
     body.light-theme .hdr-date-chip,
     body.light-theme .preset-chip {
@@ -1468,15 +2640,15 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     body.light-theme .hdr-date-chip:hover,
     body.light-theme .preset-chip:hover {
-      background: rgba(99, 102, 241, 0.1) !important;
-      border-color: #6366f1 !important;
-      color: #4f46e5 !important;
+      background: rgba(44, 170, 160, 0.1) !important;
+      border-color: #2caaa0 !important;
+      color: #1a756e !important;
     }
     body.light-theme .hdr-date-chip.active,
     body.light-theme .preset-chip.active {
-      background: #6366f1 !important;
+      background: #2caaa0 !important;
       color: #ffffff !important;
-      border-color: #6366f1 !important;
+      border-color: #2caaa0 !important;
     }
     .btn-reset-filters {
       flex: 1;
@@ -1504,7 +2676,7 @@ import { ConfirmService } from '../../services/confirm.service';
       flex: 1.4;
       padding: 12px 16px;
       border-radius: 8px;
-      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      background: linear-gradient(135deg, #2caaa0, #1a756e);
       border: none;
       color: #ffffff;
       font-weight: 800;
@@ -1515,12 +2687,12 @@ import { ConfirmService } from '../../services/confirm.service';
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+      box-shadow: 0 4px 16px rgba(44, 170, 160, 0.4);
       transition: all 0.2s;
     }
     .btn-apply-filters:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 22px rgba(99, 102, 241, 0.55);
+      box-shadow: 0 6px 22px rgba(44, 170, 160, 0.55);
     }
     body.light-theme .filter-drawer-panel {
       background: #ffffff !important;
@@ -1535,7 +2707,7 @@ import { ConfirmService } from '../../services/confirm.service';
       color: #0f172a !important;
     }
     body.light-theme .filter-field-group label {
-      color: #4f46e5 !important;
+      color: #1a756e !important;
     }
     body.light-theme .filter-drawer-body input[pInputText] {
       background: #ffffff !important;
@@ -1576,7 +2748,7 @@ import { ConfirmService } from '../../services/confirm.service';
     :host-context(body.light-theme) .module-header h2 { color: #0f172a !important; }
     :host-context(body.light-theme) .finance-tabs-nav { background: #ffffff !important; border-color: #cbd5e1 !important; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important; }
     :host-context(body.light-theme) .finance-tabs-nav button { color: #475569 !important; }
-    :host-context(body.light-theme) .finance-tabs-nav button:hover { background: #eef2ff !important; color: #4f46e5 !important; }
+    :host-context(body.light-theme) .finance-tabs-nav button:hover { background: #f0fdfa !important; color: #1a756e !important; }
     :host-context(body.light-theme) .finance-tabs-nav button.active { background: linear-gradient(135deg, #10b981, #059669) !important; color: #ffffff !important; box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3) !important; }
     :host-context(body.light-theme) .metric-card { background: #ffffff !important; border-color: #cbd5e1 !important; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important; }
     :host-context(body.light-theme) .metric-card .value { color: #0f172a !important; }
@@ -1587,7 +2759,306 @@ import { ConfirmService } from '../../services/confirm.service';
     :host-context(body.light-theme) .crm-table tr:hover td { background: #f8fafc !important; }
     :host-context(body.light-theme) .method-badge { background: #ffffff !important; border-color: #cbd5e1 !important; color: #334155 !important; }
     :host-context(body.light-theme) .btn-action { background: #ffffff !important; border-color: #cbd5e1 !important; color: #334155 !important; }
-    :host-context(body.light-theme) .btn-action:hover { background: #eef2ff !important; color: #4f46e5 !important; border-color: #c7d2fe !important; }
+    :host-context(body.light-theme) .btn-action:hover { background: #f0fdfa !important; color: #1a756e !important; border-color: #99f6e4 !important; }
+
+    /* Interactive Rows, Drilldown Cards & Detailed Statement Styles */
+    .kpi-clickable { cursor: pointer; }
+    .kpi-drill-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: rgba(44, 170, 160, 0.14);
+      color: var(--teal-light, #5eead4);
+      border: 1px solid rgba(44, 170, 160, 0.28);
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .kpi-clickable:hover .kpi-drill-pill {
+      background: #2caaa0;
+      color: #ffffff;
+      border-color: #2caaa0;
+    }
+    .clickable-finance-row {
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .clickable-finance-row:hover td {
+      background: rgba(44, 170, 160, 0.08) !important;
+    }
+    .row-avatar-mini {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(44, 170, 160, 0.25), rgba(26, 117, 110, 0.4));
+      border: 1px solid rgba(44, 170, 160, 0.35);
+      color: #5eead4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .interactive-entity-link {
+      color: var(--text);
+      font-weight: 800;
+      transition: color 0.2s;
+      text-decoration: underline;
+      text-decoration-color: rgba(44, 170, 160, 0.35);
+      text-underline-offset: 4px;
+    }
+    .clickable-finance-row:hover .interactive-entity-link {
+      color: var(--teal-light, #5eead4);
+    }
+    .interactive-entity-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(44, 170, 160, 0.1);
+      border: 1px solid rgba(44, 170, 160, 0.24);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .interactive-entity-pill:hover {
+      background: rgba(44, 170, 160, 0.22);
+      border-color: #2caaa0;
+      transform: translateY(-1px);
+    }
+
+    /* Employee Statement & Detail Modals */
+    .emp-statement-hero {
+      background: linear-gradient(135deg, rgba(44, 170, 160, 0.12) 0%, rgba(14, 22, 27, 0.6) 100%);
+      border: 1px solid rgba(44, 170, 160, 0.28);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .emp-statement-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2caaa0, #1a756e);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 900;
+      box-shadow: 0 6px 16px rgba(44, 170, 160, 0.35);
+    }
+    .btn-quick-fin {
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .btn-quick-fin.bonus { background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.35); }
+    .btn-quick-fin.bonus:hover { background: #10b981; color: #fff; }
+    .btn-quick-fin.deduction { background: rgba(244, 63, 94, 0.15); color: #fb7185; border-color: rgba(244, 63, 94, 0.35); }
+    .btn-quick-fin.deduction:hover { background: #f43f5e; color: #fff; }
+    .btn-quick-fin.advance { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border-color: rgba(245, 158, 11, 0.35); }
+    .btn-quick-fin.advance:hover { background: #f59e0b; color: #fff; }
+    .btn-quick-fin.salary { background: rgba(44, 170, 160, 0.18); color: #5eead4; border-color: rgba(44, 170, 160, 0.4); }
+    .btn-quick-fin.salary:hover { background: #2caaa0; color: #fff; }
+
+    .emp-breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .emp-fin-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .emp-fin-box:hover {
+      border-color: rgba(44, 170, 160, 0.45);
+      transform: translateY(-2px);
+    }
+    .emp-fin-box.highlight-net {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(44, 170, 160, 0.08));
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    .efb-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-2);
+      margin-bottom: 6px;
+    }
+    .efb-val {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .efb-val small { font-size: 0.75rem; font-weight: 700; opacity: 0.8; }
+    .efb-sub { font-size: 0.72rem; color: var(--text-3); margin-top: 4px; font-weight: 600; }
+
+    .formula-explain-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: rgba(44, 170, 160, 0.06);
+      border: 1px dashed rgba(44, 170, 160, 0.3);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-2);
+    }
+    .feb-title { color: var(--teal-light); font-weight: 800; }
+
+    .statement-subpanel {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .ledger-detail-hero {
+      padding: 18px 22px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+    .ledger-detail-hero.expense-hero {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.12) 0%, rgba(15, 23, 29, 0.5) 100%);
+      border-color: rgba(244, 63, 94, 0.3);
+    }
+    .ledger-detail-hero.income-hero {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(15, 23, 29, 0.5) 100%);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+    .detail-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .dmg-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .dmg-label { font-size: 0.74rem; font-weight: 700; color: var(--text-2); }
+    .dmg-val { font-size: 0.92rem; font-weight: 800; color: var(--text); }
+    .detail-desc-box {
+      background: rgba(44, 170, 160, 0.05);
+      border: 1px solid rgba(44, 170, 160, 0.22);
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+
+    .cat-breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .cat-breakdown-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .cat-breakdown-card:hover,
+    .cat-breakdown-card.active {
+      border-color: #2caaa0;
+      background: rgba(44, 170, 160, 0.12);
+      box-shadow: 0 4px 14px rgba(44, 170, 160, 0.18);
+    }
+    .mini-progress-track {
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .mini-progress-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+
+    :host-context(body.light-theme) .emp-statement-hero,
+    :host-context(body.light-theme) .emp-fin-box,
+    :host-context(body.light-theme) .statement-subpanel,
+    :host-context(body.light-theme) .dmg-item,
+    :host-context(body.light-theme) .cat-breakdown-card,
+    :host-context(body.light-theme) .ledger-quick-bar {
+      background: #f8fafc !important;
+      border-color: #e2e8f0 !important;
+    }
+    :host-context(body.light-theme) .cat-breakdown-card.active {
+      background: rgba(44, 170, 160, 0.12) !important;
+      border-color: #2caaa0 !important;
+    }
+    :host-context(body.light-theme) .ledger-detail-hero.expense-hero {
+      background: rgba(244, 63, 94, 0.06) !important;
+      border-color: rgba(244, 63, 94, 0.25) !important;
+    }
+    :host-context(body.light-theme) .ledger-detail-hero.income-hero {
+      background: rgba(16, 185, 129, 0.06) !important;
+      border-color: rgba(16, 185, 129, 0.25) !important;
+    }
+    :host-context(body.light-theme) .detail-desc-box,
+    :host-context(body.light-theme) .formula-explain-bar {
+      background: #f0fdfa !important;
+      border-color: #99f6e4 !important;
+    }
+    :host-context(body.light-theme) .row-avatar-mini {
+      background: rgba(44, 170, 160, 0.14) !important;
+      color: #15655e !important;
+    }
+    :host-context(body.light-theme) .kpi-drill-pill {
+      background: rgba(44, 170, 160, 0.12) !important;
+      color: #15655e !important;
+    }
+    :host-context(body.light-theme) .btn-quick-fin.bonus { color: #059669; }
+    :host-context(body.light-theme) .btn-quick-fin.deduction { color: #e11d48; }
+    :host-context(body.light-theme) .btn-quick-fin.advance { color: #d97706; }
+    :host-context(body.light-theme) .btn-quick-fin.salary { color: #15655e; }
   `]
 })
 export class FinanceDashboardComponent implements OnInit {
@@ -1602,12 +3073,52 @@ export class FinanceDashboardComponent implements OnInit {
   activeTab = 'summary';
   summary: any = {};
   ledgerEntries: any[] = [];
+  allLedgerEntries: any[] = [];
   categories: any[] = [];
   clientBalances: any[] = [];
+  allClientBalances: any[] = [];
   custodyAccounts: any[] = [];
   partnerSplits: any[] = [];
   employees: any[] = [];
+  clientsList: any[] = [];
+  allDeals: any[] = [];
   fixedAssets: any[] = [];
+  partners: any[] = [];
+  partnersMeta: any = { total_capital: 0, total_fixed_assets: 0, remaining_capital: 0 };
+
+  filterClientId: any = null;
+  ledgerSortDir: 'asc' | 'desc' = 'asc';
+
+  showPartnerModal = false;
+  editingPartnerId: number | null = null;
+  partnerForm!: FormGroup;
+
+  salaryCapInfo: any = null;
+  workingDaysInput = 30;
+  savingWorkingDays = false;
+
+  // Detailed Modals State
+  employeeStatementTab: 'ledger' | 'tasks' | 'commissions' | 'custody' = 'ledger';
+  employeeLedgerSubFilter: 'all' | 'salary' | 'bonus' | 'deduction' | 'advance' | 'custody' = 'all';
+
+  showLedgerDetailModal = false;
+  selectedLedgerEntry: any = null;
+
+  showKpiDrilldownModal = false;
+  kpiDrilldownType: 'income' | 'expenses' | 'net_balance' | 'capital' | 'receivables' | 'obligations' = 'expenses';
+  drilldownCategoryFilter: string | null = null;
+
+  showClientFinanceModal = false;
+  selectedClientFinance: any = null;
+
+  showCustodyDetailModal = false;
+  selectedCustodyDetail: any = null;
+
+  showPartnerDetailModal = false;
+  selectedPartnerDetail: any = null;
+
+  showAssetDetailModal = false;
+  selectedAssetDetail: any = null;
 
   ledgerTypes = [
     { id: 'expense', label: 'مصروفات' },
@@ -1629,13 +3140,22 @@ export class FinanceDashboardComponent implements OnInit {
   totalLedgerRecords = 0;
 
   pageSize = 5;
+  clientBalancesPageSize = 5;
 
   get clientBalancesTotalPages(): number {
-    return Math.ceil(this.totalClientBalancesRecords / this.pageSize) || 1;
+    return Math.ceil(this.totalClientBalancesRecords / this.clientBalancesPageSize) || 1;
   }
 
   get clientBalancesPageNumbers(): number[] {
-    return Array.from({ length: this.clientBalancesTotalPages }, (_, i) => i + 1);
+    return this.windowedPages(this.clientBalancesPage, this.clientBalancesTotalPages);
+  }
+
+  /** يعرض 5 أرقام صفحات كحد أقصى حول الصفحة الحالية عشان زر "التالي" يفضل ظاهر */
+  private windowedPages(current: number, total: number, size = 5): number[] {
+    let start = Math.max(1, current - Math.floor(size / 2));
+    const end = Math.min(total, start + size - 1);
+    start = Math.max(1, end - size + 1);
+    return Array.from({ length: end - start + 1 }, (_, i) => start + i);
   }
 
   get ledgerTotalPages(): number {
@@ -1643,7 +3163,7 @@ export class FinanceDashboardComponent implements OnInit {
   }
 
   get ledgerPageNumbers(): number[] {
-    return Array.from({ length: this.ledgerTotalPages }, (_, i) => i + 1);
+    return this.windowedPages(this.ledgerPage, this.ledgerTotalPages);
   }
 
   get departmentsWithAllOption(): any[] {
@@ -1701,6 +3221,7 @@ export class FinanceDashboardComponent implements OnInit {
     if (this.filterType) count++;
     if (this.filterCategoryId) count++;
     if (this.filterDepartmentId) count++;
+    if (this.filterClientId) count++;
     if (this.filterEmployeeId) count++;
     if (this.filterPaymentMethod) count++;
     if (this.filterFromDate) count++;
@@ -1728,6 +3249,7 @@ export class FinanceDashboardComponent implements OnInit {
     this.filterType = '';
     this.filterCategoryId = null;
     this.filterDepartmentId = null;
+    this.filterClientId = null;
     this.filterEmployeeId = null;
     this.filterPaymentMethod = '';
     this.filterFromDate = null;
@@ -1742,8 +3264,389 @@ export class FinanceDashboardComponent implements OnInit {
   showStatementModal = false;
 
   selectEmployeeForStatement(emp: any): void {
-    this.selectedEmployeeStatement = emp;
+    if (!emp) return;
+    this.workingDaysInput = Number(emp.actual_working_days ?? 30);
+    const enriched = { ...emp };
+
+    // Ensure ledger_entries exists (fallback from allLedgerEntries / ledgerEntries if backend didn't attach)
+    if (!Array.isArray(enriched.ledger_entries) || enriched.ledger_entries.length === 0) {
+      const sourceEntries = (this.allLedgerEntries && this.allLedgerEntries.length > 0) ? this.allLedgerEntries : this.ledgerEntries;
+      const empId = Number(enriched.employee_id || enriched.id);
+      const empName = (enriched.name || '').trim();
+      const matched = (sourceEntries || []).filter((le: any) => {
+        const leEmpId = Number(le.employee_id || le.employee?.id || 0);
+        if (empId && leEmpId === empId) return true;
+        if (empName && (le.employee?.name === empName || (le.description && le.description.includes(empName)))) return true;
+        return false;
+      });
+      enriched.ledger_entries = matched.map((le: any) => ({
+        id: le.id,
+        date: le.date,
+        type: le.type,
+        subtype: le.subtype || this.classifyEmployeeLedgerEntry(le),
+        category_id: le.category_id,
+        category_name: le.category?.name_ar || le.category?.name_en || le.category_name || 'عام',
+        amount: Number(le.amount || 0),
+        payment_method: le.payment_method,
+        description: le.description,
+        department_name: le.department?.name || le.department_name || '-',
+        created_by_name: le.creator?.name || le.created_by_name || '-'
+      }));
+    } else {
+      enriched.ledger_entries = enriched.ledger_entries.map((le: any) => ({
+        ...le,
+        subtype: le.subtype || this.classifyEmployeeLedgerEntry(le)
+      }));
+    }
+
+    // Ensure bonuses, deductions, advances, salaries_paid have accurate values
+    const calcSum = (st: string) =>
+      (enriched.ledger_entries || [])
+        .filter((e: any) => (e.subtype || this.classifyEmployeeLedgerEntry(e)) === st)
+        .reduce((acc: number, cur: any) => acc + Number(cur.amount || 0), 0);
+
+    if (enriched.bonuses === undefined || enriched.bonuses === null) {
+      enriched.bonuses = calcSum('bonus');
+    }
+    if (enriched.deductions === undefined || enriched.deductions === null) {
+      enriched.deductions = calcSum('deduction');
+    }
+    if (enriched.advances === undefined || enriched.advances === null) {
+      enriched.advances = calcSum('advance');
+    }
+    if (enriched.salaries_paid === undefined || enriched.salaries_paid === null) {
+      enriched.salaries_paid = calcSum('salary');
+    }
+
+    this.selectedEmployeeStatement = enriched;
+    this.employeeStatementTab = 'ledger';
+    this.employeeLedgerSubFilter = 'all';
     this.showStatementModal = true;
+  }
+
+  openEmployeeStatementById(empId: any, empName?: string): void {
+    if (!empId && !empName) return;
+    let found = this.payrollSummary.find((p: any) =>
+      (empId && Number(p.employee_id) === Number(empId)) ||
+      (empName && p.name === empName)
+    );
+    if (found) {
+      this.selectEmployeeForStatement(found);
+      return;
+    }
+    if (empId) {
+      this.onQuickEmployeeStatementSelect(empId);
+    }
+  }
+
+  openQuickEmployeeEntry(emp: any, kind: 'bonus' | 'deduction' | 'advance' | 'salary'): void {
+    if (!emp) return;
+    this.closeLedgerModal();
+    this.editingLedgerId = null;
+
+    const empId = emp.employee_id || emp.id || null;
+    const empName = emp.name || '';
+    let matchedCat: any = null;
+    let defaultDesc = '';
+
+    const findCat = (keywords: string[]) => {
+      return (this.categories || []).find((c: any) => {
+        const name = ((c.name_ar || '') + ' ' + (c.name_en || '')).toLowerCase();
+        return keywords.some(k => name.includes(k));
+      });
+    };
+
+    if (kind === 'bonus') {
+      matchedCat = findCat(['حوافز', 'مكاف', 'بونص', 'bonus', 'incentive']);
+      defaultDesc = `مكافأة / حافز للموظف: ${empName} - `;
+    } else if (kind === 'deduction') {
+      matchedCat = findCat(['خصم', 'خصوم', 'جزاء', 'deduction', 'penalty']);
+      defaultDesc = `خصم إداري على الموظف: ${empName} - `;
+    } else if (kind === 'advance') {
+      matchedCat = findCat(['سلف', 'عهد', 'advance', 'loan']);
+      defaultDesc = `سلفة مالية للموظف: ${empName} - `;
+    } else if (kind === 'salary') {
+      matchedCat = findCat(['رواتب', 'مرتب', 'راتب', 'أجور', 'salary', 'payroll']);
+      defaultDesc = `صرف مستحقات راتب للموظف: ${empName}`;
+    }
+
+    const suggestedAmount = kind === 'salary' && emp.net_payable > 0 ? Number(emp.net_payable) : 0;
+
+    this.ledgerForm.patchValue({
+      type: 'expense',
+      category_id: matchedCat ? matchedCat.id : null,
+      amount: suggestedAmount,
+      payment_method: 'cash',
+      department_id: emp.department_id || null,
+      employee_id: empId,
+      date: new Date().toISOString().split('T')[0],
+      description: defaultDesc
+    });
+
+    this.showLedgerModal = true;
+  }
+
+  classifyEmployeeLedgerEntry(le: any): string {
+    if (!le) return 'other';
+    if (le.subtype && ['bonus', 'deduction', 'advance', 'salary', 'custody'].includes(le.subtype)) {
+      return le.subtype;
+    }
+    const text = `${le.category_name || ''} ${le.category?.name_ar || ''} ${le.category?.name_en || ''} ${le.description || ''}`.toLowerCase();
+    if (['خصم', 'خصومات', 'جزاء', 'تأخير', 'غياب', 'deduction', 'penalty'].some(w => text.includes(w))) {
+      return 'deduction';
+    }
+    if (['مكافأة', 'مكافآت', 'حوافز', 'حافز', 'بونص', 'bonus', 'incentive', 'reward'].some(w => text.includes(w))) {
+      return 'bonus';
+    }
+    if (['سلفة', 'سلف', 'advance', 'loan'].some(w => text.includes(w))) {
+      return 'advance';
+    }
+    if (['عهدة', 'عهد', 'custody'].some(w => text.includes(w))) {
+      return 'custody';
+    }
+    if (['راتب', 'رواتب', 'مرتب', 'مرتبات', 'أجور', 'مستحقات', 'صرف راتب', 'salary', 'payroll'].some(w => text.includes(w))) {
+      return 'salary';
+    }
+    return 'other';
+  }
+
+  getEmployeeEntriesBySubtype(subtype: string): any[] {
+    if (!this.selectedEmployeeStatement || !Array.isArray(this.selectedEmployeeStatement.ledger_entries)) {
+      return [];
+    }
+    return this.selectedEmployeeStatement.ledger_entries.filter(
+      (le: any) => this.classifyEmployeeLedgerEntry(le) === subtype
+    );
+  }
+
+  getFilteredEmployeeLedgerEntries(): any[] {
+    if (!this.selectedEmployeeStatement || !Array.isArray(this.selectedEmployeeStatement.ledger_entries)) {
+      return [];
+    }
+    if (!this.employeeLedgerSubFilter || this.employeeLedgerSubFilter === 'all') {
+      return this.selectedEmployeeStatement.ledger_entries;
+    }
+    return this.getEmployeeEntriesBySubtype(this.employeeLedgerSubFilter);
+  }
+
+  getEmployeeEntrySubtypeLabel(le: any): string {
+    const st = this.classifyEmployeeLedgerEntry(le);
+    switch (st) {
+      case 'bonus': return 'حافز / مكافأة (+)';
+      case 'deduction': return 'خصم / جزاء (-)';
+      case 'advance': return 'سلفة مسحوبة (-)';
+      case 'salary': return 'صرف راتب (-)';
+      case 'custody': return 'عهدة مالية';
+      default: return le?.type === 'income' ? 'إيراد مرتبط' : 'مصروف / حركة';
+    }
+  }
+
+  getEmployeeEntrySubtypeBadgeClass(le: any): string {
+    const st = this.classifyEmployeeLedgerEntry(le);
+    switch (st) {
+      case 'bonus': return 'badge-e';
+      case 'deduction': return 'badge-r';
+      case 'advance': return 'badge-a';
+      case 'salary': return 'badge-b';
+      case 'custody': return 'badge-v';
+      default: return 'badge-t';
+    }
+  }
+
+  getEmployeeEntryAmountClass(le: any): string {
+    const st = this.classifyEmployeeLedgerEntry(le);
+    if (st === 'bonus') return 'c-emerald';
+    if (st === 'deduction') return 'c-rose';
+    if (st === 'advance') return 'c-amber';
+    if (st === 'salary') return 'c-blue';
+    return le?.type === 'income' ? 'c-emerald' : 'c-rose';
+  }
+
+  getEmployeeEntrySign(le: any): string {
+    const st = this.classifyEmployeeLedgerEntry(le);
+    if (st === 'bonus') return '+';
+    if (st === 'deduction' || st === 'advance' || st === 'salary') return '-';
+    return le?.type === 'income' ? '+' : '-';
+  }
+
+  getEmployeeCustodyRecords(): any[] {
+    if (!this.selectedEmployeeStatement) return [];
+    if (Array.isArray(this.selectedEmployeeStatement.custody_list) && this.selectedEmployeeStatement.custody_list.length > 0) {
+      return this.selectedEmployeeStatement.custody_list;
+    }
+    const empId = Number(this.selectedEmployeeStatement.employee_id || this.selectedEmployeeStatement.id);
+    return (this.custodyAccounts || []).filter((c: any) => Number(c.employee_id || c.employee?.id) === empId);
+  }
+
+  getLedgerTypeLabel(type: string): string {
+    if (!type) return 'حركة مالية';
+    switch (type) {
+      case 'income': return 'إيرادات داخلية / مقبوضات';
+      case 'expense': return 'مصروفات / مدفوعات';
+      case 'capital': return 'رأس مال مستثمر';
+      case 'custody': return 'عهدة نقدية';
+      case 'partner_withdrawal': return 'مسحوبات شريك';
+      default: return type;
+    }
+  }
+
+  openLedgerDetailModal(entry: any): void {
+    if (!entry) return;
+    this.selectedLedgerEntry = entry;
+    this.showLedgerDetailModal = true;
+  }
+
+  getRelatedCategoryEntries(entry: any): any[] {
+    if (!entry) return [];
+    const source = (this.allLedgerEntries && this.allLedgerEntries.length > 0) ? this.allLedgerEntries : this.ledgerEntries;
+    const catId = entry.category_id || entry.category?.id;
+    const catName = entry.category?.name_ar || entry.category_name;
+    const clientId = entry.client_id || entry.client?.id;
+    const related = (source || []).filter((item: any) => {
+      if (entry.id && item.id === entry.id) return false; // استبعاد القيد المعروض نفسه
+      if (catId && (item.category_id === catId || item.category?.id === catId)) return true;
+      if (catName && (item.category?.name_ar === catName || item.category_name === catName)) return true;
+      return item.type === entry.type && !catId && !catName;
+    });
+    const sameClient = (item: any) => !!clientId && (item.client_id === clientId || item.client?.id === clientId);
+    // حركات نفس العميل أولًا، ثم الأحدث تاريخًا
+    related.sort((a: any, b: any) => {
+      const sc = Number(sameClient(b)) - Number(sameClient(a));
+      if (sc !== 0) return sc;
+      return String(b.date || '').localeCompare(String(a.date || '')) || (b.id - a.id);
+    });
+    return related.slice(0, 50);
+  }
+
+  getCategoryTotalForEntry(entry: any): number {
+    if (!entry) return 0;
+    const source = (this.allLedgerEntries && this.allLedgerEntries.length > 0) ? this.allLedgerEntries : this.ledgerEntries;
+    const catId = entry.category_id || entry.category?.id;
+    const catName = entry.category?.name_ar || entry.category_name;
+    return (source || [])
+      .filter((item: any) => {
+        if (catId && (item.category_id === catId || item.category?.id === catId)) return true;
+        if (catName && (item.category?.name_ar === catName || item.category_name === catName)) return true;
+        return false;
+      })
+      .reduce((sum: number, item: any) => sum + Number(item.amount || 0), 0);
+  }
+
+  openKpiDrilldown(type: 'income' | 'expenses' | 'net_balance' | 'capital' | 'receivables' | 'obligations'): void {
+    this.kpiDrilldownType = type;
+    this.drilldownCategoryFilter = null;
+    this.showKpiDrilldownModal = true;
+  }
+
+  getKpiDrilldownTitle(): string {
+    switch (this.kpiDrilldownType) {
+      case 'expenses': return 'تحليل وتفاصيل إجمالي المصروفات (Expenses Breakdown)';
+      case 'income': return 'تحليل وتفاصيل إجمالي الإيرادات (Income Breakdown)';
+      case 'net_balance': return 'كشف صافي السيولة وحركة الخزينة (Net Balance & Cashflow)';
+      case 'capital': return 'تفاصيل رأس المال والأصول الثابتة (Capital & Assets)';
+      case 'receivables': return 'تفاصيل مستحقات العملاء والمديونيات (Client Receivables)';
+      case 'obligations': return 'تفاصيل التزامات الموظفين والرواتب المستحقة (Employee Obligations)';
+      default: return 'التفاصيل المالية التحليلية';
+    }
+  }
+
+  getDrilldownCategoryBreakdown(): any[] {
+    if (this.kpiDrilldownType === 'expenses' && Array.isArray(this.summary?.expenses_by_category) && this.summary.expenses_by_category.length > 0) {
+      return this.summary.expenses_by_category;
+    }
+    if (this.kpiDrilldownType === 'income' && Array.isArray(this.summary?.income_by_category) && this.summary.income_by_category.length > 0) {
+      return this.summary.income_by_category;
+    }
+
+    // Frontend fallback computation from allLedgerEntries / ledgerEntries
+    const targetType = this.kpiDrilldownType === 'expenses' ? 'expense' : (this.kpiDrilldownType === 'income' ? 'income' : '');
+    if (!targetType) return [];
+
+    const source = (this.allLedgerEntries && this.allLedgerEntries.length > 0) ? this.allLedgerEntries : this.ledgerEntries;
+    const filtered = (source || []).filter((e: any) => e.type === targetType);
+    const totalSum = filtered.reduce((acc: number, cur: any) => acc + Number(cur.amount || 0), 0);
+
+    const groups: { [key: string]: any } = {};
+    filtered.forEach((e: any) => {
+      const catName = e.category?.name_ar || e.category?.name_en || e.category_name || (targetType === 'expense' ? 'مصروفات عامة' : 'إيرادات عامة');
+      if (!groups[catName]) {
+        groups[catName] = {
+          category_id: e.category_id || null,
+          category_name: catName,
+          total_amount: 0,
+          entries_count: 0,
+          percentage: 0
+        };
+      }
+      groups[catName].total_amount += Number(e.amount || 0);
+      groups[catName].entries_count += 1;
+    });
+
+    return Object.values(groups)
+      .map((g: any) => ({
+        ...g,
+        percentage: totalSum > 0 ? Math.round((g.total_amount / totalSum) * 1000) / 10 : 0
+      }))
+      .sort((a: any, b: any) => b.total_amount - a.total_amount);
+  }
+
+  getDrilldownLedgerList(): any[] {
+    const source = (this.allLedgerEntries && this.allLedgerEntries.length > 0) ? this.allLedgerEntries : this.ledgerEntries;
+    let list = [...(source || [])];
+
+    if (this.kpiDrilldownType === 'expenses') {
+      list = list.filter((e: any) => e.type === 'expense');
+    } else if (this.kpiDrilldownType === 'income') {
+      list = list.filter((e: any) => e.type === 'income');
+    }
+
+    if (this.drilldownCategoryFilter) {
+      list = list.filter((e: any) => {
+        const name = e.category?.name_ar || e.category?.name_en || e.category_name || (e.type === 'expense' ? 'مصروفات عامة' : 'إيرادات عامة');
+        return name === this.drilldownCategoryFilter;
+      });
+    }
+
+    return list;
+  }
+
+  getTotalPayrollField(field: string): number {
+    return (this.payrollSummary || []).reduce((sum: number, emp: any) => sum + Number(emp[field] || 0), 0);
+  }
+
+  openClientFinanceModal(client: any): void {
+    if (!client) return;
+    this.selectedClientFinance = client;
+    this.showClientFinanceModal = true;
+  }
+
+  navigateToClientDetail(clientId: any): void {
+    if (!clientId) return;
+    this.showClientFinanceModal = false;
+    this.showKpiDrilldownModal = false;
+    this.router.navigate(['/clients', clientId]);
+  }
+
+  openCustodyDetailModal(custody: any): void {
+    if (!custody) return;
+    this.selectedCustodyDetail = custody;
+    this.showCustodyDetailModal = true;
+  }
+
+  openPartnerDetailModal(ps: any): void {
+    if (!ps) return;
+    this.selectedPartnerDetail = ps;
+    this.showPartnerDetailModal = true;
+  }
+
+  openAssetDetailModal(asset: any): void {
+    if (!asset) return;
+    this.selectedAssetDetail = asset;
+    this.showAssetDetailModal = true;
+  }
+
+  windowPrint(): void {
+    window.print();
   }
 
   onQuickEmployeeStatementSelect(eventOrId: any): void {
@@ -1778,19 +3681,40 @@ export class FinanceDashboardComponent implements OnInit {
       this.payrollSummary = res.data || [];
       if (this.filterEmployeeId && this.payrollSummary.length > 0) {
         this.selectedEmployeeStatement = this.payrollSummary[0];
+      } else if (this.showStatementModal && this.selectedEmployeeStatement?.employee_id) {
+        const updatedEmp = this.payrollSummary.find(
+          (p: any) => Number(p.employee_id) === Number(this.selectedEmployeeStatement.employee_id)
+        );
+        if (updatedEmp) {
+          const currentTab = this.employeeStatementTab;
+          const currentSub = this.employeeLedgerSubFilter;
+          this.selectEmployeeForStatement(updatedEmp);
+          this.employeeStatementTab = currentTab;
+          this.employeeLedgerSubFilter = currentSub;
+        }
       }
     });
+  }
+
+  toggleLedgerDateSort(): void {
+    this.ledgerSortDir = this.ledgerSortDir === 'asc' ? 'desc' : 'asc';
+    this.ledgerPage = 1;
+    this.loadLedger();
   }
 
   loadLedger(): void {
     const params: any = {
       page: this.ledgerPage,
-      per_page: this.pageSize
+      per_page: this.pageSize,
+      sort_by: 'date',
+      sort_dir: this.ledgerSortDir
     };
     if (this.filterSearch && this.filterSearch.trim()) params.search = this.filterSearch.trim();
     if (this.filterType) params.type = this.filterType;
     if (this.filterCategoryId) params.category_id = this.filterCategoryId;
     if (this.filterDepartmentId) params.department_id = this.filterDepartmentId;
+    if (this.filterClientId) params.client_id = this.filterClientId;
+    if (this.filterEmployeeId) params.employee_id = this.filterEmployeeId;
     if (this.filterPaymentMethod) params.payment_method = this.filterPaymentMethod;
     if (this.filterFromDate) params.from_date = this.formatDatePayload(this.filterFromDate);
     if (this.filterToDate) params.to_date = this.formatDatePayload(this.filterToDate);
@@ -1812,40 +3736,42 @@ export class FinanceDashboardComponent implements OnInit {
   }
 
   loadClientBalances(): void {
-    const params = {
-      page: this.clientBalancesPage,
-      per_page: this.pageSize
-    };
-    this.apiService.getClientBalances(params).subscribe(res => {
+    // الباك إند بيرجّع كل الأرصدة، فالتقسيم لصفحات بيتم هنا حسب pageSize
+    this.apiService.getClientBalances({}).subscribe(res => {
       let raw: any[] = [];
       if (res && res.data) {
         if (Array.isArray(res.data)) {
           raw = res.data;
-          this.totalClientBalancesRecords = res.total || raw.length;
         } else if (res.data.data && Array.isArray(res.data.data)) {
           raw = res.data.data;
-          this.totalClientBalancesRecords = res.data.total || raw.length;
         } else {
           raw = [res.data];
-          this.totalClientBalancesRecords = raw.length;
         }
       } else if (Array.isArray(res)) {
         raw = res;
-        this.totalClientBalancesRecords = raw.length;
       }
-      this.clientBalances = raw;
+      this.allClientBalances = raw;
+      this.totalClientBalancesRecords = raw.length;
+      this.applyClientBalancesPage();
     });
+  }
+
+  applyClientBalancesPage(): void {
+    const size = Number(this.clientBalancesPageSize) || 5;
+    if (this.clientBalancesPage > this.clientBalancesTotalPages) this.clientBalancesPage = this.clientBalancesTotalPages;
+    const start = (this.clientBalancesPage - 1) * size;
+    this.clientBalances = this.allClientBalances.slice(start, start + size);
   }
 
   changeClientBalancesPage(p: number): void {
     if (p < 1 || p > this.clientBalancesTotalPages) return;
     this.clientBalancesPage = p;
-    this.loadClientBalances();
+    this.applyClientBalancesPage();
   }
 
   onClientBalancesPerPageChange(): void {
     this.clientBalancesPage = 1;
-    this.loadClientBalances();
+    this.applyClientBalancesPage();
   }
 
   changeLedgerPage(p: number): void {
@@ -1899,9 +3825,31 @@ export class FinanceDashboardComponent implements OnInit {
       payment_method: ['cash', Validators.required],
       department_id: [null],
       employee_id: [null],
+      client_id: [null],
+      deal_id: [null],
       date: [new Date().toISOString().split('T')[0], Validators.required],
       description: ['']
     });
+
+    this.ledgerForm.get('type')?.valueChanges.subscribe((val) => {
+      if (val === 'income') {
+        this.ledgerForm.patchValue({ department_id: null, employee_id: null }, { emitEvent: false });
+        this.salaryCapInfo = null;
+      } else {
+        this.ledgerForm.patchValue({ client_id: null, deal_id: null }, { emitEvent: false });
+        this.refreshSalaryCap();
+      }
+    });
+
+    this.ledgerForm.get('client_id')?.valueChanges.subscribe(() => {
+      const currentDealId = this.ledgerForm.get('deal_id')?.value;
+      if (currentDealId && !this.filteredClientDeals.some(d => d.id === currentDealId)) {
+        this.ledgerForm.patchValue({ deal_id: null }, { emitEvent: false });
+      }
+    });
+
+    this.ledgerForm.get('employee_id')?.valueChanges.subscribe(() => this.refreshSalaryCap());
+    this.ledgerForm.get('date')?.valueChanges.subscribe(() => this.refreshSalaryCap());
 
     this.assetForm = this.fb.group({
       name: ['', Validators.required],
@@ -1910,11 +3858,67 @@ export class FinanceDashboardComponent implements OnInit {
       purchase_date: [new Date().toISOString().split('T')[0]],
       notes: ['']
     });
+
+    this.partnerForm = this.fb.group({
+      name: ['', Validators.required],
+      phone: [''],
+      email: [''],
+      paid_amount: [0, [Validators.required, Validators.min(0)]],
+      notes: ['']
+    });
+  }
+
+  get filteredClientDeals(): any[] {
+    const cid = this.ledgerForm?.get('client_id')?.value;
+    if (!cid) return this.allDeals;
+    return (this.allDeals || []).filter((d: any) => Number(d.client_id) === Number(cid));
+  }
+
+  private isPayrollCappedSelection(): boolean {
+    const catId = this.ledgerForm?.get('category_id')?.value;
+    const desc = (this.ledgerForm?.get('description')?.value || '').toString().toLowerCase();
+    const cat = (this.categories || []).find((c: any) => Number(c.id) === Number(catId));
+    const combined = `${cat?.name_ar || ''} ${cat?.name_en || ''} ${desc}`.toLowerCase();
+    const keywords = ['راتب', 'رواتب', 'مرتب', 'سلف', 'قرض', 'خصم', 'خصومات', 'جزاء', 'غياب', 'salary', 'advance', 'deduction', 'absence'];
+    return keywords.some(kw => combined.includes(kw));
+  }
+
+  get isSalaryCapExceeded(): boolean {
+    if (!this.salaryCapInfo || Number(this.salaryCapInfo.base_salary) <= 0) return false;
+    if (this.ledgerForm?.get('type')?.value !== 'expense') return false;
+    if (!this.isPayrollCappedSelection()) return false;
+    const amount = Number(this.ledgerForm?.get('amount')?.value || 0);
+    return amount > Number(this.salaryCapInfo.remaining_amount || 0);
+  }
+
+  refreshSalaryCap(): void {
+    const empId = this.ledgerForm?.get('employee_id')?.value;
+    const type = this.ledgerForm?.get('type')?.value;
+    if (!empId || type !== 'expense') {
+      this.salaryCapInfo = null;
+      return;
+    }
+    const dateStr = this.formatDatePayload(this.ledgerForm?.get('date')?.value || new Date());
+    this.apiService.getEmployeeSalaryCap(Number(empId), dateStr, this.editingLedgerId).subscribe({
+      next: (res: any) => {
+        this.salaryCapInfo = res?.data || null;
+      },
+      error: () => {
+        this.salaryCapInfo = null;
+      }
+    });
   }
 
   loadAllData(): void {
     this.apiService.getFinanceSummary().subscribe(res => this.summary = res.summary || {});
     this.loadLedger();
+    this.apiService.getLedger({ per_page: 200, sort_by: 'date', sort_dir: 'desc' }).subscribe(res => {
+      if (res && res.data) {
+        this.allLedgerEntries = Array.isArray(res.data) ? res.data : (res.data.data || []);
+      } else if (Array.isArray(res)) {
+        this.allLedgerEntries = res;
+      }
+    });
     this.loadClientBalances();
     this.apiService.getFinanceCategories().subscribe(res => this.categories = res.data || []);
     this.apiService.getCustodyAccounts().subscribe(res => this.custodyAccounts = res.data || []);
@@ -1922,9 +3926,17 @@ export class FinanceDashboardComponent implements OnInit {
     this.loadPayrollSummary();
     this.apiService.getDepartments().subscribe(res => this.departments = res || []);
     this.apiService.getFixedAssets().subscribe(res => this.fixedAssets = res.data || []);
+    this.apiService.getPartners().subscribe(res => {
+      this.partners = res?.data || [];
+      this.partnersMeta = res?.meta || { total_capital: 0, total_fixed_assets: 0, remaining_capital: 0 };
+    });
+    this.apiService.getDeals().subscribe(res => {
+      this.allDeals = Array.isArray(res) ? res : (res?.data || []);
+    });
     this.apiService.getUsers().subscribe(res => {
       const arr = Array.isArray(res) ? res : (res.data || []);
       this.employees = arr.filter((u: any) => u.role !== 'client' && u.role !== 'Client' && !u.is_hold);
+      this.clientsList = arr.filter((u: any) => (u.role === 'client' || u.role === 'Client') && !u.is_hold);
     });
   }
 
@@ -1953,6 +3965,7 @@ export class FinanceDashboardComponent implements OnInit {
   closeLedgerModal(): void {
     this.showLedgerModal = false;
     this.editingLedgerId = null;
+    this.salaryCapInfo = null;
     this.ledgerForm.reset({
       type: 'expense',
       payment_method: 'cash',
@@ -1961,6 +3974,7 @@ export class FinanceDashboardComponent implements OnInit {
       department_id: null,
       employee_id: null,
       client_id: null,
+      deal_id: null,
       category_id: null,
       description: '',
       receipt_ref: ''
@@ -1983,9 +3997,12 @@ export class FinanceDashboardComponent implements OnInit {
       payment_method: entry.payment_method || 'cash',
       department_id: entry.department_id || (entry.department ? entry.department.id : null),
       employee_id: entry.employee_id || (entry.employee ? entry.employee.id : null),
+      client_id: entry.client_id || (entry.client ? entry.client.id : null),
+      deal_id: entry.deal_id || (entry.deal ? entry.deal.id : null),
       date: entry.date,
       description: entry.description || ''
     });
+    this.refreshSalaryCap();
     this.showLedgerModal = true;
   }
 
@@ -2226,6 +4243,108 @@ export class FinanceDashboardComponent implements OnInit {
         this.loadAllData();
       },
       error: () => this.loading = false
+    });
+  }
+
+  openAddPartnerModal(): void {
+    this.editingPartnerId = null;
+    this.partnerForm.reset({ name: '', phone: '', email: '', paid_amount: 0, notes: '' });
+    this.showPartnerModal = true;
+  }
+
+  openEditPartnerModal(partner: any): void {
+    this.editingPartnerId = partner.id;
+    this.partnerForm.patchValue({
+      name: partner.name || '',
+      phone: partner.phone || '',
+      email: partner.email || '',
+      paid_amount: Number(partner.paid_amount || 0),
+      notes: partner.notes || ''
+    });
+    this.showPartnerModal = true;
+  }
+
+  closePartnerModal(): void {
+    this.showPartnerModal = false;
+    this.editingPartnerId = null;
+  }
+
+  savePartner(): void {
+    if (this.partnerForm.invalid) return;
+    this.loading = true;
+    const payload = this.partnerForm.value;
+    const req$ = this.editingPartnerId
+      ? this.apiService.updatePartner(this.editingPartnerId, payload)
+      : this.apiService.createPartner(payload);
+
+    req$.subscribe({
+      next: () => {
+        this.loading = false;
+        this.toastService.success(this.editingPartnerId ? 'تم تحديث بيانات الشريك وحصته بنجاح' : 'تم إضافة الشريك وحساب نسبته تلقائياً');
+        this.closePartnerModal();
+        this.loadAllData();
+      },
+      error: (err: any) => {
+        this.loading = false;
+        this.toastService.error(err.error?.message || 'تعذر حفظ بيانات الشريك');
+      }
+    });
+  }
+
+  deletePartner(partner: any): void {
+    this.confirmService.confirm({
+      title: 'حذف شريك',
+      message: `هل أنت متأكد من حذف الشريك "${partner.name}"؟ سيتم إعادة حساب نسب الشراكة المتبقية تلقائياً.`,
+      confirmText: 'حذف',
+      cancelText: 'إلغاء',
+      type: 'danger',
+      accept: () => {
+        this.apiService.deletePartner(partner.id).subscribe({
+          next: () => {
+            this.toastService.success('تم حذف الشريك وتحديث النسب');
+            this.loadAllData();
+          },
+          error: (err: any) => this.toastService.error(err.error?.message || 'تعذر حذف الشريك')
+        });
+      }
+    });
+  }
+
+  saveEmployeeWorkingDays(): void {
+    if (!this.selectedEmployeeStatement) return;
+    const days = Math.max(0, Math.min(30, Math.floor(Number(this.workingDaysInput || 0))));
+    this.workingDaysInput = days;
+    this.savingWorkingDays = true;
+
+    const payload = {
+      employee_id: Number(this.selectedEmployeeStatement.employee_id || this.selectedEmployeeStatement.id),
+      month: Number(this.selectedEmployeeStatement.month || (new Date().getMonth() + 1)),
+      year: Number(this.selectedEmployeeStatement.year || new Date().getFullYear()),
+      actual_working_days: days
+    };
+
+    this.apiService.updatePayrollWorkingDays(payload).subscribe({
+      next: (res: any) => {
+        this.savingWorkingDays = false;
+        const prorated = Number(res?.data?.prorated_salary ?? ((Number(this.selectedEmployeeStatement.base_salary || 0) / 30) * days));
+        this.selectedEmployeeStatement.actual_working_days = days;
+        this.selectedEmployeeStatement.prorated_salary = prorated;
+        this.selectedEmployeeStatement.net_payable = Math.max(
+          0,
+          prorated
+          + Number(this.selectedEmployeeStatement.task_earnings || 0)
+          + Number(this.selectedEmployeeStatement.commission_earnings || 0)
+          + Number(this.selectedEmployeeStatement.bonuses || 0)
+          - Number(this.selectedEmployeeStatement.advances || 0)
+          - Number(this.selectedEmployeeStatement.deductions || 0)
+        );
+        this.toastService.success('تم تحديث أيام العمل الفعلية والمستحق الشهري بنجاح');
+        this.loadAllData();
+      },
+      error: (err: any) => {
+        this.savingWorkingDays = false;
+        this.toastService.error(err.error?.message || 'تعذر تحديث أيام العمل');
+      }
     });
   }
 

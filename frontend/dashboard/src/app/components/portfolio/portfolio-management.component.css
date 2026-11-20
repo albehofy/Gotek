@@ -16,7 +16,7 @@
   padding: 28px 32px 20px;
   border-bottom: 1px solid var(--border);
   background: linear-gradient(135deg,
-    rgba(99, 102, 241, 0.06) 0%,
+    rgba(44, 170, 160, 0.06) 0%,
     rgba(6, 182, 212, 0.04) 100%);
   position: relative;
   overflow: hidden;
@@ -29,7 +29,7 @@
   left: -40px;
   width: 180px;
   height: 180px;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(44, 170, 160, 0.12) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -42,7 +42,7 @@
 .header-icon {
   font-size: 2rem;
   color: var(--violet);
-  background: rgba(99, 102, 241, 0.12);
+  background: rgba(44, 170, 160, 0.12);
   border-radius: 8px;
   width: 60px;
   height: 60px;
@@ -50,7 +50,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  border: 1px solid rgba(44, 170, 160, 0.2);
 }
 
 .portfolio-header h1 {

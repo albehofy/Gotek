@@ -22,101 +22,238 @@ export class ServiceDetailsComponent implements OnInit {
   loading = true;
 
   defaultServicesCatalog: Record<string, any> = {
-    '1': {
-      icon: 'fa-solid fa-film',
-      tag: { ar: 'الإنتاج الإعلاني والسينمائي', en: 'Cinema & Commercial Film' },
-      title: { ar: 'الإنتاج الإعلاني والسينمائي المتكامل', en: 'High-End Commercial & Cinema Production' },
-      lead: {
-        ar: 'نقدم حلول إنتاج سينمائي متكاملة تشمل كتابة السيناريو، الإخراج الإبداعي، وأسطول كاميرات سينمائية متطورة (ARRI Alexa 35 و RED V-Raptor 8K).',
-        en: 'Full-spectrum cinema production covering screenwriting, creative direction, location scouting, and top-tier camera packages (ARRI & RED 8K).'
-      },
-      deliverables: {
-        ar: ['أسطول كاميرات ARRI & RED بدقة 8K', 'عدسات أنامورفيك سينمائية فاخرة (Cooke & Zeiss)', 'طاقم إخراج وإضاءة من نخبة صناع السينما', 'تصاريح وتأمين مواقع التصوير في مصر والخليج'],
-        en: ['ARRI Alexa 35 & RED 8K Cinema Packages', 'Master Anamorphic Lenses (Cooke & Zeiss)', 'Elite Directors, DPs & Master Gaffers', 'Regional Location Permits & Set Logistics']
-      },
+    'digital-marketing': {
+      icon: 'fa-solid fa-chart-line',
+      tag: { ar: 'تسويق رقمي وحملات نمو', en: 'Performance Marketing' },
+      title: { ar: 'التسويق الرقمي وإدارة الحملات الإعلانية', en: 'Digital Marketing & Paid Campaigns' },
+      lead: { ar: 'استراتيجيات إعلانية مبنية على البيانات لتحقيق أعلى عائد على الإنفاق الإعلاني.', en: 'Data-driven ad strategies engineered for maximum return on ad spend.' },
+      deliverables: { ar: ['إدارة حملات Meta و Google و TikTok','ربط البيكسل وتتبع المبيعات','اختبار الإعلانات A/B','تقارير ROAS دورية'], en: ['Meta, Google & TikTok campaigns','Pixel & sales tracking','A/B creative testing','Periodic ROAS reports'] },
       stats: [
-        { label: { ar: 'مشروع منجز', en: 'Productions' }, value: '140+' },
-        { label: { ar: 'دقة سينمائية', en: 'Max Master' }, value: '8K RAW' },
-        { label: { ar: 'جوائز إقليمية', en: 'Industry Awards' }, value: '18' }
+        { label: { ar: 'عميل نجاح', en: 'Active Clients' }, value: '200+' },
+        { label: { ar: 'متوسط العائد ROAS', en: 'Avg ROAS' }, value: '4.8x' },
+        { label: { ar: 'رضا العملاء', en: 'Satisfaction' }, value: '99%' }
       ],
       process: [
-        { title: { ar: 'المعالجة والسيناريو', en: 'Concept & Scripting' }, desc: { ar: 'كتابة النص الدرامي وبناء الـ Storyboard وتحديد الرؤية الفنية.', en: 'Crafting the narrative arc, storyboard, and director treatment.' } },
-        { title: { ar: 'المعاينة وتجهيز الطاقم', en: 'Location & Casting' }, desc: { ar: 'اختيار مواقع التصوير، طاقم الممثلين، وتجهيز خطة الإضاءة.', en: 'Location scouting, casting talent, and cinema lighting diagrams.' } },
-        { title: { ar: 'أيام التصوير السينمائي', en: 'Principal Photography' }, desc: { ar: 'إدارة موقع التصوير بأعلى معايير الإخراج والتصوير الاحترافي.', en: 'Set execution led by visionary directors and camera crews.' } },
-        { title: { ar: 'المونتاج والتسليم النهائي', en: 'Post-Production Delivery' }, desc: { ar: 'المونتاج النهائي، المؤثرات الصوتية، والتلوين وتصدير النسخ.', en: 'Final cut, sound mastering, color grade, and multi-format export.' } }
+        { title: { ar: 'الاستكشاف ودراسة السوق', en: 'Discovery & Research' }, desc: { ar: 'تحليل نشاطك ومنافسيك وجمهورك المستهدف وتحديد الأهداف.', en: 'Analyzing your business, competitors and target audience.' } },
+        { title: { ar: 'التخطيط والإبداع', en: 'Strategy & Creative' }, desc: { ar: 'بناء الخطة والمحتوى والتصاميم والإعلانات.', en: 'Building the plan, content, designs and ads.' } },
+        { title: { ar: 'التنفيذ والإطلاق', en: 'Launch & Execution' }, desc: { ar: 'إطلاق الحملات ومتابعتها يومياً.', en: 'Launching and monitoring campaigns daily.' } },
+        { title: { ar: 'التحليل والتوسع', en: 'Optimize & Scale' }, desc: { ar: 'تقارير شفافة ومضاعفة الميزانية على الأفضل أداءً.', en: 'Transparent reports and scaling what works.' } }
       ]
     },
-    'film-production': {
-      icon: 'fa-solid fa-film',
-      tag: { ar: 'الإنتاج الإعلاني والسينمائي', en: 'Cinema & Commercial Film' },
-      title: { ar: 'الإنتاج الإعلاني والسينمائي المتكامل', en: 'High-End Commercial & Cinema Production' },
-      lead: {
-        ar: 'نقدم حلول إنتاج سينمائي متكاملة تشمل كتابة السيناريو، الإخراج الإبداعي، وأسطول كاميرات سينمائية متطورة (ARRI Alexa 35 و RED V-Raptor 8K).',
-        en: 'Full-spectrum cinema production covering screenwriting, creative direction, location scouting, and top-tier camera packages (ARRI & RED 8K).'
-      },
-      deliverables: {
-        ar: ['أسطول كاميرات ARRI & RED بدقة 8K', 'عدسات أنامورفيك سينمائية فاخرة (Cooke & Zeiss)', 'طاقم إخراج وإضاءة من نخبة صناع السينما', 'تصاريح وتأمين مواقع التصوير في مصر والخليج'],
-        en: ['ARRI Alexa 35 & RED 8K Cinema Packages', 'Master Anamorphic Lenses (Cooke & Zeiss)', 'Elite Directors, DPs & Master Gaffers', 'Regional Location Permits & Set Logistics']
-      },
+    'social-media': {
+      icon: 'fa-solid fa-share-nodes',
+      tag: { ar: 'إدارة السوشيال ميديا', en: 'Social Media Management' },
+      title: { ar: 'إدارة وتنمية صفحات السوشيال ميديا', en: 'Social Media Management & Growth' },
+      lead: { ar: 'إدارة كاملة لحساباتك: خطة محتوى وتصميم وكتابة وردود احترافية.', en: 'Full channel management: content plan, design, copywriting and community support.' },
+      deliverables: { ar: ['خطة محتوى شهرية','تصاميم حصرية','كتابة إعلانية','تقرير نمو شهري'], en: ['Monthly content calendar','Bespoke designs','Copywriting','Monthly growth report'] },
+      stats: [
+        { label: { ar: 'عميل نجاح', en: 'Active Clients' }, value: '200+' },
+        { label: { ar: 'متوسط العائد ROAS', en: 'Avg ROAS' }, value: '4.8x' },
+        { label: { ar: 'رضا العملاء', en: 'Satisfaction' }, value: '99%' }
+      ],
       process: [
-        { title: { ar: 'المعالجة والسيناريو', en: 'Concept & Scripting' }, desc: { ar: 'كتابة النص الدرامي وبناء الـ Storyboard وتحديد الرؤية الفنية.', en: 'Crafting the narrative arc, storyboard, and director treatment.' } },
-        { title: { ar: 'المعاينة وتجهيز الطاقم', en: 'Location & Casting' }, desc: { ar: 'اختيار مواقع التصوير، طاقم الممثلين، وتجهيز خطة الإضاءة.', en: 'Location scouting, casting talent, and cinema lighting diagrams.' } },
-        { title: { ar: 'أيام التصوير السينمائي', en: 'Principal Photography' }, desc: { ar: 'إدارة موقع التصوير بأعلى معايير الإخراج والتصوير الاحترافي.', en: 'Set execution led by visionary directors and camera crews.' } },
-        { title: { ar: 'المونتاج والتسليم النهائي', en: 'Post-Production Delivery' }, desc: { ar: 'المونتاج النهائي، المؤثرات الصوتية، والتلوين وتصدير النسخ.', en: 'Final cut, sound mastering, color grade, and multi-format export.' } }
-      ]
-    },
-    '2': {
-      icon: 'fa-solid fa-wand-magic-sparkles',
-      tag: { ar: 'ما بعد الإنتاج والتلوين', en: 'Post-Production & VFX' },
-      title: { ar: 'المونتاج، المؤثرات البصرية وتصحيح الألوان', en: 'Post-Production, VFX & Color Grading' },
-      lead: {
-        ar: 'مختبر ما بعد الإنتاج مجهز بأحدث وحدات DaVinci Resolve Studio وشاشات Sony BVM المعتمدة لهوليوود ومعايرة ألوان HDR مذهلة.',
-        en: 'Equipped with DaVinci Resolve Studio, Sony BVM mastering monitors, narrative offline editing, 3D CGI, and calibrated HDR grading.'
-      },
-      deliverables: {
-        ar: ['تصحيح ألوان سينمائي DaVinci Resolve Master HDR', 'مؤثرات بصرية CGI ثلاثية الأبعاد ومحاكاة واقعية', 'مونتاج سردي وإيقاعي بأعلى معايير الإبهار', 'تسليم صيغ بث متعددة (TV, Cinema DCP, Social)'],
-        en: ['DaVinci Resolve Certified Color Grading (HDR)', '3D CGI, Photoreal Simulation & Compositing', 'Narrative Editorial & High-Paced Assembly', 'Multi-Format Deliverables (DCP, Web, Broadcast)']
-      },
-      process: [
-        { title: { ar: 'تجميع المواد والقص الأولي', en: 'Assembly & Rough Cut' }, desc: { ar: 'فرز أفضل اللقطات وبناء الهيكل السردي المتسلسل.', en: 'Selecting best takes and structuring narrative flow.' } },
-        { title: { ar: 'المؤثرات وتصحيح الألوان', en: 'VFX & Color Mastery' }, desc: { ar: 'معايرة الألوان طبقة بطبقة وإضافة الجرافيك ثلاثي الأبعاد.', en: 'Frame-by-frame color balancing and photoreal CGI compositing.' } },
-        { title: { ar: 'الماستر النهائي', en: 'Master Export' }, desc: { ar: 'تصدير النسخ بجميع مقاسات الشاشات والبث التلفزيوني.', en: 'Final export in cinema DCP, 4K broadcast, and social ratios.' } }
+        { title: { ar: 'الاستكشاف ودراسة السوق', en: 'Discovery & Research' }, desc: { ar: 'تحليل نشاطك ومنافسيك وجمهورك المستهدف وتحديد الأهداف.', en: 'Analyzing your business, competitors and target audience.' } },
+        { title: { ar: 'التخطيط والإبداع', en: 'Strategy & Creative' }, desc: { ar: 'بناء الخطة والمحتوى والتصاميم والإعلانات.', en: 'Building the plan, content, designs and ads.' } },
+        { title: { ar: 'التنفيذ والإطلاق', en: 'Launch & Execution' }, desc: { ar: 'إطلاق الحملات ومتابعتها يومياً.', en: 'Launching and monitoring campaigns daily.' } },
+        { title: { ar: 'التحليل والتوسع', en: 'Optimize & Scale' }, desc: { ar: 'تقارير شفافة ومضاعفة الميزانية على الأفضل أداءً.', en: 'Transparent reports and scaling what works.' } }
       ]
     },
     'brand-identity': {
       icon: 'fa-solid fa-palette',
-      tag: { ar: 'هوية بصرية وإخراج فني', en: 'Brand Identity & Art Direction' },
-      title: { ar: 'تصميم الهوية البصرية المتكاملة', en: 'Complete Brand Identity Design' },
-      lead: {
-        ar: 'بناء هويات بصرية أيقونية تدوم وتمنح علامتك تميزاً استثنائياً في الأسواق التنافسية.',
-        en: 'Crafting timeless visual identity systems that command authority and emotional loyalty.'
-      },
-      deliverables: {
-        ar: ['شعار احترافي ودليل الهوية Brand Guidelines', 'منظومة الألوان والخطوط التيبوغرافية', 'تصميم القرطاسية والمطبوعات الفاخرة', 'قوالب التواصل الاجتماعي الموحدة'],
-        en: ['Signature Logo & Comprehensive Brand Guidelines', 'Custom Typography & Color Palette System', 'Editorial Stationery & Luxury Print Design', 'Unified Social Media Templates']
-      },
+      tag: { ar: 'هوية بصرية وتصميم', en: 'Brand Identity & Design' },
+      title: { ar: 'تصميم الهوية البصرية والشعارات', en: 'Brand Identity & Logo Design' },
+      lead: { ar: 'هويات بصرية قوية تميزك عن المنافسين وتبني ثقة عملائك.', en: 'Strong visual identities that set you apart and build customer trust.' },
+      deliverables: { ar: ['شعار احترافي بصيغ Vector','دليل الهوية Brand Book','المطبوعات والقرطاسية','تصميم العبوات'], en: ['Professional vector logo','Brand guideline book','Stationery & print','Packaging design'] },
+      stats: [
+        { label: { ar: 'عميل نجاح', en: 'Active Clients' }, value: '200+' },
+        { label: { ar: 'متوسط العائد ROAS', en: 'Avg ROAS' }, value: '4.8x' },
+        { label: { ar: 'رضا العملاء', en: 'Satisfaction' }, value: '99%' }
+      ],
       process: [
-        { title: { ar: 'البحث والتموضع', en: 'Brand Discovery' }, desc: { ar: 'دراسة السوق والمنافسين وتحديد شخصية العلامة وقيمها.', en: 'Analyzing category landscape and defining the brand essence.' } },
-        { title: { ar: 'المسودات والمفاهيم', en: 'Concept Ideation' }, desc: { ar: 'ابتكار مفاهيم بصرية متعددة وعرض النماذج الأولية.', en: 'Drafting distinct visual directions and moodboards.' } },
-        { title: { ar: 'التطوير والتطبيق', en: 'System Development' }, desc: { ar: 'تطبيق الهوية على كل المطبوعات والوسائط والواجهات.', en: 'Applying the chosen identity across all digital & physical touchpoints.' } }
+        { title: { ar: 'الاستكشاف ودراسة السوق', en: 'Discovery & Research' }, desc: { ar: 'تحليل نشاطك ومنافسيك وجمهورك المستهدف وتحديد الأهداف.', en: 'Analyzing your business, competitors and target audience.' } },
+        { title: { ar: 'التخطيط والإبداع', en: 'Strategy & Creative' }, desc: { ar: 'بناء الخطة والمحتوى والتصاميم والإعلانات.', en: 'Building the plan, content, designs and ads.' } },
+        { title: { ar: 'التنفيذ والإطلاق', en: 'Launch & Execution' }, desc: { ar: 'إطلاق الحملات ومتابعتها يومياً.', en: 'Launching and monitoring campaigns daily.' } },
+        { title: { ar: 'التحليل والتوسع', en: 'Optimize & Scale' }, desc: { ar: 'تقارير شفافة ومضاعفة الميزانية على الأفضل أداءً.', en: 'Transparent reports and scaling what works.' } }
       ]
     },
-    'digital-marketing': {
+    'commercial-photography': {
+      icon: 'fa-solid fa-camera',
+      tag: { ar: 'التصوير التجاري', en: 'Commercial Photography' },
+      title: { ar: 'تصوير المنتجات والأطعمة والأزياء', en: 'Product, Food & Fashion Photography' },
+      lead: { ar: 'جلسات تصوير احترافية في الاستوديو أو في موقعك تبرز جودة منتجاتك.', en: 'Professional studio or on-location shoots that showcase your product quality.' },
+      deliverables: { ar: ['صور منتجات عالية الدقة','تعديل وتصحيح ألوان','تصوير في موقعك','لقطات فيديو قصيرة'], en: ['High-res product photos','Retouching & color grading','On-location shooting','Short product clips'] },
+      stats: [
+        { label: { ar: 'عميل نجاح', en: 'Active Clients' }, value: '200+' },
+        { label: { ar: 'متوسط العائد ROAS', en: 'Avg ROAS' }, value: '4.8x' },
+        { label: { ar: 'رضا العملاء', en: 'Satisfaction' }, value: '99%' }
+      ],
+      process: [
+        { title: { ar: 'الاستكشاف ودراسة السوق', en: 'Discovery & Research' }, desc: { ar: 'تحليل نشاطك ومنافسيك وجمهورك المستهدف وتحديد الأهداف.', en: 'Analyzing your business, competitors and target audience.' } },
+        { title: { ar: 'التخطيط والإبداع', en: 'Strategy & Creative' }, desc: { ar: 'بناء الخطة والمحتوى والتصاميم والإعلانات.', en: 'Building the plan, content, designs and ads.' } },
+        { title: { ar: 'التنفيذ والإطلاق', en: 'Launch & Execution' }, desc: { ar: 'إطلاق الحملات ومتابعتها يومياً.', en: 'Launching and monitoring campaigns daily.' } },
+        { title: { ar: 'التحليل والتوسع', en: 'Optimize & Scale' }, desc: { ar: 'تقارير شفافة ومضاعفة الميزانية على الأفضل أداءً.', en: 'Transparent reports and scaling what works.' } }
+      ]
+    },
+    'video-motion': {
+      icon: 'fa-solid fa-clapperboard',
+      tag: { ar: 'فيديو وموشن جرافيك', en: 'Video & Motion Graphics' },
+      title: { ar: 'إنتاج الريلز والفيديو الإعلاني والموشن جرافيك', en: 'Reels, Promo Video & Motion Graphics' },
+      lead: { ar: 'فيديوهات قصيرة جاذبة وموشن جرافيك توضيحي مع سكريبت وتعليق صوتي.', en: 'Scroll-stopping short videos and explainer motion graphics with script and voiceover.' },
+      deliverables: { ar: ['ريلز وتيك توك 9:16','موشن جرافيك','سكريبت وتعليق صوتي','مونتاج احترافي'], en: ['Reels & TikToks 9:16','Motion graphics','Script & voiceover','Pro editing'] },
+      stats: [
+        { label: { ar: 'عميل نجاح', en: 'Active Clients' }, value: '200+' },
+        { label: { ar: 'متوسط العائد ROAS', en: 'Avg ROAS' }, value: '4.8x' },
+        { label: { ar: 'رضا العملاء', en: 'Satisfaction' }, value: '99%' }
+      ],
+      process: [
+        { title: { ar: 'الاستكشاف ودراسة السوق', en: 'Discovery & Research' }, desc: { ar: 'تحليل نشاطك ومنافسيك وجمهورك المستهدف وتحديد الأهداف.', en: 'Analyzing your business, competitors and target audience.' } },
+        { title: { ar: 'التخطيط والإبداع', en: 'Strategy & Creative' }, desc: { ar: 'بناء الخطة والمحتوى والتصاميم والإعلانات.', en: 'Building the plan, content, designs and ads.' } },
+        { title: { ar: 'التنفيذ والإطلاق', en: 'Launch & Execution' }, desc: { ar: 'إطلاق الحملات ومتابعتها يومياً.', en: 'Launching and monitoring campaigns daily.' } },
+        { title: { ar: 'التحليل والتوسع', en: 'Optimize & Scale' }, desc: { ar: 'تقارير شفافة ومضاعفة الميزانية على الأفضل أداءً.', en: 'Transparent reports and scaling what works.' } }
+      ]
+    },
+    'web-ecommerce': {
+      icon: 'fa-solid fa-laptop-code',
+      tag: { ar: 'مواقع ومتاجر إلكترونية', en: 'Web & E-Commerce' },
+      title: { ar: 'تصميم المواقع والمتاجر الإلكترونية', en: 'Website & E-Commerce Development' },
+      lead: { ar: 'مواقع ومتاجر سريعة ومتجاوبة مربوطة بالدفع والشحن وجاهزة لمحركات البحث.', en: 'Fast responsive websites and stores with payment, shipping and SEO built in.' },
+      deliverables: { ar: ['موقع متجاوب 100%','بوابات دفع وشحن','لوحة تحكم سهلة','تهيئة SEO'], en: ['100% responsive site','Payment & shipping','Easy dashboard','SEO setup'] },
+      stats: [
+        { label: { ar: 'عميل نجاح', en: 'Active Clients' }, value: '200+' },
+        { label: { ar: 'متوسط العائد ROAS', en: 'Avg ROAS' }, value: '4.8x' },
+        { label: { ar: 'رضا العملاء', en: 'Satisfaction' }, value: '99%' }
+      ],
+      process: [
+        { title: { ar: 'الاستكشاف ودراسة السوق', en: 'Discovery & Research' }, desc: { ar: 'تحليل نشاطك ومنافسيك وجمهورك المستهدف وتحديد الأهداف.', en: 'Analyzing your business, competitors and target audience.' } },
+        { title: { ar: 'التخطيط والإبداع', en: 'Strategy & Creative' }, desc: { ar: 'بناء الخطة والمحتوى والتصاميم والإعلانات.', en: 'Building the plan, content, designs and ads.' } },
+        { title: { ar: 'التنفيذ والإطلاق', en: 'Launch & Execution' }, desc: { ar: 'إطلاق الحملات ومتابعتها يومياً.', en: 'Launching and monitoring campaigns daily.' } },
+        { title: { ar: 'التحليل والتوسع', en: 'Optimize & Scale' }, desc: { ar: 'تقارير شفافة ومضاعفة الميزانية على الأفضل أداءً.', en: 'Transparent reports and scaling what works.' } }
+      ]
+    },
+    '1': {
       icon: 'fa-solid fa-chart-line',
       tag: { ar: 'تسويق رقمي وحملات نمو', en: 'Performance Marketing' },
-      title: { ar: 'التسويق الرقمي وإدارة الحملات الإعلانية', en: 'Digital Marketing & Growth Campaigns' },
-      lead: {
-        ar: 'استراتيجيات تسويق مدفوعة بالبيانات لتحقيق أعلى عائد على الإنفاق الإعلاني وزيادة الحصة السوقية.',
-        en: 'High-conversion advertising campaigns engineered for maximum return on ad spend (ROAS).'
-      },
-      deliverables: {
-        ar: ['إدارة حملات Meta و Google و TikTok', 'بناء مسارات التحويل Funnels', 'تقارير أداء لحظية وتحليلات ROI', 'إعلانات إعادة الاستهداف المتقدمة'],
-        en: ['Meta, Google, and TikTok Ads Management', 'High-Converting Sales Funnels', 'Real-Time Performance Dashboards', 'Advanced Retargeting Sequences']
-      },
+      title: { ar: 'التسويق الرقمي وإدارة الحملات الإعلانية', en: 'Digital Marketing & Paid Campaigns' },
+      lead: { ar: 'استراتيجيات إعلانية مبنية على البيانات لتحقيق أعلى عائد على الإنفاق الإعلاني.', en: 'Data-driven ad strategies engineered for maximum return on ad spend.' },
+      deliverables: { ar: ['إدارة حملات Meta و Google و TikTok','ربط البيكسل وتتبع المبيعات','اختبار الإعلانات A/B','تقارير ROAS دورية'], en: ['Meta, Google & TikTok campaigns','Pixel & sales tracking','A/B creative testing','Periodic ROAS reports'] },
+      stats: [
+        { label: { ar: 'عميل نجاح', en: 'Active Clients' }, value: '200+' },
+        { label: { ar: 'متوسط العائد ROAS', en: 'Avg ROAS' }, value: '4.8x' },
+        { label: { ar: 'رضا العملاء', en: 'Satisfaction' }, value: '99%' }
+      ],
       process: [
-        { title: { ar: 'تدقيق الأداء والاستراتيجية', en: 'Audit & Strategy' }, desc: { ar: 'تحليل الأداء السابق وتحديد مؤشرات النجاح المستهدفة.', en: 'Deep audit of previous campaigns and KPI alignment.' } },
-        { title: { ar: 'إطلاق الحملات والاختبار', en: 'Launch & A/B Testing' }, desc: { ar: 'اختبار الإبداع والاستهداف للوصول للتركيبة الرابحة.', en: 'Rapid testing of creative variations and target audiences.' } },
-        { title: { ar: 'التوسع والمضاعفة', en: 'Scaling & Growth' }, desc: { ar: 'مضاعفة الميزانية على الحملات المربحة لزيادة المبيعات.', en: 'Aggressively scaling high-performing ads to drive peak revenue.' } }
+        { title: { ar: 'الاستكشاف ودراسة السوق', en: 'Discovery & Research' }, desc: { ar: 'تحليل نشاطك ومنافسيك وجمهورك المستهدف وتحديد الأهداف.', en: 'Analyzing your business, competitors and target audience.' } },
+        { title: { ar: 'التخطيط والإبداع', en: 'Strategy & Creative' }, desc: { ar: 'بناء الخطة والمحتوى والتصاميم والإعلانات.', en: 'Building the plan, content, designs and ads.' } },
+        { title: { ar: 'التنفيذ والإطلاق', en: 'Launch & Execution' }, desc: { ar: 'إطلاق الحملات ومتابعتها يومياً.', en: 'Launching and monitoring campaigns daily.' } },
+        { title: { ar: 'التحليل والتوسع', en: 'Optimize & Scale' }, desc: { ar: 'تقارير شفافة ومضاعفة الميزانية على الأفضل أداءً.', en: 'Transparent reports and scaling what works.' } }
+      ]
+    },
+    '2': {
+      icon: 'fa-solid fa-share-nodes',
+      tag: { ar: 'إدارة السوشيال ميديا', en: 'Social Media Management' },
+      title: { ar: 'إدارة وتنمية صفحات السوشيال ميديا', en: 'Social Media Management & Growth' },
+      lead: { ar: 'إدارة كاملة لحساباتك: خطة محتوى وتصميم وكتابة وردود احترافية.', en: 'Full channel management: content plan, design, copywriting and community support.' },
+      deliverables: { ar: ['خطة محتوى شهرية','تصاميم حصرية','كتابة إعلانية','تقرير نمو شهري'], en: ['Monthly content calendar','Bespoke designs','Copywriting','Monthly growth report'] },
+      stats: [
+        { label: { ar: 'عميل نجاح', en: 'Active Clients' }, value: '200+' },
+        { label: { ar: 'متوسط العائد ROAS', en: 'Avg ROAS' }, value: '4.8x' },
+        { label: { ar: 'رضا العملاء', en: 'Satisfaction' }, value: '99%' }
+      ],
+      process: [
+        { title: { ar: 'الاستكشاف ودراسة السوق', en: 'Discovery & Research' }, desc: { ar: 'تحليل نشاطك ومنافسيك وجمهورك المستهدف وتحديد الأهداف.', en: 'Analyzing your business, competitors and target audience.' } },
+        { title: { ar: 'التخطيط والإبداع', en: 'Strategy & Creative' }, desc: { ar: 'بناء الخطة والمحتوى والتصاميم والإعلانات.', en: 'Building the plan, content, designs and ads.' } },
+        { title: { ar: 'التنفيذ والإطلاق', en: 'Launch & Execution' }, desc: { ar: 'إطلاق الحملات ومتابعتها يومياً.', en: 'Launching and monitoring campaigns daily.' } },
+        { title: { ar: 'التحليل والتوسع', en: 'Optimize & Scale' }, desc: { ar: 'تقارير شفافة ومضاعفة الميزانية على الأفضل أداءً.', en: 'Transparent reports and scaling what works.' } }
+      ]
+    },
+    '3': {
+      icon: 'fa-solid fa-palette',
+      tag: { ar: 'هوية بصرية وتصميم', en: 'Brand Identity & Design' },
+      title: { ar: 'تصميم الهوية البصرية والشعارات', en: 'Brand Identity & Logo Design' },
+      lead: { ar: 'هويات بصرية قوية تميزك عن المنافسين وتبني ثقة عملائك.', en: 'Strong visual identities that set you apart and build customer trust.' },
+      deliverables: { ar: ['شعار احترافي بصيغ Vector','دليل الهوية Brand Book','المطبوعات والقرطاسية','تصميم العبوات'], en: ['Professional vector logo','Brand guideline book','Stationery & print','Packaging design'] },
+      stats: [
+        { label: { ar: 'عميل نجاح', en: 'Active Clients' }, value: '200+' },
+        { label: { ar: 'متوسط العائد ROAS', en: 'Avg ROAS' }, value: '4.8x' },
+        { label: { ar: 'رضا العملاء', en: 'Satisfaction' }, value: '99%' }
+      ],
+      process: [
+        { title: { ar: 'الاستكشاف ودراسة السوق', en: 'Discovery & Research' }, desc: { ar: 'تحليل نشاطك ومنافسيك وجمهورك المستهدف وتحديد الأهداف.', en: 'Analyzing your business, competitors and target audience.' } },
+        { title: { ar: 'التخطيط والإبداع', en: 'Strategy & Creative' }, desc: { ar: 'بناء الخطة والمحتوى والتصاميم والإعلانات.', en: 'Building the plan, content, designs and ads.' } },
+        { title: { ar: 'التنفيذ والإطلاق', en: 'Launch & Execution' }, desc: { ar: 'إطلاق الحملات ومتابعتها يومياً.', en: 'Launching and monitoring campaigns daily.' } },
+        { title: { ar: 'التحليل والتوسع', en: 'Optimize & Scale' }, desc: { ar: 'تقارير شفافة ومضاعفة الميزانية على الأفضل أداءً.', en: 'Transparent reports and scaling what works.' } }
+      ]
+    },
+    '4': {
+      icon: 'fa-solid fa-camera',
+      tag: { ar: 'التصوير التجاري', en: 'Commercial Photography' },
+      title: { ar: 'تصوير المنتجات والأطعمة والأزياء', en: 'Product, Food & Fashion Photography' },
+      lead: { ar: 'جلسات تصوير احترافية في الاستوديو أو في موقعك تبرز جودة منتجاتك.', en: 'Professional studio or on-location shoots that showcase your product quality.' },
+      deliverables: { ar: ['صور منتجات عالية الدقة','تعديل وتصحيح ألوان','تصوير في موقعك','لقطات فيديو قصيرة'], en: ['High-res product photos','Retouching & color grading','On-location shooting','Short product clips'] },
+      stats: [
+        { label: { ar: 'عميل نجاح', en: 'Active Clients' }, value: '200+' },
+        { label: { ar: 'متوسط العائد ROAS', en: 'Avg ROAS' }, value: '4.8x' },
+        { label: { ar: 'رضا العملاء', en: 'Satisfaction' }, value: '99%' }
+      ],
+      process: [
+        { title: { ar: 'الاستكشاف ودراسة السوق', en: 'Discovery & Research' }, desc: { ar: 'تحليل نشاطك ومنافسيك وجمهورك المستهدف وتحديد الأهداف.', en: 'Analyzing your business, competitors and target audience.' } },
+        { title: { ar: 'التخطيط والإبداع', en: 'Strategy & Creative' }, desc: { ar: 'بناء الخطة والمحتوى والتصاميم والإعلانات.', en: 'Building the plan, content, designs and ads.' } },
+        { title: { ar: 'التنفيذ والإطلاق', en: 'Launch & Execution' }, desc: { ar: 'إطلاق الحملات ومتابعتها يومياً.', en: 'Launching and monitoring campaigns daily.' } },
+        { title: { ar: 'التحليل والتوسع', en: 'Optimize & Scale' }, desc: { ar: 'تقارير شفافة ومضاعفة الميزانية على الأفضل أداءً.', en: 'Transparent reports and scaling what works.' } }
+      ]
+    },
+    '5': {
+      icon: 'fa-solid fa-clapperboard',
+      tag: { ar: 'فيديو وموشن جرافيك', en: 'Video & Motion Graphics' },
+      title: { ar: 'إنتاج الريلز والفيديو الإعلاني والموشن جرافيك', en: 'Reels, Promo Video & Motion Graphics' },
+      lead: { ar: 'فيديوهات قصيرة جاذبة وموشن جرافيك توضيحي مع سكريبت وتعليق صوتي.', en: 'Scroll-stopping short videos and explainer motion graphics with script and voiceover.' },
+      deliverables: { ar: ['ريلز وتيك توك 9:16','موشن جرافيك','سكريبت وتعليق صوتي','مونتاج احترافي'], en: ['Reels & TikToks 9:16','Motion graphics','Script & voiceover','Pro editing'] },
+      stats: [
+        { label: { ar: 'عميل نجاح', en: 'Active Clients' }, value: '200+' },
+        { label: { ar: 'متوسط العائد ROAS', en: 'Avg ROAS' }, value: '4.8x' },
+        { label: { ar: 'رضا العملاء', en: 'Satisfaction' }, value: '99%' }
+      ],
+      process: [
+        { title: { ar: 'الاستكشاف ودراسة السوق', en: 'Discovery & Research' }, desc: { ar: 'تحليل نشاطك ومنافسيك وجمهورك المستهدف وتحديد الأهداف.', en: 'Analyzing your business, competitors and target audience.' } },
+        { title: { ar: 'التخطيط والإبداع', en: 'Strategy & Creative' }, desc: { ar: 'بناء الخطة والمحتوى والتصاميم والإعلانات.', en: 'Building the plan, content, designs and ads.' } },
+        { title: { ar: 'التنفيذ والإطلاق', en: 'Launch & Execution' }, desc: { ar: 'إطلاق الحملات ومتابعتها يومياً.', en: 'Launching and monitoring campaigns daily.' } },
+        { title: { ar: 'التحليل والتوسع', en: 'Optimize & Scale' }, desc: { ar: 'تقارير شفافة ومضاعفة الميزانية على الأفضل أداءً.', en: 'Transparent reports and scaling what works.' } }
+      ]
+    },
+    '6': {
+      icon: 'fa-solid fa-laptop-code',
+      tag: { ar: 'مواقع ومتاجر إلكترونية', en: 'Web & E-Commerce' },
+      title: { ar: 'تصميم المواقع والمتاجر الإلكترونية', en: 'Website & E-Commerce Development' },
+      lead: { ar: 'مواقع ومتاجر سريعة ومتجاوبة مربوطة بالدفع والشحن وجاهزة لمحركات البحث.', en: 'Fast responsive websites and stores with payment, shipping and SEO built in.' },
+      deliverables: { ar: ['موقع متجاوب 100%','بوابات دفع وشحن','لوحة تحكم سهلة','تهيئة SEO'], en: ['100% responsive site','Payment & shipping','Easy dashboard','SEO setup'] },
+      stats: [
+        { label: { ar: 'عميل نجاح', en: 'Active Clients' }, value: '200+' },
+        { label: { ar: 'متوسط العائد ROAS', en: 'Avg ROAS' }, value: '4.8x' },
+        { label: { ar: 'رضا العملاء', en: 'Satisfaction' }, value: '99%' }
+      ],
+      process: [
+        { title: { ar: 'الاستكشاف ودراسة السوق', en: 'Discovery & Research' }, desc: { ar: 'تحليل نشاطك ومنافسيك وجمهورك المستهدف وتحديد الأهداف.', en: 'Analyzing your business, competitors and target audience.' } },
+        { title: { ar: 'التخطيط والإبداع', en: 'Strategy & Creative' }, desc: { ar: 'بناء الخطة والمحتوى والتصاميم والإعلانات.', en: 'Building the plan, content, designs and ads.' } },
+        { title: { ar: 'التنفيذ والإطلاق', en: 'Launch & Execution' }, desc: { ar: 'إطلاق الحملات ومتابعتها يومياً.', en: 'Launching and monitoring campaigns daily.' } },
+        { title: { ar: 'التحليل والتوسع', en: 'Optimize & Scale' }, desc: { ar: 'تقارير شفافة ومضاعفة الميزانية على الأفضل أداءً.', en: 'Transparent reports and scaling what works.' } }
+      ]
+    },
+    'film-production': {
+      icon: 'fa-solid fa-chart-line',
+      tag: { ar: 'تسويق رقمي وحملات نمو', en: 'Performance Marketing' },
+      title: { ar: 'التسويق الرقمي وإدارة الحملات الإعلانية', en: 'Digital Marketing & Paid Campaigns' },
+      lead: { ar: 'استراتيجيات إعلانية مبنية على البيانات لتحقيق أعلى عائد على الإنفاق الإعلاني.', en: 'Data-driven ad strategies engineered for maximum return on ad spend.' },
+      deliverables: { ar: ['إدارة حملات Meta و Google و TikTok','ربط البيكسل وتتبع المبيعات','اختبار الإعلانات A/B','تقارير ROAS دورية'], en: ['Meta, Google & TikTok campaigns','Pixel & sales tracking','A/B creative testing','Periodic ROAS reports'] },
+      stats: [
+        { label: { ar: 'عميل نجاح', en: 'Active Clients' }, value: '200+' },
+        { label: { ar: 'متوسط العائد ROAS', en: 'Avg ROAS' }, value: '4.8x' },
+        { label: { ar: 'رضا العملاء', en: 'Satisfaction' }, value: '99%' }
+      ],
+      process: [
+        { title: { ar: 'الاستكشاف ودراسة السوق', en: 'Discovery & Research' }, desc: { ar: 'تحليل نشاطك ومنافسيك وجمهورك المستهدف وتحديد الأهداف.', en: 'Analyzing your business, competitors and target audience.' } },
+        { title: { ar: 'التخطيط والإبداع', en: 'Strategy & Creative' }, desc: { ar: 'بناء الخطة والمحتوى والتصاميم والإعلانات.', en: 'Building the plan, content, designs and ads.' } },
+        { title: { ar: 'التنفيذ والإطلاق', en: 'Launch & Execution' }, desc: { ar: 'إطلاق الحملات ومتابعتها يومياً.', en: 'Launching and monitoring campaigns daily.' } },
+        { title: { ar: 'التحليل والتوسع', en: 'Optimize & Scale' }, desc: { ar: 'تقارير شفافة ومضاعفة الميزانية على الأفضل أداءً.', en: 'Transparent reports and scaling what works.' } }
       ]
     }
   };
@@ -180,8 +317,8 @@ export class ServiceDetailsComponent implements OnInit {
     const titleEn = raw.title_en || (typeof raw.title === 'object' ? raw.title?.en : raw.title);
     const descAr = raw.description_ar || (typeof raw.description === 'object' ? raw.description?.ar : raw.description);
     const descEn = raw.description_en || (typeof raw.description === 'object' ? raw.description?.en : raw.description);
-    const subAr = raw.subtitle_ar || (typeof raw.category === 'object' ? raw.category?.ar : raw.category) || 'خدمة استوديو سينمائي';
-    const subEn = raw.subtitle_en || (typeof raw.category === 'object' ? raw.category?.en : raw.category) || 'Cinema Studio Service';
+    const subAr = raw.subtitle_ar || (typeof raw.category === 'object' ? raw.category?.ar : raw.category) || 'خدمة تسويقية متكاملة';
+    const subEn = raw.subtitle_en || (typeof raw.category === 'object' ? raw.category?.en : raw.category) || 'Full-Service Marketing Solution';
 
     // Parse features / deliverables
     let delivAr: string[] = [];
@@ -199,26 +336,26 @@ export class ServiceDetailsComponent implements OnInit {
     }
 
     if (delivAr.length === 0) {
-      delivAr = ['أسطول كاميرات ومعدات سينمائية معتمدة', 'طاقم إخراج وتصوير محترف', 'تصحيح ألوان وإخراج فني عالي الدقة', 'تسليم بجميع صيغ البث والتواصل'];
-      delivEn = ['Certified cinema camera packages & lighting', 'Elite directorial and camera team', 'Master color grading and precision finishing', 'Turnkey multi-format broadcast delivery'];
+      delivAr = ['خطة عمل مخصصة لنشاطك', 'فريق متخصص من الخبراء', 'تنفيذ عالي الجودة', 'تقارير نتائج شفافة'];
+      delivEn = ['Custom plan for your business', 'Dedicated expert team', 'High-quality execution', 'Transparent results reports'];
     }
 
     this.service = {
-      icon: raw.iconClass || raw.icon || 'fa-solid fa-film',
+      icon: raw.iconClass || raw.icon || 'fa-solid fa-bullhorn',
       tag: { ar: subAr, en: subEn },
       title: { ar: titleAr, en: titleEn },
       lead: { ar: descAr, en: descEn },
       deliverables: { ar: delivAr, en: delivEn },
       stats: Array.isArray(raw.stats) && raw.stats.length ? raw.stats : [
-        { label: { ar: 'مشروع منجز', en: 'Productions' }, value: '140+' },
-        { label: { ar: 'دقة سينمائية', en: 'Max Master' }, value: '8K RAW' },
-        { label: { ar: 'جوائز إقليمية', en: 'Industry Awards' }, value: '18' }
+        { label: { ar: 'عميل نجاح', en: 'Active Clients' }, value: '200+' },
+        { label: { ar: 'متوسط العائد ROAS', en: 'Avg ROAS' }, value: '4.8x' },
+        { label: { ar: 'رضا العملاء', en: 'Satisfaction' }, value: '99%' }
       ],
       process: [
-        { title: { ar: 'المعالجة والرؤية الفنية', en: 'Concept & Treatment' }, desc: { ar: 'دراسة المتطلبات ورسم لوحات القصة وتحديد المعالجة البصرية.', en: 'Deconstructing brand goals into cinematic treatments and storyboards.' } },
-        { title: { ar: 'التحضير ومعاينة المواقع', en: 'Pre-Production & Tech Scout' }, desc: { ar: 'حجز المعدات والطواقم وتأمين مواقع التصوير ورسم خطط الإضاءة.', en: 'Locking camera fleet, master gaffers, and site filming permits.' } },
-        { title: { ar: 'التنفيذ وأيام التصوير', en: 'Principal Production' }, desc: { ar: 'إدارة أيام التصوير بأعلى دقة إخراجية وحرفية تقنية.', en: 'On-set production powered by visionary directors and precision crew.' } },
-        { title: { ar: 'المونتاج والتلوين والتسليم', en: 'Post & Master Delivery' }, desc: { ar: 'المونتاج، المؤثرات، معايرة DaVinci HDR، وهندسة الصوت.', en: 'Master editorial, DaVinci HDR grading, Dolby sound, and release.' } }
+        { title: { ar: 'الاستكشاف ودراسة السوق', en: 'Discovery & Research' }, desc: { ar: 'تحليل نشاطك ومنافسيك وجمهورك المستهدف وتحديد الأهداف.', en: 'Analyzing your business, competitors and target audience.' } },
+        { title: { ar: 'التخطيط والإبداع', en: 'Strategy & Creative' }, desc: { ar: 'بناء الخطة والمحتوى والتصاميم والإعلانات.', en: 'Building the plan, content, designs and ads.' } },
+        { title: { ar: 'التنفيذ والإطلاق', en: 'Launch & Execution' }, desc: { ar: 'إطلاق الحملات ومتابعتها يومياً.', en: 'Launching and monitoring campaigns daily.' } },
+        { title: { ar: 'التحليل والتوسع', en: 'Optimize & Scale' }, desc: { ar: 'تقارير شفافة ومضاعفة الميزانية على الأفضل أداءً.', en: 'Transparent reports and scaling what works.' } }
       ]
     };
   }
@@ -260,8 +397,8 @@ export class ServiceDetailsComponent implements OnInit {
     const title = this.getText(this.service?.title);
     const isAr = this.translationService.currentLang() === 'ar';
     const text = isAr 
-      ? `مرحباً ميديا جلو، أود حجز استشارة إنتاجية بخصوص خدمة: "${title}"`
-      : `Hello Media Glow, I would like to book a cinema production consultation for: "${title}"`;
-    return `https://wa.me/201000123456?text=${encodeURIComponent(text)}`;
+      ? `مرحباً وكالة ميديا جلو، أود الاستفسار عن خدمة: "${title}"`
+      : `Hello Media Glow, I would like to inquire about: "${title}"`;
+    return `https://wa.me/201022679250?text=${encodeURIComponent(text)}`;
   }
 }

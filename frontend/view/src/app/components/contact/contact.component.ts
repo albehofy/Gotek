@@ -24,11 +24,13 @@ export class ContactComponent implements OnInit {
   formSubmitted = false;
 
   services = [
-    { key: 'branding', ar: 'الهوية البصرية والعلامة التجارية', en: 'Brand Identity & Strategy' },
-    { key: 'marketing', ar: 'التسويق الرقمي وإدارة الإعلانات', en: 'Digital Marketing & Ads' },
-    { key: 'web', ar: 'تطوير المواقع والتطبيقات', en: 'Web & App Development' },
-    { key: 'video', ar: 'إنتاج الفيديو والمحتوى المرئي', en: 'Video & Content Production' },
-    { key: 'consulting', ar: 'استشارة تسويقية شاملة', en: 'General Marketing Consultation' }
+    { key: 'ads', ar: 'إعلانات ممولة وتسويق رقمي (Meta, Google, TikTok Ads)', en: 'Paid Ads & Performance Marketing' },
+    { key: 'social', ar: 'إدارة وتنمية صفحات السوشيال ميديا (Social Media Management)', en: 'Full-Service Social Media Management' },
+    { key: 'branding', ar: 'تصميم هوية بصرية وشعار تجاري (Brand Identity & Guidelines)', en: 'Brand Architecture & Visual Identity' },
+    { key: 'photography', ar: 'تصوير منتجات وأطعمة وأزياء (Commercial Product Shoots)', en: 'Commercial Product & Food Photography' },
+    { key: 'video_motion', ar: 'إنتاج فيديو إعلاني وموشن جرافيك (Reels & Motion Graphics)', en: 'Commercial Reels & Motion Graphics' },
+    { key: 'web_ecommerce', ar: 'تصميم وتطوير متجر أو موقع إلكتروني (E-Commerce & Websites)', en: 'Websites & E-Commerce Development' },
+    { key: 'consulting', ar: 'استشارة تسويقية شاملة لنمو المشروع', en: 'Comprehensive Growth Consultation' }
   ];
 
   ngOnInit() {
@@ -71,6 +73,34 @@ export class ContactComponent implements OnInit {
     return d?.hero?.eyebrow?.[lang] || d?.hero?.eyebrow?.ar || d?.hero?.eyebrow?.en || this.translationService.translate('nav.contact');
   }
 
+  getHeroHudPill(): string {
+    return this.getContactData()?.hero?.hud_pill || 'DIRECT AGENCY HOTLINE';
+  }
+
+  getGuarantees(): { icon: string; text: string }[] {
+    const lang = this.translationService.currentLang();
+    const g = this.getContactData()?.guarantees;
+    if (Array.isArray(g) && g.length) {
+      return g.map((x: any) => ({ icon: x.icon || 'fa-solid fa-check', text: x.text?.[lang] || x.text?.ar || '' }));
+    }
+    return [
+      { icon: 'fa-solid fa-clock-rotate-left', text: lang === 'ar' ? 'رد رسمي وسريع خلال أقل من 12 ساعة' : 'Sub-12h Response SLA' },
+      { icon: 'fa-solid fa-shield-halved', text: lang === 'ar' ? 'سرية تامة لحساباتك وبياناتك NDA' : '100% Strict NDA Protection' },
+      { icon: 'fa-solid fa-handshake', text: lang === 'ar' ? 'خطة عمل وتقدير ميزانية تسويقية مجاناً' : 'Complimentary Growth Analysis' }
+    ];
+  }
+
+  getWhatsAppCard(): { badge: string; title: string; desc: string; btn: string } {
+    const lang = this.translationService.currentLang();
+    const c = this.getContactData()?.whatsapp_card || {};
+    return {
+      badge: c.badge?.[lang] || c.badge?.ar || (lang === 'ar' ? 'قناة الواتساب الفورية المباشرة' : 'EXECUTIVE VIP HOTLINE'),
+      title: c.title?.[lang] || c.title?.ar || (lang === 'ar' ? 'تفضّل المحادثة السريعة مع مستشار التسويق؟' : 'Prefer Direct Strategist Communication?'),
+      desc: c.desc?.[lang] || c.desc?.ar || (lang === 'ar' ? 'فريق التسويق والإدارة التنفيذية متاح للإجابة على استفساراتك وتقديم تقديرات الميزانية والجدول الزمني فوراً.' : 'Our senior strategists are on standby to assess your marketing brief, packages, and feasibility.'),
+      btn: c.btn?.[lang] || c.btn?.ar || (lang === 'ar' ? 'بدء محادثة واتساب الآن' : 'Connect via WhatsApp')
+    };
+  }
+
   getHeroTitle(): string {
     const d = this.getContactData();
     const lang = this.translationService.currentLang();
@@ -84,11 +114,11 @@ export class ContactComponent implements OnInit {
   }
 
   getEmail(): string {
-    return this.getContactData()?.email || 'hello@mediaglowegypt.com';
+    return this.getContactData()?.email || 'info@mediaglowagency.com';
   }
 
   getPhone(): string {
-    return this.getContactData()?.phone || '+20 100 000 0000';
+    return this.getContactData()?.phone || '+20 10 2345 6789';
   }
 
   getLocation(): string {

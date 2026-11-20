@@ -1,14 +1,14 @@
 import {
-  NgControl,
-  NgModel
-} from "./chunk-XO2EFI32.js";
-import {
   BaseComponent,
   BaseStyle
-} from "./chunk-JJJMGCS3.js";
-import "./chunk-7QP55E6Z.js";
-import "./chunk-TP2VD567.js";
-import "./chunk-AQ6UKDEE.js";
+} from "./chunk-XB5KW4KW.js";
+import {
+  NgControl,
+  NgModel
+} from "./chunk-SVYNCHRR.js";
+import "./chunk-WFLYEOIL.js";
+import "./chunk-KWB6JEQH.js";
+import "./chunk-43U6UUQ6.js";
 import {
   Directive,
   EventEmitter,
@@ -32,8 +32,8 @@ import {
   ɵɵgetInheritedFactory,
   ɵɵlistener
 } from "./chunk-J6YSA62T.js";
-import "./chunk-PV7DW26G.js";
 import "./chunk-XVJVK3DV.js";
+import "./chunk-PV7DW26G.js";
 import "./chunk-IVSRFTZX.js";
 
 // node_modules/primeng/fesm2022/primeng-textarea.mjs

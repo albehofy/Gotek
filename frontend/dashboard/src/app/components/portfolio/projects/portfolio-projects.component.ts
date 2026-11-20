@@ -44,7 +44,7 @@ export class PortfolioProjectsComponent implements OnInit {
       description_ar: [''],
       description_en: [''],
       category_id: ['', Validators.required],
-      color: ['#6366f1'],
+      color: ['#2caaa0'],
       emoji: [''],
       client: [''],
       timeline: [''],
@@ -108,7 +108,7 @@ export class PortfolioProjectsComponent implements OnInit {
     this.isEditing = false;
     this.currentId = null;
     this.projectForm.reset({
-      color: '#6366f1',
+      color: '#2caaa0',
       ViewInHome: false
     });
     this.resetFiles();
@@ -147,7 +147,7 @@ export class PortfolioProjectsComponent implements OnInit {
       description_ar: p.description?.ar || p.description_ar || p.description || '',
       description_en: p.description?.en || p.description_en || '',
       category_id: p.category_id || p.category?.id || '',
-      color: p.color || '#6366f1',
+      color: p.color || '#2caaa0',
       emoji: p.emoji || '',
       client: p.client || '',
       timeline: p.timeline || '',

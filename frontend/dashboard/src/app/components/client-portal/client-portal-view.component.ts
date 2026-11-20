@@ -264,7 +264,7 @@ import { TextareaModule } from 'primeng/textarea';
 
               <!-- Deal Plan, Brief & Attachments for Client -->
               <div class="dc-files-section" *ngIf="deal.attachments && deal.attachments.length > 0" style="margin-top:14px; padding-top:12px; border-top:1px dashed rgba(255,255,255,0.1);">
-                <div style="font-size:0.8rem; font-weight:800; color:var(--violet-light, #a5b4fc); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+                <div style="font-size:0.8rem; font-weight:800; color:var(--violet-light, #5eead4); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
                   <i class="fa-solid fa-folder-open"></i> وثائق وخطة الشهر المعتمدة للتعاقد
                 </div>
                 <div class="dc-files-grid" style="display:flex; flex-direction:column; gap:6px;">
@@ -281,7 +281,7 @@ import { TextareaModule } from 'primeng/textarea';
                       </div>
                     </div>
                     <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-                      <a [href]="getFileUrl(att)" target="_blank" style="background:rgba(99,102,241,0.15); color:var(--violet-light); border:1px solid rgba(99,102,241,0.3); padding:4px 8px; border-radius:5px; font-size:0.72rem; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">
+                      <a [href]="getFileUrl(att)" target="_blank" style="background:rgba(44,170,160,0.15); color:var(--violet-light); border:1px solid rgba(44,170,160,0.3); padding:4px 8px; border-radius:5px; font-size:0.72rem; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">
                         <i class="fa-solid fa-arrow-up-right-from-square"></i> فتح
                       </a>
                       <a [href]="getDownloadUrl(att)" download style="background:rgba(16,185,129,0.15); color:#34d399; border:1px solid rgba(16,185,129,0.3); padding:4px 8px; border-radius:5px; font-size:0.72rem; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">
@@ -494,15 +494,15 @@ import { TextareaModule } from 'primeng/textarea';
     :host { display: block; font-family: 'Cairo','Inter',sans-serif; direction: rtl; text-align: right; }
     
     .loading-shell { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh; gap: 16px; color: var(--text-2); }
-    .spinner { width: 44px; height: 44px; border: 3px solid var(--violet-soft, rgba(99,102,241,0.2)); border-top-color: var(--violet, #6366f1); border-radius: 50%; animation: spin 0.8s linear infinite; }
+    .spinner { width: 44px; height: 44px; border: 3px solid var(--violet-soft, rgba(44,170,160,0.2)); border-top-color: var(--violet, #2caaa0); border-radius: 50%; animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .client-portal-container { padding: 32px; min-height: 100vh; background: var(--bg); background-image: var(--bg-gradient); background-attachment: fixed; direction: rtl; text-align: right; }
 
     /* HERO BANNER */
     .portal-hero-banner {
-      background: linear-gradient(135deg, rgba(99,102,241,0.14) 0%, rgba(6,182,212,0.1) 100%);
-      border: 1px solid rgba(99,102,241,0.25);
+      background: linear-gradient(135deg, rgba(44,170,160,0.14) 0%, rgba(6,182,212,0.1) 100%);
+      border: 1px solid rgba(44,170,160,0.25);
       border-radius: var(--r-xl, 20px);
       padding: 28px 34px;
       display: flex;
@@ -513,8 +513,8 @@ import { TextareaModule } from 'primeng/textarea';
       margin-bottom: 28px;
     }
     .hero-main-info { display: flex; align-items: center; gap: 18px; }
-    .client-avatar-badge { width: 56px; height: 56px; border-radius: 8px; background: rgba(99,102,241,0.2); border: 1px solid var(--violet-light, #818cf8); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #fff; box-shadow: 0 4px 20px rgba(99,102,241,0.3); }
-    .eyebrow-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); padding: 4px 12px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; color: var(--violet-light, #a5b4fc); margin-bottom: 6px; }
+    .client-avatar-badge { width: 56px; height: 56px; border-radius: 8px; background: rgba(44,170,160,0.2); border: 1px solid var(--violet-light, #5eead4); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #fff; box-shadow: 0 4px 20px rgba(44,170,160,0.3); }
+    .eyebrow-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(44,170,160,0.15); border: 1px solid rgba(44,170,160,0.3); padding: 4px 12px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; color: var(--violet-light, #5eead4); margin-bottom: 6px; }
     .pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; }
     .portal-title { font-size: 1.6rem; font-weight: 900; color: #fff; margin-bottom: 4px; }
     .portal-sub { font-size: 0.86rem; color: var(--text-2, #94a3b8); }
@@ -531,7 +531,7 @@ import { TextareaModule } from 'primeng/textarea';
     .metric-card { padding: 22px; background: var(--bg-card, #12121e); border: 1px solid var(--border, rgba(255,255,255,0.1)); border-radius: var(--r-lg, 16px); position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
     .mc-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .mc-icon { width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
-    .mc-icon.violet { background: rgba(99,102,241,0.15); color: #a5b4fc; }
+    .mc-icon.violet { background: rgba(44,170,160,0.15); color: #5eead4; }
     .mc-icon.emerald { background: rgba(16,185,129,0.15); color: #34d399; }
     .mc-icon.rose { background: rgba(239,68,68,0.15); color: #f87171; }
     .mc-icon.cyan { background: rgba(6,182,212,0.15); color: #67e8f9; }
@@ -582,14 +582,14 @@ import { TextareaModule } from 'primeng/textarea';
     
     .deals-month-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
     .month-pill-btn { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); color: var(--text-2); padding: 8px 16px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: inherit; display: inline-flex; align-items: center; gap: 7px; }
-    .month-pill-btn:hover { background: rgba(99, 102, 241, 0.12); color: var(--violet-light); border-color: rgba(99, 102, 241, 0.3); }
-    .month-pill-btn.active { background: linear-gradient(135deg, #6366f1, #4f46e5); color: #ffffff; border-color: #6366f1; box-shadow: 0 3px 12px rgba(99, 102, 241, 0.35); }
+    .month-pill-btn:hover { background: rgba(44, 170, 160, 0.12); color: var(--violet-light); border-color: rgba(44, 170, 160, 0.3); }
+    .month-pill-btn.active { background: linear-gradient(135deg, #2caaa0, #1a756e); color: #ffffff; border-color: #2caaa0; box-shadow: 0 3px 12px rgba(44, 170, 160, 0.35); }
 
-    .deals-month-group-header { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; background: rgba(99, 102, 241, 0.08); border: 1px solid rgba(99, 102, 241, 0.22); border-radius: 8px; margin-top: 10px; margin-bottom: 4px; flex-wrap: wrap; }
+    .deals-month-group-header { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; background: rgba(44, 170, 160, 0.08); border: 1px solid rgba(44, 170, 160, 0.22); border-radius: 8px; margin-top: 10px; margin-bottom: 4px; flex-wrap: wrap; }
     .dmg-left { display: flex; align-items: center; gap: 10px; }
     .dmg-left i { font-size: 1.15rem; }
     .dmg-month-title { font-size: 0.98rem; font-weight: 800; color: #ffffff; }
-    .deals-month-count { font-size: 0.74rem; font-weight: 700; background: rgba(99, 102, 241, 0.2); color: #c7d2fe; padding: 3px 10px; border-radius: 6px; border: 1px solid rgba(99, 102, 241, 0.3); }
+    .deals-month-count { font-size: 0.74rem; font-weight: 700; background: rgba(44, 170, 160, 0.2); color: #99f6e4; padding: 3px 10px; border-radius: 6px; border: 1px solid rgba(44, 170, 160, 0.3); }
     .dmg-stats { display: flex; align-items: center; gap: 16px; font-size: 0.8rem; color: var(--text-2); flex-wrap: wrap; }
     .dmg-stats strong { color: var(--text); }
     .dmg-paid { color: #34d399; }
@@ -601,7 +601,7 @@ import { TextareaModule } from 'primeng/textarea';
     .deal-card { padding: 22px; background: var(--bg-card, #12121e); border: 1px solid var(--border, rgba(255,255,255,0.1)); border-radius: var(--r-lg, 16px); display: flex; flex-direction: column; justify-content: space-between; }
     .dc-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
     .dc-title { font-size: 1.05rem; font-weight: 800; color: #fff; line-height: 1.3; }
-    .dc-status-pill { font-size: 0.72rem; font-weight: 800; background: rgba(99,102,241,0.15); color: #a5b4fc; padding: 3px 10px; border-radius: 8px; display: inline-block; margin-top: 6px; }
+    .dc-status-pill { font-size: 0.72rem; font-weight: 800; background: rgba(44,170,160,0.15); color: #5eead4; padding: 3px 10px; border-radius: 8px; display: inline-block; margin-top: 6px; }
     
     .dc-amount-badge { text-align: left; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); padding: 8px 12px; border-radius: 8px; }
     .dc-amount-badge small { display: block; font-size: 0.68rem; color: var(--text-3); }
@@ -615,7 +615,7 @@ import { TextareaModule } from 'primeng/textarea';
     .deal-progress-box { margin-top: 14px; }
     .dp-header { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--text-2); font-weight: 700; margin-bottom: 6px; }
     .dp-track { height: 7px; background: rgba(255,255,255,0.08); border-radius: 8px; overflow: hidden; }
-    .dp-fill { height: 100%; background: linear-gradient(90deg, #6366f1, #06b6d4); border-radius: 8px; }
+    .dp-fill { height: 100%; background: linear-gradient(90deg, #2caaa0, #06b6d4); border-radius: 8px; }
 
     .dc-scope { margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.05); font-size: 0.8rem; color: var(--text-2); }
     .dc-scope small { font-weight: 700; color: #cbd5e1; display: block; margin-bottom: 4px; }
@@ -623,7 +623,7 @@ import { TextareaModule } from 'primeng/textarea';
     /* Ledger Card */
     .ledger-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; overflow: hidden; }
     .crm-table { width: 100%; min-width: 700px; border-collapse: separate; border-spacing: 0; text-align: right; direction: rtl; }
-    .crm-table th { padding: 12px 16px; border-bottom: 1px solid rgba(99, 102, 241, 0.18); color: var(--violet-light); font-size: 0.74rem; font-weight: 800; text-transform: uppercase; background: rgba(99, 102, 241, 0.05); white-space: nowrap; }
+    .crm-table th { padding: 12px 16px; border-bottom: 1px solid rgba(44, 170, 160, 0.18); color: var(--violet-light); font-size: 0.74rem; font-weight: 800; text-transform: uppercase; background: rgba(44, 170, 160, 0.05); white-space: nowrap; }
     .crm-table td { padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 0.88rem; color: var(--text); vertical-align: middle; white-space: nowrap; }
     .payment-method-badge { font-size: 0.76rem; font-weight: 700; color: var(--text-2); background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px; }
 
@@ -634,7 +634,7 @@ import { TextareaModule } from 'primeng/textarea';
     
     .ct-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
     .ct-title { font-size: 1.1rem; font-weight: 800; color: #fff; line-height: 1.35; margin: 0; }
-    .ct-deal-name { display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; color: var(--violet-light); margin-top: 5px; font-weight: 700; background: rgba(99, 102, 241, 0.1); padding: 3px 10px; border-radius: 8px; border: 1px solid rgba(99, 102, 241, 0.2); }
+    .ct-deal-name { display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; color: var(--violet-light); margin-top: 5px; font-weight: 700; background: rgba(44, 170, 160, 0.1); padding: 3px 10px; border-radius: 8px; border: 1px solid rgba(44, 170, 160, 0.2); }
     
     .ct-status-badge { font-size: 0.74rem; font-weight: 800; padding: 4px 12px; border-radius: 8px; background: rgba(255,255,255,0.06); color: var(--text-2); flex-shrink: 0; white-space: nowrap; }
     .ct-status-badge.review { background: rgba(6,182,212,0.18); color: #67e8f9; border: 1px solid rgba(6,182,212,0.3); }
@@ -647,7 +647,7 @@ import { TextareaModule } from 'primeng/textarea';
     .ct-subtasks-box { background: rgba(0, 0, 0, 0.15); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px; }
     .subtasks-head { display: flex; justify-content: space-between; align-items: center; }
     .subtasks-title { font-size: 0.78rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; }
-    .subtasks-count { font-size: 0.72rem; font-weight: 700; background: rgba(99, 102, 241, 0.12); color: var(--violet-light); padding: 2px 8px; border-radius: 8px; border: 1px solid rgba(99, 102, 241, 0.25); }
+    .subtasks-count { font-size: 0.72rem; font-weight: 700; background: rgba(44, 170, 160, 0.12); color: var(--violet-light); padding: 2px 8px; border-radius: 8px; border: 1px solid rgba(44, 170, 160, 0.25); }
     
     .subtasks-list { display: flex; flex-direction: column; gap: 8px; }
     .subtask-item { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); border-radius: 8px; font-size: 0.84rem; color: var(--text-2); transition: all 0.2s; }
@@ -759,8 +759,8 @@ import { TextareaModule } from 'primeng/textarea';
     }
     .att-thumb-interactive:hover {
       transform: translateY(-2px);
-      border-color: var(--violet-light, #818cf8);
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+      border-color: var(--violet-light, #5eead4);
+      box-shadow: 0 4px 14px rgba(44, 170, 160, 0.3);
     }
     .att-portal-img {
       width: 100%;
@@ -857,9 +857,14 @@ import { TextareaModule } from 'primeng/textarea';
 
     :host-context(body.light-theme) .note-bubble { background: #f8fafc !important; border-color: #e2e8f0 !important; }
     :host-context(body.light-theme) .note-text { color: #1e293b !important; }
-    :host-context(body.light-theme) .author-name { color: #4338ca !important; }
+    :host-context(body.light-theme) .author-name { color: #15655e !important; }
     :host-context(body.light-theme) .att-thumb-interactive { background: #f1f5f9 !important; border-color: #cbd5e1 !important; }
     :host-context(body.light-theme) .att-doc-name { color: #334155 !important; }
+    :host-context(body.light-theme) .deals-month-group-header { background: #f8fafc !important; border-color: #e2e8f0 !important; }
+    :host-context(body.light-theme) .dmg-month-title { color: #0f172a !important; }
+    :host-context(body.light-theme) .deals-month-count { background: rgba(44, 170, 160, 0.12) !important; border-color: rgba(44, 170, 160, 0.25) !important; color: #15655e !important; }
+    :host-context(body.light-theme) .dc-dates-bar,
+    :host-context(body.light-theme) .dc-files-section { background: #f8fafc !important; border-color: #e2e8f0 !important; }
   `]
 })
 export class ClientPortalViewComponent implements OnInit {

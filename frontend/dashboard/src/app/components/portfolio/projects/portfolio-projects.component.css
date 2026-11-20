@@ -41,7 +41,7 @@
 
 .search-input:focus {
   border-color: var(--violet);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  box-shadow: 0 0 0 3px rgba(44, 170, 160, 0.15);
 }
 
 .filters {
@@ -198,7 +198,7 @@
   font-size: 0.72rem;
   padding: 3px 10px;
   border-radius: 8px;
-  background: rgba(99, 102, 241, 0.15);
+  background: rgba(44, 170, 160, 0.15);
   color: var(--violet-light);
   font-weight: 600;
 }
@@ -257,7 +257,7 @@
 .drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(5, 5, 16, 0.75);
+  background: rgba(6, 10, 13, 0.75);
   z-index: 10000;
   backdrop-filter: blur(8px);
 }
@@ -403,7 +403,7 @@
 .form-field select:focus,
 .form-field textarea:focus {
   border-color: var(--violet);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  box-shadow: 0 0 0 3px rgba(44, 170, 160, 0.15);
 }
 
 .row {

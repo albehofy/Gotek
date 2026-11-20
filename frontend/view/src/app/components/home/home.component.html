@@ -1,93 +1,127 @@
 <!-- ══════════════════════════════════════════════════════════════════
-     MEDIA GLOW — CINEMA & COMMERCIAL PRODUCTION STUDIO
-     Ultra-Luxury Minimalist Editorial Aesthetic
+     MEDIA GLOW — FULL-SERVICE MARKETING & ADVERTISING AGENCY
+     Itay El Barud, El Beheira Governorate, Egypt
      ══════════════════════════════════════════════════════════════════ -->
 
 <div class="home-experience">
 
-  <!-- 1. CINEMATIC HERO SECTION -->
+  <!-- 1. EXECUTIVE AGENCY HERO SECTION -->
   <section class="cinema-hero">
     <div class="hero-ambient-mesh"></div>
 
     <div class="wrap">
-      <!-- Micro-meta studio badge -->
-      <div class="hero-meta-badge">
-        <span class="live-status-dot"></span>
-        <span class="badge-text">{{ getAwardBadge() }}</span>
-      </div>
+      <div class="hero-split-grid">
 
-      <!-- Monumental Headline -->
-      <h1 class="hero-headline">
-        <span class="hl-line-1">{{ getHeroLine1() }}</span>
-        <span class="hl-line-2">{{ getHeroLine2() }}</span>
-      </h1>
-
-      <!-- Editorial Sub-lead -->
-      <p class="hero-lead">
-        {{ getHeroSub() }}
-      </p>
-
-      <!-- Magnetic Action Bar -->
-      <div class="hero-cta-group">
-        <a routerLink="/contact" class="btn btn-solid hero-primary-btn">
-          <span>{{ getHeroBtn1() }}</span>
-          <i class="fa-solid fa-arrow-left arrow-dir"></i>
-        </a>
-        <button type="button" (click)="openShowreel()" class="btn-reel-luxury">
-          <span class="reel-play-circle"><i class="fa-solid fa-play"></i></span>
-          <span class="reel-btn-label">{{ getHeroReelBtn() }}</span>
-          <span class="reel-spec-pill">4K CINEMA</span>
-        </button>
-      </div>
-
-      <!-- 2. HIGH-END CINEMATIC SHOWREEL PREVIEW VIEWPORT -->
-      <div class="cinema-viewport-frame" (click)="openShowreel()">
-        <div class="frame-ambient-glow"></div>
-        <div class="frame-inner">
-          <img 
-            [src]="getShowreelPoster()" 
-            alt="Media Glow Cinema Production Showreel" 
-            class="viewport-poster-img"
-            onerror="this.src='/assets/media-glow-card.jpg'"
-          />
-          <div class="viewport-cinematic-mask"></div>
-
-          <!-- Cinema Frame Top Bar -->
-          <div class="frame-top-bar">
-            <div class="camera-spec-tag">
-              <span class="rec-dot"></span>
-              <span>ARRI ALEXA 35 &bull; 8K RAW &bull; ANAMORPHIC</span>
-            </div>
-            <div class="timecode-spec">
-              <i class="fa-solid fa-clock-rotate-left"></i>
-              <span>TC 00:02:45:12</span>
-            </div>
+        <!-- Column 1: Executive Agency Pitch & Conversion Actions -->
+        <div class="hero-pitch-col">
+          <div class="hero-meta-badge">
+            <span class="live-status-dot"></span>
+            <i class="fa-solid fa-certificate" style="color: var(--accent); margin-inline-end: 6px;"></i><span class="badge-text">{{ getAwardBadge() }}</span>
           </div>
 
-          <!-- Center Magnetic Play Trigger -->
-          <div class="frame-center-trigger">
-            <div class="pulse-aura-1"></div>
-            <div class="pulse-aura-2"></div>
-            <div class="play-trigger-core">
-              <i class="fa-solid fa-play"></i>
-            </div>
+          <h1 class="hero-headline">
+            <span class="hl-line-1">{{ getHeroLine1() }}</span>
+            <span class="hl-line-2">{{ getHeroLine2() }}</span>
+          </h1>
+
+          <p class="hero-lead">
+            {{ getHeroSub() }}
+          </p>
+
+          <!-- Certified Ad Platforms Strip -->
+          <div class="hero-platforms-strip">
+            <span class="platform-chip" *ngFor="let pl of getHeroPlatforms()">
+              <i [class]="pl.icon"></i>
+              <span>{{ pl.label }}</span>
+            </span>
           </div>
 
-          <!-- Cinema Frame Bottom Info -->
-          <div class="frame-bottom-bar">
-            <div class="reel-client-tag">
-              <span class="reel-title-text">MEDIA GLOW 2026 COMMERCIAL REEL</span>
-              <span class="reel-aspect-text">2.39:1 CINEMATIC SCOPE</span>
-            </div>
-            <div class="sound-fidelity-tag">
-              <i class="fa-solid fa-volume-high"></i>
-              <span>DOLBY ATMOS SOUNDTRACK</span>
-            </div>
+          <!-- Magnetic Action Bar -->
+          <div class="hero-cta-group">
+            <a routerLink="/contact" class="btn btn-solid hero-primary-btn">
+              <span>{{ getHeroBtn1() }}</span>
+              <i class="fa-solid fa-arrow-left arrow-dir"></i>
+            </a>
+            <button type="button" (click)="openShowreel()" class="btn-reel-luxury">
+              <span class="reel-play-circle"><i class="fa-solid fa-play"></i></span>
+              <span class="reel-btn-label">{{ getHeroReelBtn() }}</span>
+              <span class="reel-spec-pill">{{ getReelSpecPill() }}</span>
+            </button>
           </div>
         </div>
+
+        <!-- Column 2: Interactive Growth Command Center & Visual Showcase -->
+        <div class="hero-command-col">
+          <div class="agency-command-frame">
+            <div class="frame-ambient-glow"></div>
+
+            <!-- Floating KPI Badge Top -->
+            <div class="floating-kpi-card kpi-top-card">
+              <div class="kpi-icon-box"><i class="fa-solid fa-arrow-trend-up"></i></div>
+              <div class="kpi-info">
+                <span class="kpi-label">{{ getKpiTop().label }}</span>
+                <div class="kpi-val-row">
+                  <strong class="kpi-num num">{{ getKpiTop().value }}</strong>
+                  <span class="kpi-trend-pill">{{ getKpiTop().pill }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Main Visual Showcase Card -->
+            <div class="command-visual-inner" (click)="openShowreel()" style="cursor: pointer;">
+              <img 
+                [src]="getHeroImage()" 
+                alt="Media Glow Marketing Agency Performance Dashboard" 
+                class="command-main-img"
+              />
+              <div class="command-gradient-overlay"></div>
+
+              <!-- Top Status Bar inside Visual -->
+              <div class="command-top-hud">
+                <span class="hud-agency-pill">
+                  <span class="live-status-dot"></span>
+                  <span>{{ getHudAgencyPill() }}</span>
+                </span>
+                <span class="hud-verified-pill">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <span>{{ getHudVerifiedPill() }}</span>
+                </span>
+              </div>
+
+              <!-- Center Play Showreel Trigger -->
+              <div class="command-play-trigger" title="Watch Showreel">
+                <span class="play-ring"><i class="fa-solid fa-play"></i></span>
+              </div>
+
+              <!-- Bottom Service Highlights inside Visual -->
+              <div class="command-bottom-hud">
+                <ng-container *ngFor="let hs of getHudStats(); let last = last">
+                  <div class="hud-mini-stat">
+                    <span class="hud-mini-num num">{{ hs.num }}</span>
+                    <span class="hud-mini-lbl">{{ hs.label }}</span>
+                  </div>
+                  <div class="hud-mini-divider" *ngIf="!last"></div>
+                </ng-container>
+              </div>
+            </div>
+
+            <!-- Floating KPI Badge Bottom -->
+            <div class="floating-kpi-card kpi-bottom-card">
+              <div class="kpi-icon-box kpi-gold"><i class="fa-solid fa-bullseye"></i></div>
+              <div class="kpi-info">
+                <span class="kpi-label">{{ getKpiBottom().label }}</span>
+                <div class="kpi-val-row">
+                  <strong class="kpi-num">{{ getKpiBottom().value }}</strong>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
       </div>
 
-      <!-- 3. MONUMENTAL PRODUCTION COUNTERS (HAIRLINE STRIP) -->
+      <!-- 3. MONUMENTAL AGENCY COUNTERS (HAIRLINE STRIP) -->
       <div class="stats-hairline-strip">
         <div class="stat-counter-cell" *ngFor="let i of [1, 2, 3, 4]">
           <div class="counter-num-wrap">
@@ -100,7 +134,7 @@
     </div>
   </section>
 
-  <!-- 4. CLIENT & PARTNER TRUST RUNWAY (CONTAINED CINEMA MARQUEE) -->
+  <!-- 4. CLIENT & PARTNER TRUST RUNWAY -->
   <section class="partners-runway-section">
     <div class="wrap">
       <div class="runway-enclosure">
@@ -111,22 +145,24 @@
           </div>
           <div class="runway-meta-badge">
             <span class="live-pulse"></span>
-            <span>{{ translationService.currentLang() === 'ar' ? 'شركاء النجاح المعتمدون' : 'VERIFIED GLOBAL PARTNERS' }}</span>
+            <span>{{ getPartnersBadge() }}</span>
           </div>
         </div>
         <div class="marquee-viewport">
           <div class="marquee-track">
             <ng-container *ngFor="let b of getPartnersList()">
               <div class="partner-pill">
-                <img *ngIf="b.logo" [src]="b.logo" [alt]="b.name" class="partner-img" onerror="this.style.display='none'" />
+                <span class="partner-icon-circle"><i [class]="b.icon || 'fa-solid fa-award'"></i></span>
                 <span class="partner-brand-name">{{ b.name }}</span>
+                <span class="partner-roi-tag">{{ translationService.currentLang() === 'ar' ? b.badge : b.badgeEn }}</span>
               </div>
             </ng-container>
             <!-- Seamless duplicate loop -->
             <ng-container *ngFor="let b of getPartnersList()">
               <div class="partner-pill" aria-hidden="true">
-                <img *ngIf="b.logo" [src]="b.logo" [alt]="b.name" class="partner-img" onerror="this.style.display='none'" />
+                <span class="partner-icon-circle"><i [class]="b.icon || 'fa-solid fa-award'"></i></span>
                 <span class="partner-brand-name">{{ b.name }}</span>
+                <span class="partner-roi-tag">{{ translationService.currentLang() === 'ar' ? b.badge : b.badgeEn }}</span>
               </div>
             </ng-container>
           </div>
@@ -135,7 +171,7 @@
     </div>
   </section>
 
-  <!-- 5. BENTO MATRIX CAPABILITIES (4 PRODUCTION PILLARS) -->
+  <!-- 5. BENTO MATRIX CAPABILITIES (4 CORE MARKETING PILLARS) -->
   <section class="section capabilities-section" id="services">
     <div class="wrap">
       <div class="editorial-head">
@@ -148,90 +184,27 @@
       </div>
 
       <div class="bento-container">
-        <!-- Bento Card 1: Film & Commercials (Large 8 Cols) -->
-        <div class="bento-card bento-hero-card">
-          <div class="bento-glow-mesh"></div>
+        <div
+          class="bento-card"
+          *ngFor="let p of getBentoPillars(); let i = index"
+          [class.bento-hero-card]="i === 0 || i === 3"
+        >
+          <div class="bento-glow-mesh" *ngIf="i === 0"></div>
           <div class="bento-header">
             <div class="bento-badge-tag">
-              <i class="fa-solid fa-film"></i>
-              <span>{{ translationService.currentLang() === 'ar' ? 'الإنتاج السينمائي الرئيسي' : 'FLAGSHIP CINEMA' }}</span>
+              <i [class]="p.icon"></i>
+              <span>{{ p.badge }}</span>
             </div>
-            <span class="bento-index num">01</span>
+            <span class="bento-index num">0{{ i + 1 }}</span>
           </div>
-          <h3 class="bento-title">{{ getBentoPillarTitle(1, 'services.s1.t') }}</h3>
-          <p class="bento-desc">{{ getBentoPillarDesc(1, 'services.s1.d') }}</p>
-          <div class="bento-tags-row">
-            <span class="spec-tag">ARRI Alexa 35</span>
-            <span class="spec-tag">RED 8K V-Raptor</span>
-            <span class="spec-tag">Commercial TVCs</span>
-            <span class="spec-tag">Aerial Drone 4K</span>
+          <h3 class="bento-title">{{ p.title }}</h3>
+          <p class="bento-desc">{{ p.desc }}</p>
+          <div class="bento-tags-row" *ngIf="p.tags && p.tags.length">
+            <span class="spec-tag" *ngFor="let tg of p.tags">{{ tg }}</span>
           </div>
           <div class="bento-footer">
-            <a routerLink="/services/film-production" class="bento-link-btn">
-              <span>{{ translationService.currentLang() === 'ar' ? 'استكشف إمكانيات الإنتاج' : 'Explore Capabilities' }}</span>
-              <i class="fa-solid fa-arrow-left arrow-dir"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Bento Card 2: Brand Identity (4 Cols) -->
-        <div class="bento-card">
-          <div class="bento-header">
-            <div class="bento-badge-tag">
-              <i class="fa-solid fa-palette"></i>
-              <span>{{ translationService.currentLang() === 'ar' ? 'الهوية البصرية' : 'BRAND IDENTITY' }}</span>
-            </div>
-            <span class="bento-index num">02</span>
-          </div>
-          <h3 class="bento-title">{{ getBentoPillarTitle(2, 'services.s2.t') }}</h3>
-          <p class="bento-desc">{{ getBentoPillarDesc(2, 'services.s2.d') }}</p>
-          <div class="bento-footer">
-            <a routerLink="/services/brand-identity" class="bento-link-btn">
-              <span>{{ translationService.currentLang() === 'ar' ? 'دليل الهوية' : 'View System' }}</span>
-              <i class="fa-solid fa-arrow-left arrow-dir"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Bento Card 3: Digital Growth (4 Cols) -->
-        <div class="bento-card">
-          <div class="bento-header">
-            <div class="bento-badge-tag">
-              <i class="fa-solid fa-chart-line"></i>
-              <span>{{ translationService.currentLang() === 'ar' ? 'النمو الرقمي' : 'GROWTH & ADS' }}</span>
-            </div>
-            <span class="bento-index num">03</span>
-          </div>
-          <h3 class="bento-title">{{ getBentoPillarTitle(3, 'services.s3.t') }}</h3>
-          <p class="bento-desc">{{ getBentoPillarDesc(3, 'services.s3.d') }}</p>
-          <div class="bento-footer">
-            <a routerLink="/services/digital-marketing" class="bento-link-btn">
-              <span>{{ translationService.currentLang() === 'ar' ? 'استراتيجية العائد' : 'ROAS Strategy' }}</span>
-              <i class="fa-solid fa-arrow-left arrow-dir"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Bento Card 4: Production Services & Equipment (8 Cols) -->
-        <div class="bento-card bento-hero-card">
-          <div class="bento-header">
-            <div class="bento-badge-tag">
-              <i class="fa-solid fa-sliders"></i>
-              <span>{{ translationService.currentLang() === 'ar' ? 'تجهيزات ومعدات الاستوديو' : 'STUDIO SERVICES' }}</span>
-            </div>
-            <span class="bento-index num">04</span>
-          </div>
-          <h3 class="bento-title">{{ getBentoPillarTitle(4, 'services.s4.t') }}</h3>
-          <p class="bento-desc">{{ getBentoPillarDesc(4, 'services.s4.d') }}</p>
-          <div class="bento-tags-row">
-            <span class="spec-tag">Master Anamorphic Lenses</span>
-            <span class="spec-tag">Cinema Lighting Kits</span>
-            <span class="spec-tag">Soundstages</span>
-            <span class="spec-tag">Multi-Camera Live Broadcast</span>
-          </div>
-          <div class="bento-footer">
-            <a routerLink="/contact" class="bento-link-btn">
-              <span>{{ translationService.currentLang() === 'ar' ? 'حجز طاقم ومعدات' : 'Book Crew & Equipment' }}</span>
+            <a [routerLink]="p.url" class="bento-link-btn">
+              <span>{{ p.btn_text }}</span>
               <i class="fa-solid fa-arrow-left arrow-dir"></i>
             </a>
           </div>
@@ -261,14 +234,26 @@
         <a 
           *ngFor="let p of projects; let i = index" 
           [routerLink]="['/project', p.id]" 
-          class="archive-cinema-card"
+          class="archive-cinema-card card-interactive"
         >
           <div class="archive-thumb-box">
-            <img [src]="p.image || '/assets/media-glow-card.jpg'" [alt]="getProjectTitle(p)" class="archive-card-img" />
+            <img [src]="p.image || p.main_image" [alt]="getProjectTitle(p)" class="archive-card-img" />
             <div class="archive-vignette"></div>
+            
+            <div class="archive-top-hud">
+              <span class="archive-client-badge">
+                <i class="fa-solid fa-building-shield"></i>
+                <span>{{ getProjectClient(p) }}</span>
+              </span>
+              <span class="archive-spec-badge">
+                <i class="fa-solid fa-chart-line" style="color: var(--accent); margin-inline-end: 6px;"></i><span>{{ getProjectAward(p) }}</span>
+              </span>
+            </div>
+
             <div class="archive-hover-action">
               <i class="fa-solid fa-arrow-up-right-from-square"></i>
             </div>
+            
             <div class="archive-cat-pill">
               {{ getCategoryName(p) }}
             </div>
@@ -276,13 +261,20 @@
           <div class="archive-card-meta">
             <h3 class="archive-project-name">{{ getProjectTitle(p) }}</h3>
             <p class="archive-project-desc">{{ getProjectDesc(p) }}</p>
+            <div class="archive-card-foot">
+              <span class="archive-explore-btn">
+                <span>{{ translationService.currentLang() === 'ar' ? 'استعراض دراسة الحالة والنتائج' : 'Explore Case Study & ROI' }}</span>
+                <i class="fa-solid fa-arrow-left arrow-dir"></i>
+              </span>
+              <span class="archive-timeline-pill">{{ getProjectTimeline(p) }}</span>
+            </div>
           </div>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- 7. METHODOLOGY (4-STEP PRODUCTION WORKFLOW) -->
+  <!-- 7. METHODOLOGY (4-STEP MARKETING WORKFLOW) -->
   <section class="section workflow-section" id="process">
     <div class="wrap">
       <div class="editorial-head">
@@ -294,40 +286,49 @@
       </div>
 
       <div class="workflow-steps-track">
-        <div class="wf-step-node" *ngFor="let step of [
-          { num: 1, code: '01', key: 's1', icon: 'fa-solid fa-compass-drafting' },
-          { num: 2, code: '02', key: 's2', icon: 'fa-solid fa-clapperboard' },
-          { num: 3, code: '03', key: 's3', icon: 'fa-solid fa-camera' },
-          { num: 4, code: '04', key: 's4', icon: 'fa-solid fa-wand-magic-sparkles' }
-        ]; let i = index">
+        <div class="wf-step-node" *ngFor="let step of getWorkflowSteps(); let i = index">
           <div class="wf-node-top">
             <span class="wf-node-num num">{{ step.code }}</span>
             <div class="wf-node-icon"><i [class]="step.icon"></i></div>
           </div>
-          <h3 class="wf-node-title">{{ getWorkflowStepTitle(step.num, 'process.' + step.key + '.t') }}</h3>
-          <p class="wf-node-desc">{{ getWorkflowStepDesc(step.num, 'process.' + step.key + '.d') }}</p>
+          <h3 class="wf-node-title">{{ step.title }}</h3>
+          <p class="wf-node-desc">{{ step.desc }}</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 8. VIP CLIENT TESTIMONIAL QUOTE -->
+  <!-- 8. VIP CLIENT TESTIMONIALS & EXECUTIVE ENDORSEMENTS -->
   <section class="section testimonial-spotlight-section">
     <div class="wrap">
-      <div class="spotlight-quote-card" *ngIf="getActiveTestimonial() as t">
-        <div class="quote-watermark"><i class="fa-solid fa-quote-right"></i></div>
-        <div class="star-rating-row">
-          <i class="fa-solid fa-star" *ngFor="let s of [1,2,3,4,5]"></i>
-          <span class="rating-verified-tag"><i class="fa-solid fa-circle-check"></i> {{ translationService.currentLang() === 'ar' ? 'شهادة تنفيذية موثقة' : 'VERIFIED EXECUTIVE ENDORSEMENT' }}</span>
+      <div class="editorial-head" style="text-align: center; margin-inline: auto;">
+        <div class="micro-eyebrow" style="justify-content: center;">
+          <span class="dash"></span>
+          <span>{{ translationService.translate('testi.eyebrow') }}</span>
         </div>
-        <p class="quote-text">{{ getTestimonialFeedback(t) }}</p>
-        <div class="quote-author-block">
-          <div class="author-avatar-seal">
-            <span>{{ getTestimonialInitials(t) }}</span>
+        <h2 class="editorial-title">{{ translationService.translate('testi.title') }}</h2>
+      </div>
+
+      <div class="testimonials-executive-grid">
+        <div 
+          class="spotlight-quote-card card-interactive" 
+          *ngFor="let t of testimonials.slice(0, 3); let idx = index"
+          [class.featured-quote-card]="idx === 0"
+        >
+          <div class="quote-watermark"><i class="fa-solid fa-quote-right"></i></div>
+          <div class="star-rating-row">
+            <i class="fa-solid fa-star" *ngFor="let s of [1,2,3,4,5]"></i>
+            <span class="rating-verified-tag"><i class="fa-solid fa-circle-check"></i> {{ translationService.currentLang() === 'ar' ? 'شريك نجاح موثق' : 'VERIFIED CLIENT' }}</span>
           </div>
-          <div class="author-identity">
-            <h4 class="author-name">{{ getTestimonialName(t) }}</h4>
-            <span class="author-title">{{ getTestimonialRole(t) }}</span>
+          <p class="quote-text">{{ getTestimonialFeedback(t) }}</p>
+          <div class="quote-author-block">
+            <div class="author-avatar-seal">
+              <span>{{ getTestimonialInitials(t) }}</span>
+            </div>
+            <div class="author-identity">
+              <h4 class="author-name">{{ getTestimonialName(t) }}</h4>
+              <span class="author-title">{{ getTestimonialRole(t) }}</span>
+            </div>
           </div>
         </div>
       </div>
@@ -343,28 +344,26 @@
         <div class="faq-sidebar">
           <div class="micro-eyebrow">
             <span class="dash"></span>
-            <span>{{ translationService.currentLang() === 'ar' ? 'الأسئلة الشائعة والاستشارات' : 'FAQ & PRODUCTION INTELLIGENCE' }}</span>
+            <span>{{ getFaqSidebar().eyebrow }}</span>
           </div>
           <h2 class="faq-headline">
-            {{ translationService.currentLang() === 'ar' ? 'كل ما تحتاج معرفته عن صناعة الإنتاج معنا' : 'Everything You Need To Know Before Producing' }}
+            {{ getFaqSidebar().title }}
           </h2>
           <p class="faq-sublead">
-            {{ translationService.currentLang() === 'ar'
-               ? 'جمعنا لك هنا أهم التفاصيل المتعلقة بمعدات السينما، الجداول الزمنية، وتكاليف ونماذج التعاقد المباشر مع الاستوديو.'
-               : 'Clear, transparent answers on cinema camera packages, turnaround timelines, and commercial IP deliverables.' }}
+            {{ getFaqSidebar().sub }}
           </p>
 
           <!-- Quick VIP Help Box -->
           <div class="faq-help-box card-interactive">
             <div class="help-live-indicator">
               <span class="live-dot-pulse"></span>
-              <span class="help-badge-text">{{ translationService.currentLang() === 'ar' ? 'المخرج التنفيذي متاح الآن' : 'EXECUTIVE PRODUCER ONLINE' }}</span>
+              <span class="help-badge-text">{{ getFaqSidebar().help_badge }}</span>
             </div>
-            <h4>{{ translationService.currentLang() === 'ar' ? 'لديك متطلبات خاصة لمشروعك؟' : 'Have a custom production brief?' }}</h4>
-            <p>{{ translationService.currentLang() === 'ar' ? 'تحدث مع فريق الإخراج والإنتاج مباشرة للحصول على دراسة مبدئية وتقدير ميزانية فوري.' : 'Connect directly with our senior producers for immediate scope analysis and preliminary estimation.' }}</p>
+            <h4>{{ getFaqSidebar().help_title }}</h4>
+            <p>{{ getFaqSidebar().help_desc }}</p>
             <a [href]="getWhatsAppUrl()" target="_blank" rel="noopener noreferrer" class="btn btn-solid w-100 faq-whatsapp-btn">
               <i class="fa-brands fa-whatsapp"></i>
-              <span>{{ translationService.currentLang() === 'ar' ? 'محادثة فورية عبر واتساب' : 'Chat via WhatsApp Now' }}</span>
+              <span>{{ getFaqSidebar().help_btn }}</span>
             </a>
           </div>
         </div>
@@ -420,7 +419,7 @@
               <i class="fa-solid fa-arrow-left arrow-dir"></i>
             </a>
             <a routerLink="/portfolio" class="btn btn-line">
-              <span>{{ translationService.currentLang() === 'ar' ? 'تصفح الأعمال السابقة' : 'Browse Works' }}</span>
+              <span>{{ getCtaBtn2() }}</span>
             </a>
           </div>
         </div>

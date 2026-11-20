@@ -24,8 +24,8 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(99, 102, 241, 0.12);
-  color: #818cf8;
+  background: rgba(44, 170, 160, 0.12);
+  color: #5eead4;
   font-size: 0.78rem;
   font-weight: 700;
   padding: 4px 12px;
@@ -37,8 +37,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #6366f1;
-  box-shadow: 0 0 10px #6366f1;
+  background: #2caaa0;
+  box-shadow: 0 0 10px #2caaa0;
 }
 
 .overview-header h2 {
@@ -86,13 +86,13 @@
 }
 
 .btn-action.btn-primary {
-  background: var(--violet, #6366f1);
+  background: var(--violet, #2caaa0);
   color: #ffffff;
   border: none;
 }
 
 .btn-action.btn-primary:hover {
-  background: #4f46e5;
+  background: #1a756e;
   transform: translateY(-1px);
 }
 
@@ -108,7 +108,7 @@
 .loading-progress {
   height: 100%;
   width: 50%;
-  background: linear-gradient(90deg, #6366f1, #06b6d4);
+  background: linear-gradient(90deg, #2caaa0, #06b6d4);
   animation: loadingSlide 1.2s infinite ease-in-out;
 }
 
@@ -165,7 +165,7 @@
   font-size: 1.1rem;
 }
 
-.card-projects .kpi-icon { background: rgba(99, 102, 241, 0.15); color: #818cf8; }
+.card-projects .kpi-icon { background: rgba(44, 170, 160, 0.15); color: #5eead4; }
 .card-services .kpi-icon { background: rgba(6, 182, 212, 0.15); color: #22d3ee; }
 .card-blogs .kpi-icon { background: rgba(168, 85, 247, 0.15); color: #c084fc; }
 .card-testimonials .kpi-icon { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
@@ -256,9 +256,9 @@
 }
 
 .qa-btn:hover {
-  background: rgba(99, 102, 241, 0.12);
-  border-color: rgba(99, 102, 241, 0.35);
-  color: #818cf8;
+  background: rgba(44, 170, 160, 0.12);
+  border-color: rgba(44, 170, 160, 0.35);
+  color: #5eead4;
 }
 
 /* Split Overview Grid */
@@ -304,7 +304,7 @@
 }
 
 .text-amber { color: #f59e0b; }
-.text-indigo { color: #6366f1; }
+.text-indigo { color: #2caaa0; }
 
 .card-title-wrap h3 {
   margin: 0 0 2px 0;
@@ -322,13 +322,13 @@
 .link-more {
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--violet, #818cf8);
+  color: var(--violet, #5eead4);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .link-more:hover {
-  color: #a5b4fc;
+  color: #5eead4;
   text-decoration: underline;
 }
 
@@ -375,8 +375,8 @@
 
 .service-tag {
   display: inline-block;
-  background: rgba(99, 102, 241, 0.12);
-  color: #818cf8;
+  background: rgba(44, 170, 160, 0.12);
+  color: #5eead4;
   font-size: 0.75rem;
   font-weight: 600;
   padding: 3px 8px;
@@ -408,7 +408,7 @@
 }
 
 .icon-link:hover {
-  background: var(--violet, #6366f1);
+  background: var(--violet, #2caaa0);
   color: #ffffff;
 }
 
@@ -500,9 +500,9 @@
   justify-content: center;
   gap: 8px;
   width: 100%;
-  background: rgba(99, 102, 241, 0.1);
-  color: #818cf8;
-  border: 1px dashed rgba(99, 102, 241, 0.3);
+  background: rgba(44, 170, 160, 0.1);
+  color: #5eead4;
+  border: 1px dashed rgba(44, 170, 160, 0.3);
   border-radius: 8px;
   padding: 10px;
   font-size: 0.85rem;
@@ -512,8 +512,8 @@
 }
 
 .btn-edit-channels:hover {
-  background: rgba(99, 102, 241, 0.2);
-  border-color: rgba(99, 102, 241, 0.6);
+  background: rgba(44, 170, 160, 0.2);
+  border-color: rgba(44, 170, 160, 0.6);
 }
 
 /* Light Theme Overrides */
@@ -562,8 +562,8 @@
 }
 
 :host-context(body.light-theme) .qa-btn:hover {
-  background: rgba(99, 102, 241, 0.08);
-  color: #4f46e5;
+  background: rgba(44, 170, 160, 0.08);
+  color: #1a756e;
 }
 
 :host-context(body.light-theme) .channel-item {

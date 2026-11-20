@@ -42,9 +42,102 @@ export class ApiService {
 
   getProjects(params: any = {}): Observable<any> {
     const fallbackProjects = [
-      { id: 1, title: 'تطوير منصة التجارة الإلكترونية VIP', category: { name: 'تطوير ويب' }, color: '#6366f1' },
-      { id: 2, title: 'حملة نمو المبيعات والهوية البصرية', category: { name: 'تسويق وتصميم' }, color: '#06b6d4' },
-      { id: 3, title: 'إنتاج المحتوى والفيديوهات الإعلانية', category: { name: 'صناعة محتوى' }, color: '#f59e0b' }
+      {
+        id: 1,
+        title: { ar: 'حملة إطلاق وتوسيع مبيعات — سلسلة مطاعم قِرمز', en: 'Grand Launch & Foot-Traffic Campaign — Qirmiz Restaurants' },
+        description: { ar: 'خطة تسويق رقمي متكاملة تضمنت جلسات تصوير احترافي للأطباق، إدارة صفحات السوشيال ميديا، وإطلاق حملات إعلانات ممولة جغرافية دقيقة زادت المبيعات والإقبال بنسبة 340%.', en: 'Full-funnel digital campaign including professional culinary photography, viral social reels, and geo-targeted conversion ads generating 340% sales growth.' },
+        client: 'سلسلة مطاعم وكافيهات قِرمز — البحيرة والإسكندرية',
+        timeline: '3 أشهر (3 Months)',
+        category: { id: 2, name: 'إدارة وتنمية صفحات السوشيال ميديا', name_ar: 'إدارة وتنمية صفحات السوشيال ميديا', name_en: 'Social Media Management & Growth' },
+        image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=85',
+        main_image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=85',
+        color: '#2dd4bf',
+        emoji: '',
+        tags: ['إدارة سوشيال ميديا', 'تصوير مطاعم', 'إعلانات ممولة', 'زيادة المبيعات'],
+        award: '+340% زيادة في المبيعات الشهرية',
+        results: 'تحقيق أكثر من 2.4 مليون مشاهدة محلية وزيادة الإيرادات بنسبة 340% وتحقيق امتلاء كامل للصالات في أول أسبوعين.',
+        deliverables: ['جلسات تصوير فوتوغرافي وفيديو لجميع أطباق المنيو', 'إنتاج 24 فيديو ريلز وتيك توك شهرياً مع تعليق صوتي محترف', 'إدارة حملات إعلانية ممولة بأعلى عائد ROAS']
+      },
+      {
+        id: 2,
+        title: { ar: 'منظومة التسويق الطبي وحجوزات العيادات — مجمع عيادات النور التخصصي', en: 'Patient Acquisition & Medical Branding — Al-Noor Specialized Clinics' },
+        description: { ar: 'بناء الهوية البصرية الكاملة للمجمع الطبي مع إدارة الصفحات الطبية وإنتاج فيديوهات توعوية للأطباء وحملات إعلانية ضاعفت الحجوزات الشهرية 4 مرات.', en: 'Complete medical brand identity, educational doctor reels, and high-converting patient booking campaigns across Beheira.' },
+        client: 'مجمع عيادات النور التخصصي — إيتاي البارود ودمنهور',
+        timeline: '6 أشهر (6 Months)',
+        category: { id: 1, name: 'التسويق الرقمي وإدارة الإعلانات الممولة', name_ar: 'التسويق الرقمي وإدارة الإعلانات الممولة', name_en: 'Digital Marketing & Paid Ads' },
+        image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=85',
+        main_image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=85',
+        color: '#10b981',
+        emoji: '',
+        tags: ['تسويق طبي', 'إعلانات ممولة', 'فيديوهات ريلز', 'هوية بصرية'],
+        award: '+1,850 حجز كشف شهرياً',
+        results: 'انخفاض تكلفة الحجز الإعلاني بنسبة 62% والوصول إلى أكثر من 1,850 حجز فعلي شهرياً عبر الواتساب والرسائل.',
+        deliverables: ['تصميم الهوية البصرية الكاملة والمطبوعات واللافتات للعيادات', 'تصوير ومونتاج 30 فيديو طبي توعوي مع نخبة الأطباء', 'إدارة حملات فيسبوك وإنستجرام الممولة لاستقبال الحجوزات']
+      },
+      {
+        id: 3,
+        title: { ar: 'إطلاق المتجر الإلكتروني وحملات المبيعات — مؤسسة كازا للأثاث والديكور', en: 'E-Commerce Store & ROAS Scaling — Casa Furniture & Decor' },
+        description: { ar: 'تصميم وتطوير متجر إلكتروني متكامل مع جلسات تصوير احترافية للمفروشات وغرف النوم وإطلاق حملات تحويل حققت مبيعات تجاوزت 1.8 مليون جنيه.', en: 'Turnkey e-commerce platform, showroom photography, and catalog sales campaigns achieving 6.2x ROAS nationwide.' },
+        client: 'مؤسسة كازا للأثاث والديكور — مصر',
+        timeline: '4 أشهر (4 Months)',
+        category: { id: 6, name: 'تصميم المواقع والمتاجر الإلكترونية', name_ar: 'تصميم المواقع والمتاجر الإلكترونية', name_en: 'Web Design & E-Commerce Stores' },
+        image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1200&q=85',
+        main_image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1200&q=85',
+        color: '#fbbf24',
+        emoji: '',
+        tags: ['متجر إلكتروني', 'إعلانات كتالوج', 'تصوير منتجات', 'مبيعات أونلاين'],
+        award: '6.2x عائد الإنفاق الإعلاني ROAS',
+        results: 'تحقيق مبيعات مباشرة عبر المتجر والرسائل بقيمة 1.8 مليون جنيه خلال أول ربع سنة وبعائد إعلاني 6.2x.',
+        deliverables: ['بناء متجر إلكتروني سريع مربوط ببوابات الدفع وشركات الشحن', 'تصوير 120 منتجاً وموديل داخل المعرض بجودة استوديو فائقة', 'إدارة حملات Meta Advantage+ Shopping و Google Shopping']
+      },
+      {
+        id: 4,
+        title: { ar: 'تصميم الهوية البصرية والعبوات — شركة الدلتا للصناعات الغذائية', en: 'Brand Identity & Packaging System — Delta Food Industries' },
+        description: { ar: 'إعادة بناء العلامة التجارية وتصميم الشعار والعبوات (Packaging) لأكثر من 25 منتجاً غذائياً، مما ساهم في دخول العلامة لكبرى سلاسل السوبر ماركت والتصدير.', en: 'Comprehensive brand identity overhaul and retail packaging system for 25+ SKU food products across Egypt and Gulf export markets.' },
+        client: 'شركة الدلتا للصناعات الغذائية — البحيرة وطنطا',
+        timeline: '5 أسابيع (5 Weeks)',
+        category: { id: 3, name: 'تصميم الهوية البصرية والشعارات', name_ar: 'تصميم الهوية البصرية والشعارات', name_en: 'Brand Identity & Creative Design' },
+        image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=85',
+        main_image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=85',
+        color: '#f43f5e',
+        emoji: '',
+        tags: ['هوية بصرية', 'تصميم عبوات Packaging', 'شعارات الشركات', 'تصميم تجاري'],
+        award: 'أفضل تصميم هوية وتغليف تجاري',
+        results: 'اعتماد الهوية الجديدة في أكثر من 400 نقطة بيع وزيادة طلبات التوزيع بنسبة 180% في الدلتا والقاهرة.',
+        deliverables: ['تصميم الشعار الجديد ودليل الهوية البصرية الكامل Brand Book', 'تصميم العبوات والأغلفة لـ 25 منتجاً غذائياً جاهزة للطباعة', 'تصميم كتالوج المبيعات وبروفايل الشركة الرسمي باللغتين']
+      },
+      {
+        id: 5,
+        title: { ar: 'جلسة تصوير المنتجات وإعلانات الموضة — براند رويال فاشون للأزياء', en: 'Seasonal Lookbook & Performance Ads — Royal Fashion Brand' },
+        description: { ar: 'تنظيم جلسة تصوير أزياء احترافية (Lookbook & Reels) للموسم الشتوي والصيفي مع إدارة حملات تيك توك وإنستجرام التي حققت نفاد الكمية بالكامل.', en: 'Studio & lifestyle fashion photography combined with viral TikTok & Instagram Reels campaigns driving a complete seasonal sell-out.' },
+        client: 'رويال فاشون للأزياء والملابس — الإسكندرية والبحيرة',
+        timeline: '3 أسابيع (3 Weeks)',
+        category: { id: 4, name: 'التصوير التجاري وتصوير المنتجات', name_ar: 'التصوير التجاري وتصوير المنتجات', name_en: 'Commercial & Product Photography' },
+        image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85',
+        main_image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85',
+        color: '#a855f7',
+        emoji: '',
+        tags: ['تصوير أزياء ومنتجات', 'إعلانات تيك توك', 'إنستجرام ريلز', 'تسويق ملابس'],
+        award: 'نفاد الكوليكشن بالكامل خلال 14 يوماً',
+        results: 'أكثر من 3,200 طلب شراء أونلاين ونفاد الكوليكشن بالكامل خلال أسبوعين فقط من انطلاق الحملة.',
+        deliverables: ['تصوير 80 قطعة أزياء صور وفيديو ريلز احترافي', 'تصميم ستوري وبوستات انستجرام وتيك توك يومية', 'حملات إعلانية لتحويل الزوار إلى طلبات شراء مباشرة']
+      },
+      {
+        id: 6,
+        title: { ar: 'حملة موشن جرافيك وإطلاق تطبيق "وصّلها" لخدمات التوصيل والشحن', en: 'Motion Graphics & App Launch Campaign — Wassalha Delivery App' },
+        description: { ar: 'إنتاج سلسلة فيديوهات موشن جرافيك ترويجية وتعريفية مع إدارة حملات تحميل التطبيق (App Install Ads) في محافظات الدلتا ومصر.', en: '2D/3D explainer motion graphics and multi-platform App Install ad campaigns acquiring 50,000+ active users across the Nile Delta.' },
+        client: 'شركة وصّلها للخدمات اللوجستية والتوصيل',
+        timeline: '4 أسابيع (4 Weeks)',
+        category: { id: 5, name: 'إنتاج الفيديو الإعلاني والريلز والموشن جرافيك', name_ar: 'إنتاج الفيديو الإعلاني والريلز والموشن جرافيك', name_en: 'Commercial Video, Reels & Motion Graphics' },
+        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85',
+        main_image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85',
+        color: '#06b6d4',
+        emoji: '',
+        tags: ['موشن جرافيك', 'إعلانات تطبيقات', 'تعليق صوتي', 'تسويق إلكتروني'],
+        award: '+50,000 تحميل نشط للتطبيق',
+        results: 'تخطي حاجز 50 ألف مستخدم مسجل في التطبيق خلال الشهر الأول بأقل تكلفة استحواذ على العميل CPI.',
+        deliverables: ['فيديو موشن جرافيك رئيسي 60 ثانية بتعليق صوتي احترافي', '12 فيديو قصير للريلز والقصص الترويجية', 'إدارة حملات Google App Campaigns و TikTok Ads']
+      }
     ];
     let httpParams = new HttpParams();
     Object.keys(params).forEach(key => {
@@ -73,9 +166,10 @@ export class ApiService {
 
   getTestimonials(limit: number = 6): Observable<any> {
     const fallbackTestimonials = [
-      { id: 1, client_name: 'أحمد السعيد', job_title: 'الرئيس التنفيذي — شركة تيك نور', feedback: 'تجربة الاستشارات والتسويق مع ميديا جلو كانت نقطة تحول حقيقية في نمو مبيعاتنا وتوسعنا في السوق.', avatar_color: 'rgba(99, 102, 241, 0.2)' },
-      { id: 2, client_name: 'سارة العتيبي', job_title: 'مدير التسويق — متجر أوركيد', feedback: 'الاحترافية في تنفيذ الحملات وتطوير الهوية البصرية فاقت توقعاتنا بكثير، نتائج سريعة ودقيقة.', avatar_color: 'rgba(6, 182, 212, 0.2)' },
-      { id: 3, client_name: 'د. خالد الزهراني', job_title: 'مؤسس مجموعة الرعاية المتقدمة', feedback: 'فريق عمل متكامل ومبدع، تم تسليم النظام والمنصة قبل الموعد المحدد بدقة وكفاءة عالية.', avatar_color: 'rgba(245, 158, 11, 0.2)' }
+      { id: 1, client_name: 'أ. حسام البنا', job_title: 'المدير التنفيذي — سلسلة مطاعم قِرمز', feedback: 'فريق ميديا جلو في إيتاي البارود نقل شغلنا لمستوى تاني خالص. تصوير الأطباق وإعلانات السوشيال ميديا ضاعفت مبيعاتنا 3 مرات من أول شهر.', avatar_color: 'rgba(20, 184, 166, 0.2)' },
+      { id: 2, client_name: 'د. طارق الشهاوي', job_title: 'مدير مجمع عيادات النور التخصصي', feedback: 'احترافية عالية جداً في التسويق الطبي، التزام بالمواعيد وفهم عميق لطبيعة الجمهور في البحيرة والدلتا، والحجوزات الشهرية زادت بشكل غير مسبوق.', avatar_color: 'rgba(16, 185, 129, 0.2)' },
+      { id: 3, client_name: 'م. محمود الجندي', job_title: 'رئيس مجلس إدارة مؤسسة كازا للأثاث', feedback: 'صمموا لنا متجر إلكتروني ممتاز وصوروا المعرض بأعلى جودة، وحملات الإعلانات الممولة حققت مبيعات تخطت كل توقعاتنا في وقت قياسي.', avatar_color: 'rgba(251, 191, 36, 0.2)' },
+      { id: 4, client_name: 'أ. سارة عبد الرحمن', job_title: 'مؤسسة براند رويال فاشون للأزياء', feedback: 'أفضل شركة تسويق ودعاية تعاملت معها، اهتمام بأدق التفاصيل في التصوير والتصميم، وإدارة رائعة لصفحات الانستجرام والتيك توك.', avatar_color: 'rgba(244, 63, 94, 0.2)' }
     ];
     let params = new HttpParams().set('limit', limit.toString());
     params = params.set('lang', this.translationService.currentLang());

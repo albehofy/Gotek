@@ -448,8 +448,8 @@ import { DatePickerModule } from 'primeng/datepicker';
     .btn-primary-gradient { background: linear-gradient(135deg, #10b981 0%, #059669 100%); border: none; color: #ffffff; padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35); transition: all 0.25s; font-family: inherit; }
     .btn-primary-gradient:hover { box-shadow: 0 8px 24px rgba(16, 185, 129, 0.5); transform: translateY(-2px); }
 
-    .btn-glass-purple { background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.25); color: var(--text); padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s; font-family: inherit; }
-    .btn-glass-purple:hover { background: rgba(99, 102, 241, 0.2); }
+    .btn-glass-purple { background: rgba(44, 170, 160, 0.1); border: 1px solid rgba(44, 170, 160, 0.25); color: var(--text); padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s; font-family: inherit; }
+    .btn-glass-purple:hover { background: rgba(44, 170, 160, 0.2); }
 
     .btn-glass-danger { background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.25); color: #fb7185; padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s; font-family: inherit; }
     .btn-glass-danger:hover { background: rgba(244, 63, 94, 0.22); color: #f43f5e; border-color: #f43f5e; }
@@ -458,12 +458,12 @@ import { DatePickerModule } from 'primeng/datepicker';
     .deal-header-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 26px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 20px; box-shadow: var(--shadow-sm); }
     .banner-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 18px; }
     .title-with-badge { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .deal-code-badge { background: rgba(99, 102, 241, 0.12); color: var(--violet-light); font-family: monospace; font-size: 0.82rem; font-weight: 800; padding: 5px 12px; border-radius: 8px; border: 1px solid rgba(99, 102, 241, 0.25); }
+    .deal-code-badge { background: rgba(44, 170, 160, 0.12); color: var(--violet-light); font-family: monospace; font-size: 0.82rem; font-weight: 800; padding: 5px 12px; border-radius: 8px; border: 1px solid rgba(44, 170, 160, 0.25); }
     .title-with-badge h2 { font-size: 1.5rem; font-weight: 800; color: var(--text); margin: 0; }
 
     .status-pill { font-size: 0.74rem; font-weight: 800; padding: 4px 12px; border-radius: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
     .status-pending { background: rgba(245, 158, 11, 0.12); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
-    .status-active { background: rgba(99, 102, 241, 0.12); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.3); }
+    .status-active { background: rgba(44, 170, 160, 0.12); color: #5eead4; border: 1px solid rgba(44, 170, 160, 0.3); }
     .status-completed { background: rgba(16, 185, 129, 0.12); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
     .status-cancelled { background: rgba(244, 63, 94, 0.12); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.3); }
 
@@ -474,7 +474,7 @@ import { DatePickerModule } from 'primeng/datepicker';
     /* Parties Grid */
     .parties-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .party-card { background: rgba(0, 0, 0, 0.15); border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; display: flex; align-items: center; gap: 14px; }
-    .party-icon-badge { width: 42px; height: 42px; border-radius: 8px; background: rgba(99, 102, 241, 0.12); color: var(--violet-light); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .party-icon-badge { width: 42px; height: 42px; border-radius: 8px; background: rgba(44, 170, 160, 0.12); color: var(--violet-light); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
     .party-meta { display: flex; flex-direction: column; gap: 2px; }
     .party-lbl { font-size: 0.72rem; color: var(--text-3); font-weight: 700; text-transform: uppercase; }
     .party-val { font-size: 0.95rem; color: var(--text); font-weight: 700; }
@@ -487,7 +487,7 @@ import { DatePickerModule } from 'primeng/datepicker';
     .kpi-card:hover { transform: translateY(-2px); }
 
     .kpi-icon-box { width: 48px; height: 48px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; }
-    .total-kpi .kpi-icon-box { background: rgba(99, 102, 241, 0.12); color: var(--violet-light); }
+    .total-kpi .kpi-icon-box { background: rgba(44, 170, 160, 0.12); color: var(--violet-light); }
     .paid-kpi .kpi-icon-box { background: rgba(16, 185, 129, 0.12); color: #34d399; }
     .remaining-kpi .kpi-icon-box { background: rgba(244, 63, 94, 0.12); color: #fb7185; }
     .tasks-kpi .kpi-icon-box { background: rgba(245, 158, 11, 0.12); color: #fbbf24; }
@@ -510,22 +510,22 @@ import { DatePickerModule } from 'primeng/datepicker';
     .written-body-box p { font-size: 0.92rem; line-height: 1.65; color: var(--text); margin: 0; }
     .empty-note { color: var(--text-3); font-style: italic; font-size: 0.85rem; }
 
-    .btn-sm-primary { background: rgba(99, 102, 241, 0.12); color: var(--violet-light); border: 1px solid rgba(99, 102, 241, 0.25); padding: 6px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: inherit; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-sm-primary { background: rgba(44, 170, 160, 0.12); color: var(--violet-light); border: 1px solid rgba(44, 170, 160, 0.25); padding: 6px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: inherit; display: inline-flex; align-items: center; gap: 6px; }
     .btn-sm-primary:hover { background: var(--violet); color: #ffffff; }
 
     .crm-table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: right; direction: rtl; }
-    .crm-table th { text-align: right; padding: 12px 18px; border-bottom: 1px solid rgba(99, 102, 241, 0.18); color: var(--violet-light); font-size: 0.74rem; font-weight: 800; text-transform: uppercase; background: rgba(99, 102, 241, 0.05); white-space: nowrap; }
+    .crm-table th { text-align: right; padding: 12px 18px; border-bottom: 1px solid rgba(44, 170, 160, 0.18); color: var(--violet-light); font-size: 0.74rem; font-weight: 800; text-transform: uppercase; background: rgba(44, 170, 160, 0.05); white-space: nowrap; }
     .crm-table td { padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 0.88rem; color: var(--text); vertical-align: middle; }
 
     .payment-method-badge { font-size: 0.76rem; font-weight: 700; color: var(--text-2); background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px; }
 
-    .dept-badge { background: rgba(99, 102, 241, 0.1); color: var(--violet-light); border: 1px solid rgba(99, 102, 241, 0.2); padding: 3px 9px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; }
+    .dept-badge { background: rgba(44, 170, 160, 0.1); color: var(--violet-light); border: 1px solid rgba(44, 170, 160, 0.2); padding: 3px 9px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; }
     .users-flex { display: flex; gap: 5px; flex-wrap: wrap; }
     .user-chip { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); padding: 3px 8px; border-radius: 8px; font-size: 0.72rem; color: var(--text-2); }
     
     .task-status-pill { font-size: 0.76rem; font-weight: 700; padding: 4px 12px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; }
     .tstatus-completed { background: rgba(16, 185, 129, 0.12); color: #34d399; }
-    .tstatus-in_progress { background: rgba(99, 102, 241, 0.12); color: #818cf8; }
+    .tstatus-in_progress { background: rgba(44, 170, 160, 0.12); color: #5eead4; }
     .tstatus-pending { background: rgba(245, 158, 11, 0.12); color: #fbbf24; }
 
     .tasks-counter-badge { font-size: 0.76rem; font-weight: 700; background: rgba(245, 158, 11, 0.12); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.25); padding: 4px 12px; border-radius: 8px; }
@@ -547,11 +547,11 @@ import { DatePickerModule } from 'primeng/datepicker';
     .doc-btn { background: rgba(168, 85, 247, 0.15); color: #c084fc; border-color: rgba(168, 85, 247, 0.3); }
     .doc-btn:hover { background: #a855f7; color: #fff; }
 
-    .uploading-banner { display: flex; align-items: center; gap: 10px; background: rgba(99, 102, 241, 0.12); border: 1px solid rgba(99, 102, 241, 0.3); padding: 12px 18px; border-radius: 8px; color: var(--violet-light); font-size: 0.88rem; font-weight: 700; margin-bottom: 12px; }
+    .uploading-banner { display: flex; align-items: center; gap: 10px; background: rgba(44, 170, 160, 0.12); border: 1px solid rgba(44, 170, 160, 0.3); padding: 12px 18px; border-radius: 8px; color: var(--violet-light); font-size: 0.88rem; font-weight: 700; margin-bottom: 12px; }
 
     .deal-files-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
     .deal-file-card { background: rgba(0, 0, 0, 0.15); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: transform 0.2s, border-color 0.2s; }
-    .deal-file-card:hover { transform: translateY(-2px); border-color: rgba(99, 102, 241, 0.35); }
+    .deal-file-card:hover { transform: translateY(-2px); border-color: rgba(44, 170, 160, 0.35); }
     .card-cat-plan { border-right: 4px solid #ef4444 !important; }
     .card-cat-brief { border-right: 4px solid #3b82f6 !important; }
 
@@ -579,7 +579,7 @@ import { DatePickerModule } from 'primeng/datepicker';
 
     .dfc-actions { display: flex; align-items: center; gap: 8px; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 10px; }
     .dfc-btn { padding: 6px 12px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; transition: all 0.2s; font-family: inherit; }
-    .view-btn { background: rgba(99, 102, 241, 0.12); color: var(--violet-light); border: 1px solid rgba(99, 102, 241, 0.25); }
+    .view-btn { background: rgba(44, 170, 160, 0.12); color: var(--violet-light); border: 1px solid rgba(44, 170, 160, 0.25); }
     .view-btn:hover { background: var(--violet); color: #fff; }
     .dl-btn { background: rgba(16, 185, 129, 0.12); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.25); }
     .dl-btn:hover { background: #10b981; color: #fff; }
@@ -589,12 +589,12 @@ import { DatePickerModule } from 'primeng/datepicker';
     /* Light Theme Overrides */
     :host-context(body.light-theme) .crm-module-container { background: #f8fafc !important; }
     :host-context(body.light-theme) .btn-glass-back { background: #ffffff !important; border-color: #cbd5e1 !important; color: #1e293b !important; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05); }
-    :host-context(body.light-theme) .btn-glass-back:hover { background: #f1f5f9 !important; color: #4f46e5 !important; border-color: #6366f1 !important; }
+    :host-context(body.light-theme) .btn-glass-back:hover { background: #f1f5f9 !important; color: #1a756e !important; border-color: #2caaa0 !important; }
 
     :host-context(body.light-theme) .deal-header-card { background: #ffffff !important; border-color: #e2e8f0 !important; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important; }
     :host-context(body.light-theme) .banner-top-row { border-bottom-color: #e2e8f0 !important; }
     :host-context(body.light-theme) .party-card { background: #f8fafc !important; border-color: #e2e8f0 !important; }
-    :host-context(body.light-theme) .party-icon-badge { background: #e0e7ff !important; color: #4338ca !important; }
+    :host-context(body.light-theme) .party-icon-badge { background: #ccfbf1 !important; color: #15655e !important; }
     :host-context(body.light-theme) .party-val { color: #0f172a !important; }
 
     :host-context(body.light-theme) .kpi-card { background: #ffffff !important; border-color: #e2e8f0 !important; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important; }

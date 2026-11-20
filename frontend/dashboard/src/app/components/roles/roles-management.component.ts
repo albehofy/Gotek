@@ -229,7 +229,7 @@ import { InputTextModule } from 'primeng/inputtext';
               <h3><i class="fa-solid fa-shield-halved" style="color:var(--violet-light); font-size:0.95rem;"></i> {{ role.name }}</h3>
               <div style="display:flex; align-items:center; gap:6px;">
                 <span class="slug-badge">{{ role.slug }}</span>
-                <span class="badge" style="background:rgba(99,102,241,0.12); color:#a5b4fc; border:1px solid rgba(99,102,241,0.25); font-size:0.72rem; padding:3px 8px; border-radius:6px; display:inline-flex; align-items:center; gap:4px;">
+                <span class="badge" style="background:rgba(44,170,160,0.12); color:#5eead4; border:1px solid rgba(44,170,160,0.25); font-size:0.72rem; padding:3px 8px; border-radius:6px; display:inline-flex; align-items:center; gap:4px;">
                   <i class="fa-solid fa-lock"></i> دور معتمد
                 </span>
               </div>
@@ -365,11 +365,11 @@ import { InputTextModule } from 'primeng/inputtext';
     .tabs-nav-bar { display: flex; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 20px; }
     .tab-btn { background: rgba(255,255,255,0.03); border: 1px solid var(--border); color: var(--text-2); padding: 10px 18px; border-radius: 8px; font-size: 0.88rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.2s; font-family: inherit; }
     .tab-btn:hover { background: rgba(255,255,255,0.07); color: #fff; }
-    .tab-btn.active { background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(124,58,237,0.25)); border-color: var(--violet); color: #fff; box-shadow: 0 4px 12px rgba(99,102,241,0.2); }
+    .tab-btn.active { background: linear-gradient(135deg, rgba(44,170,160,0.2), rgba(124,58,237,0.25)); border-color: var(--violet); color: #fff; box-shadow: 0 4px 12px rgba(44,170,160,0.2); }
     .tab-badge { background: var(--violet); color: #fff; font-size: 0.72rem; padding: 1px 7px; border-radius: 8px; font-weight: 800; }
 
     /* Cards & Grid */
-    .counter-badge { background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); color: var(--violet-light); padding: 4px 12px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; }
+    .counter-badge { background: rgba(44,170,160,0.15); border: 1px solid rgba(44,170,160,0.3); color: var(--violet-light); padding: 4px 12px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; }
     .roles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; margin-bottom: 24px; }
     .role-card { background: var(--bg-card); border: 1px solid var(--border); padding: 22px; border-radius: var(--r-lg); display: flex; flex-direction: column; gap: 12px; transition: all 0.25s var(--ease); position: relative; overflow: hidden; }
     .role-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--violet), var(--violet-light)); border-radius: var(--r-lg) var(--r-lg) 0 0; }
@@ -392,14 +392,14 @@ import { InputTextModule } from 'primeng/inputtext';
     .pmatrix-col { border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); }
     .pmatrix-col-header { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 14px; text-align: center; font-weight: 800; font-size: 0.95rem; color: #fff; }
     .pmatrix-col-header i { font-size: 1.6rem; margin-bottom: 4px; }
-    .admin-col .pmatrix-col-header { background: linear-gradient(135deg, rgba(99,102,241,0.25) 0%, rgba(124,58,237,0.15) 100%); border-bottom: 2px solid rgba(99,102,241,0.4); }
+    .admin-col .pmatrix-col-header { background: linear-gradient(135deg, rgba(44,170,160,0.25) 0%, rgba(124,58,237,0.15) 100%); border-bottom: 2px solid rgba(44,170,160,0.4); }
     .dept-col .pmatrix-col-header { background: linear-gradient(135deg, rgba(245,158,11,0.2) 0%, rgba(217,119,6,0.1) 100%); border-bottom: 2px solid rgba(245,158,11,0.4); }
     .emp-col .pmatrix-col-header { background: linear-gradient(135deg, rgba(16,185,129,0.2) 0%, rgba(5,150,105,0.1) 100%); border-bottom: 2px solid rgba(16,185,129,0.4); }
-    .admin-col .pmatrix-col-header i { color: #a5b4fc; }
+    .admin-col .pmatrix-col-header i { color: #5eead4; }
     .dept-col .pmatrix-col-header i { color: #fbbf24; }
     .emp-col .pmatrix-col-header i { color: #34d399; }
     .pmatrix-role-badge { font-size: 0.65rem; font-weight: 700; padding: 2px 10px; border-radius: 8px; font-family: monospace; }
-    .pmatrix-role-badge.admin { background: rgba(99,102,241,0.15); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.3); }
+    .pmatrix-role-badge.admin { background: rgba(44,170,160,0.15); color: #5eead4; border: 1px solid rgba(44,170,160,0.3); }
     .pmatrix-role-badge.dept { background: rgba(245,158,11,0.12); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
     .pmatrix-role-badge.emp { background: rgba(16,185,129,0.12); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
     .pmatrix-items { padding: 10px 0; }
@@ -414,7 +414,7 @@ import { InputTextModule } from 'primeng/inputtext';
     /* Tables */
     .section-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 24px; }
     .crm-table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: right; direction: rtl; }
-    .crm-table th { text-align: right; padding: 14px 16px; border-bottom: 1px solid rgba(99, 102, 241, 0.18); color: var(--violet-light); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; background: rgba(99, 102, 241, 0.05); white-space: nowrap; }
+    .crm-table th { text-align: right; padding: 14px 16px; border-bottom: 1px solid rgba(44, 170, 160, 0.18); color: var(--violet-light); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; background: rgba(44, 170, 160, 0.05); white-space: nowrap; }
     .crm-table td { padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 0.86rem; color: var(--text); vertical-align: middle; }
     .crm-table tr:hover td { background: rgba(255,255,255,0.015); }
     .user-on-hold td { opacity: 0.65; background: rgba(245, 158, 11, 0.02); }
@@ -424,7 +424,7 @@ import { InputTextModule } from 'primeng/inputtext';
     .dept-badge { background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px; font-size: 0.76rem; }
 
     .user-roles-list { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
-    .badge-role { background: rgba(99,102,241,0.18); color: var(--violet-light); border: 1px solid rgba(99,102,241,0.3); padding: 2px 8px; border-radius: 8px; font-size: 0.72rem; font-weight: 700; }
+    .badge-role { background: rgba(44,170,160,0.18); color: var(--violet-light); border: 1px solid rgba(44,170,160,0.3); padding: 2px 8px; border-radius: 8px; font-size: 0.72rem; font-weight: 700; }
     .badge-subrole { background: rgba(255,255,255,0.08); color: #e2e8f0; border: 1px solid var(--border); padding: 2px 7px; border-radius: 8px; font-size: 0.68rem; }
 
     .status-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; }
@@ -437,8 +437,8 @@ import { InputTextModule } from 'primeng/inputtext';
     .btn-hold-inactive:hover { background: rgba(245, 158, 11, 0.25); color: #fff; }
     .btn-hold-active { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
     .btn-hold-active:hover { background: rgba(16, 185, 129, 0.3); color: #fff; }
-    .btn-edit { background: rgba(99, 102, 241, 0.12); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.25); }
-    .btn-edit:hover { background: rgba(99, 102, 241, 0.25); color: #fff; }
+    .btn-edit { background: rgba(44, 170, 160, 0.12); color: #5eead4; border: 1px solid rgba(44, 170, 160, 0.25); }
+    .btn-edit:hover { background: rgba(44, 170, 160, 0.25); color: #fff; }
     .btn-delete { background: rgba(225, 29, 72, 0.1); color: #fda4af; border: 1px solid rgba(225, 29, 72, 0.25); }
     .btn-delete:hover { background: rgba(225, 29, 72, 0.3); color: #fff; }
 
@@ -458,7 +458,7 @@ import { InputTextModule } from 'primeng/inputtext';
     /* Role Checkboxes Matrix */
     .roles-checklist-container { display: flex; flex-direction: column; gap: 8px; max-height: 180px; overflow-y: auto; padding: 8px; background: rgba(0,0,0,0.2); border: 1px solid var(--border); border-radius: 8px; }
     .role-checkbox-card { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; transition: all 0.2s; }
-    .role-checkbox-card.selected { background: rgba(99,102,241,0.12); border-color: var(--violet); }
+    .role-checkbox-card.selected { background: rgba(44,170,160,0.12); border-color: var(--violet); }
     .checkbox-label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; user-select: none; }
     .checkbox-label input[type="checkbox"] { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--violet); cursor: pointer; }
     .checkbox-text { flex: 1; }
@@ -468,10 +468,10 @@ import { InputTextModule } from 'primeng/inputtext';
 
     /* Enhanced Permissions Matrix Styling */
     .perm-section-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
-    .perm-counter-badge { background: rgba(99, 102, 241, 0.18); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.3); font-size: 0.72rem; padding: 2px 8px; border-radius: 8px; font-weight: 700; }
+    .perm-counter-badge { background: rgba(44, 170, 160, 0.18); color: #5eead4; border: 1px solid rgba(44, 170, 160, 0.3); font-size: 0.72rem; padding: 2px 8px; border-radius: 8px; font-weight: 700; }
     .perm-global-actions { display: flex; gap: 8px; }
-    .btn-perm-action { background: rgba(99, 102, 241, 0.12); color: #c7d2fe; border: 1px solid rgba(99, 102, 241, 0.25); border-radius: 6px; padding: 4px 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 5px; }
-    .btn-perm-action:hover { background: rgba(99, 102, 241, 0.28); color: #fff; }
+    .btn-perm-action { background: rgba(44, 170, 160, 0.12); color: #99f6e4; border: 1px solid rgba(44, 170, 160, 0.25); border-radius: 6px; padding: 4px 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 5px; }
+    .btn-perm-action:hover { background: rgba(44, 170, 160, 0.28); color: #fff; }
     .btn-perm-action.secondary { background: rgba(255, 255, 255, 0.05); color: var(--text-2); border-color: var(--border); }
     .btn-perm-action.secondary:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
 
@@ -492,8 +492,8 @@ import { InputTextModule } from 'primeng/inputtext';
     .permissions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; }
     @media (max-width: 650px) { .permissions-grid { grid-template-columns: 1fr; } }
     .perm-checkbox-item { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; display: flex; align-items: flex-start; gap: 8px; cursor: pointer; transition: all 0.2s; user-select: none; }
-    .perm-checkbox-item:hover { background: rgba(255,255,255,0.04); border-color: rgba(99,102,241,0.3); }
-    .perm-checkbox-item.checked { background: rgba(99,102,241,0.12); border-color: var(--violet); }
+    .perm-checkbox-item:hover { background: rgba(255,255,255,0.04); border-color: rgba(44,170,160,0.3); }
+    .perm-checkbox-item.checked { background: rgba(44,170,160,0.12); border-color: var(--violet); }
     .perm-checkbox-item input[type="checkbox"] { width: 15px; height: 15px; margin-top: 2px; accent-color: var(--violet); cursor: pointer; flex-shrink: 0; }
     .perm-details { flex: 1; display: flex; flex-direction: column; gap: 2px; }
     .perm-name-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
@@ -507,8 +507,8 @@ import { InputTextModule } from 'primeng/inputtext';
     .dialog-footer-actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
     .btn-dialog-cancel { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text-2); padding: 9px 18px; border-radius: 8px; font-weight: 700; font-size: 0.86rem; cursor: pointer; transition: all 0.2s; font-family: inherit; }
     .btn-dialog-cancel:hover { background: rgba(255, 255, 255, 0.1); color: var(--text); }
-    .btn-dialog-submit { background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); border: none; color: #ffffff; padding: 9px 22px; border-radius: 8px; font-weight: 700; font-size: 0.86rem; cursor: pointer; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35); transition: all 0.2s; font-family: inherit; }
-    .btn-dialog-submit:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5); transform: translateY(-1px); }
+    .btn-dialog-submit { background: linear-gradient(135deg, #2caaa0 0%, #1a756e 100%); border: none; color: #ffffff; padding: 9px 22px; border-radius: 8px; font-weight: 700; font-size: 0.86rem; cursor: pointer; box-shadow: 0 4px 14px rgba(44, 170, 160, 0.35); transition: all 0.2s; font-family: inherit; }
+    .btn-dialog-submit:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(44, 170, 160, 0.5); transform: translateY(-1px); }
     .btn-dialog-submit:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
 
     /* Light Theme Specific Overrides */
@@ -521,7 +521,7 @@ import { InputTextModule } from 'primeng/inputtext';
     :host-context(body.light-theme) .perm-module-block { background: #ffffff !important; border-color: #e2e8f0 !important; }
     :host-context(body.light-theme) .perm-module-header { background: #f1f5f9 !important; border-bottom-color: #e2e8f0 !important; }
     :host-context(body.light-theme) .perm-checkbox-item { background: #ffffff !important; border-color: #e2e8f0 !important; }
-    :host-context(body.light-theme) .perm-checkbox-item.checked { background: rgba(99, 102, 241, 0.08) !important; border-color: #6366f1 !important; }
+    :host-context(body.light-theme) .perm-checkbox-item.checked { background: rgba(44, 170, 160, 0.08) !important; border-color: #2caaa0 !important; }
     :host-context(body.light-theme) .perm-search-box input { background: #ffffff !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
     :host-context(body.light-theme) .form-group input, :host-context(body.light-theme) .custom-select-input { background: #ffffff !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
     :host-context(body.light-theme) .role-title, :host-context(body.light-theme) .module-title, :host-context(body.light-theme) .perm-name { color: #0f172a !important; }

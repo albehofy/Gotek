@@ -111,43 +111,43 @@ export class ControllerDashboardComponent implements OnInit {
   pagesData: { [key: string]: any } = {
     home: {
       hero: {
-        award_badge: { ar: '★ استوديو إنتاج سينمائي ورقمي رائد — القاهرة · الرياض · دبي', en: '★ PREMIER FILM & MEDIA PRODUCTION STUDIO — CAIRO · RIYADH · DUBAI' },
-        title1: { ar: 'نصنع أفلاماً وتجارب بصرية', en: 'We Produce Cinematic Films' },
-        title2: { ar: 'تُخلّد مكانة علامتك التجارية', en: '& Iconic Brand Experiences' },
+        award_badge: { ar: '★ وكالة التسويق الرقمي والدعاية الرائدة — إيتاي البارود · البحيرة', en: '★ PREMIER MARKETING & PERFORMANCE AGENCY — ITAY EL BARUD · BEHEIRA · EGYPT' },
+        title1: { ar: 'نصنع لعلامتك التجارية حضوراً', en: 'We Engineer Brand Distinction' },
+        title2: { ar: 'يُضاعف مبيعاتك وأرباحك الفعلية', en: '& Maximize Commercial Revenue' },
         subtitle: {
-          ar: 'استوديو إنتاج سينمائي ورقمي متكامل يقود الحملات الكبرى، الأفلام الإعلانية، والهويات البصرية الرائدة للشركات الطموحة في الشرق الأوسط.',
-          en: 'Full-service production house delivering commercial films, iconic visual systems, and high-impact digital campaigns for market leaders across the region.'
+          ar: 'وكالة تسويق رقمي ودعاية وإعلان متكاملة في إيتاي البارود بمحافظة البحيرة. نقود الحملات الإعلانية الممولة، إدارة السوشيال ميديا، تصميم الهويات البصرية، تصوير المنتجات، وتطوير المتاجر الإلكترونية.',
+          en: 'Full-service digital marketing and advertising agency in Itay El Barud, Beheira, Egypt. We engineer high-ROAS ad campaigns, social media growth, brand identity, and e-commerce stores.'
         },
-        btn1: { ar: 'احجز استشارة الإنتاج', en: 'Schedule Production Discovery' },
-        reel_btn: { ar: 'عرض الإعلانات والأفلام 2026', en: 'Watch 2026 Showreel' },
+        btn1: { ar: 'اطلب استشارة تسويقية', en: 'Get Marketing Proposal' },
+        reel_btn: { ar: 'استعراض قصص النجاح', en: 'Explore Case Studies' },
         showreel_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
         showreel_poster: '/assets/media-glow-card.jpg'
       },
       stats: {
-        stat1_num: '180+',
-        stat1_label: { ar: 'فيلم وحملة إعلانية منجزة', en: 'Films & Commercial Campaigns' },
+        stat1_num: '200+',
+        stat1_label: { ar: 'علامة تجارية وشريك نمو', en: 'Partner Brands Scaled' },
         stat2_num: '99.4%',
         stat2_label: { ar: 'نسبة رضا واحتفاظ الشركاء', en: 'Partner Retention & CSAT' },
-        stat3_num: '8.4X',
+        stat3_num: '4.8X',
         stat3_label: { ar: 'متوسط مضاعفة العائد على الإنفاق ROAS', en: 'Average ROAS Multiplier' },
-        stat4_num: '14',
-        stat4_label: { ar: 'جوائز إخراج وتميز بصري إقليمية', en: 'Regional Creative & Film Awards' }
+        stat4_num: '450+',
+        stat4_label: { ar: 'حملة إعلانات ممولة ناجحة', en: 'Successful Ad Campaigns' }
       },
       services_bento: {
-        eyebrow: { ar: 'تخصصات الإنتاج والاستوديو', en: 'CAPABILITIES & STUDIO DISCIPLINES' },
-        title: { ar: 'منظومة إنتاج رقمية وسينمائية متكاملة', en: 'Engineered For Cinematic Dominance' },
-        sub: { ar: 'نجمع بين أحدث كاميرات السينما العالمية، والرؤى الإخراجية الاستثنائية، واستراتيجيات التوزيع الرقمي عالي التأثير.', en: 'Fusing Hollywood-grade camera packages with visionary direction and conversion science.' },
-        s1_title: { ar: 'الأفلام التجارية والإعلانات السينمائية', en: 'Commercial Films & TVCs' },
-        s1_desc: { ar: 'إنتاج إعلانات تلفزيونية ومواد سينمائية متكاملة بكاميرات ARRI Alexa 35 وإضاءات هوليوود وتصحيح ألوان دقيق.', en: 'Masterful commercial films shot on ARRI Alexa 35 and 8K sensor packages with high-end color grading.' },
-        s2_title: { ar: 'هندسة الهوية البصرية والعلامة', en: 'Brand Identity Architecture' },
-        s2_desc: { ar: 'بناء أنظمة بصرية استثنائية وأدلة إرشادية متكاملة تضمن تميز علامتك وهيمنتها السوقية.', en: 'Comprehensive design guidelines and iconic visual systems built to command distinction.' },
-        s3_title: { ar: 'حملات النمو والتسويق الرقمي', en: 'Growth Engines & Performance Ads' },
-        s3_desc: { ar: 'إدارة وتوجيه ميزانيات الإعلانات الرقمية على منصات Meta و Google لتحقيق أعلى عائد استثماري.', en: 'Data-driven performance media buying engineered for compounding return on ad spend.' },
-        s4_title: { ar: 'استوديوهات ومعدات التصوير الحية', en: 'Studio Production & Technical Fleet' },
-        s4_desc: { ar: 'مساحات تصوير عازلة للصوت، أطقم عدسات سينمائية Master Anamorphic، ووحدات بث حي متعدد الكاميرات.', en: 'Dedicated soundstages, specialized anamorphic glass, and certified live multi-cam broadcast trucks.' }
+        eyebrow: { ar: 'خدمات وتخصصات الوكالة', en: 'AGENCY CAPABILITIES & DISCIPLINES' },
+        title: { ar: 'منظومة تسويق ومبيعات متكاملة تنمي أرباحك', en: 'Full-Funnel Growth Engineering' },
+        sub: { ar: 'نجمع بين الاستهداف الإعلاني الدقيق، الإخراج الإبداعي المتميز، وتطوير المتاجر الإلكترونية السريعة لتحقيق أعلى عائد.', en: 'Fusing conversion-focused media buying with bespoke branding and high-speed web stores.' },
+        s1_title: { ar: 'الإعلانات الممولة والتسويق الرقمي', en: 'Paid Ads & Performance Marketing' },
+        s1_desc: { ar: 'إدارة حملات Meta و Google و TikTok باستراتيجيات استهداف دقيقة تضمن أعلى عائد على الإنفاق الإعلاني.', en: 'High-conversion ad funnels across Meta, TikTok, and Google focused strictly on direct sales.' },
+        s2_title: { ar: 'إدارة وتنمية صفحات السوشيال ميديا', en: 'Social Media Management' },
+        s2_desc: { ar: 'صناعة محتوى تفاعلي، تصاميم جرافيك راقية، ونشر ريلز تريندي والرد السريع على العملاء.', en: 'Comprehensive design guidelines and iconic visual systems built to command distinction.' },
+        s3_title: { ar: 'تصميم الهوية البصرية والشعارات', en: 'Brand Identity & Guidelines' },
+        s3_desc: { ar: 'ابتكار شعارات احترافية وأدلة هوية بصرية كاملة تمنح مشروعك ثقلاً ومصداقية في السوق.', en: 'Data-driven performance media buying engineered for compounding return on ad spend.' },
+        s4_title: { ar: 'تصوير المنتجات وتطوير المتاجر', en: 'Commercial Photography & E-Commerce' },
+        s4_desc: { ar: 'جلسات تصوير أطعمة ومنتجات وأزياء احترافية، مع برمجة متاجر إلكترونية سريعة متوافقة مع الموبايل.', en: 'Professional product shoots and mobile-optimized e-commerce platforms with payment and shipping.' }
       },
       workflow: {
-        eyebrow: { ar: 'منهجية العمل والإنتاج', en: 'OUR PRODUCTION METHODOLOGY' },
+        eyebrow: { ar: 'منهجية العمل والنمو', en: 'OUR GROWTH FUNNEL METHODOLOGY' },
         title: { ar: 'كيف نحوّل الرؤية إلى إنتاج استثنائي', en: 'From Conceptual Spark To Cinematic Reality' },
         s1_title: { ar: 'الاستكشاف والمعالجة الفكرية', en: 'Discovery & Concept Treatment' },
         s1_desc: { ar: 'تحليل دقيق للعلامة التجارية وكتابة السيناريو ورسم الـ Storyboard وتحديد الهوية البصرية للفيلم.', en: 'Deep dive into audience psychology, creative treatments, storyboard development, and narrative arc.' },
@@ -197,58 +197,58 @@ export class ControllerDashboardComponent implements OnInit {
     },
     footer: {
       desc: {
-        ar: 'استوديو إنتاج سينمائي ورقمي متكامل يقود الحملات الكبرى، الأفلام الإعلانية، والهويات البصرية الرائدة للشركات الطموحة في الشرق الأوسط.',
-        en: 'Award-winning film and digital production studio operating across the Middle East.'
+        ar: 'وكالة تسويق رقمي ودعاية وإعلان متكاملة مقرها إيتاي البارود بمحافظة البحيرة.',
+        en: 'Leading full-service digital marketing & advertising agency in Itay El Barud, Beheira, Egypt.'
       },
       address: {
-        ar: 'مصر، القاهرة الجديدة — التجمع الخامس، مبنى ميديا جلو',
-        en: 'Media Glow Studios, New Cairo, 5th Settlement, Egypt'
+        ar: 'جمهورية مصر العربية — محافظة البحيرة — إيتاي البارود — شارع الجمهورية',
+        en: 'Itay El Barud, El Beheira Governorate, Egypt'
       },
       copy: {
-        ar: 'جميع الحقوق محفوظة © 2026 ميديا جلو.',
-        en: 'All rights reserved © 2026 Media Glow Production.'
+        ar: 'جميع الحقوق محفوظة © 2026 وكالة ميديا جلو للتسويق الرقمي.',
+        en: 'All rights reserved © 2026 Media Glow Marketing Agency.'
       },
       made: {
-        ar: 'صُنع بشغف وإتقان في مصر',
-        en: 'Crafted with precision & passion in Egypt'
+        ar: 'صُنع بشغف وإتقان في إيتاي البارود — مصر',
+        en: 'Crafted with precision & passion in Itay El Barud, Egypt'
       },
       socials: { linkedin: '', twitter: '', facebook: '', instagram: '', youtube: '', tiktok: '' },
-      email: 'hello@mediaglowegypt.com',
-      phone: '+20 100 000 0000'
+      email: 'info@mediaglowagency.com',
+      phone: '+20 10 2345 6789'
     },
     branding: {
       logo_url: 'assets/media-glow-logo.png',
-      phone: '+20 100 000 0000',
-      whatsapp: '201000000000',
-      email: 'hello@mediaglow.agency',
+      phone: '+20 10 2345 6789',
+      whatsapp: '201023456789',
+      email: 'info@mediaglowagency.com',
       primary_color: '#2DD4BF',
       secondary_color: '#389B93',
-      instagram: 'https://instagram.com',
-      linkedin: 'https://linkedin.com',
-      twitter: 'https://twitter.com',
-      facebook: 'https://facebook.com',
+      instagram: 'https://instagram.com/mediaglowagency',
+      linkedin: 'https://linkedin.com/company/mediaglowagency',
+      twitter: 'https://twitter.com/mediaglowagency',
+      facebook: 'https://facebook.com/mediaglowagency',
       youtube: 'https://youtube.com',
-      tiktok: 'https://tiktok.com',
-      seo_title: { ar: 'ميديا جلو | استوديو إنتاج سينمائي وإعلامي', en: 'Media Glow | Full-Service Film & Media Production' },
-      seo_desc: { ar: 'استوديو إنتاج سينمائي ورقمي متكامل يقود الحملات الكبرى والأفلام الإعلانية.', en: 'Award-winning film and digital production studio operating across the Middle East.' }
+      tiktok: 'https://tiktok.com/@mediaglowagency',
+      seo_title: { ar: 'ميديا جلو | وكالة تسويق رقمي ودعاية وإعلان في إيتاي البارود والبحيرة', en: 'Media Glow | Marketing & Advertising Agency in Itay El Barud' },
+      seo_desc: { ar: 'وكالة تسويق رقمي متكاملة في إيتاي البارود ومحافظة البحيرة. إعلانات ممولة، إدارة سوشيال ميديا، تصوير منتجات، وتطوير متاجر.', en: 'Full-service marketing & advertising agency in Itay El Barud, Beheira, Egypt.' }
     },
     partners: {
       title: { ar: 'شركاء النجاح والعلامات الرائدة', en: 'Trusted by Visionary Brands' },
       items: [
-        { name: 'Qirmiz Luxury Roastery', logo: '/assets/media-glow-icon.png', category: 'F&B Luxury' },
-        { name: 'Al Noor International Clinics', logo: '/assets/media-glow-icon.png', category: 'Healthcare' },
-        { name: 'Takamol Enterprise Platform', logo: '/assets/media-glow-icon.png', category: 'Technology' },
-        { name: 'Aura Cinema & Media', logo: '/assets/media-glow-icon.png', category: 'Media' },
-        { name: 'Vortex Digital Solutions', logo: '/assets/media-glow-icon.png', category: 'Digital' },
-        { name: 'Horizon Hospitality Group', logo: '/assets/media-glow-icon.png', category: 'Hospitality' }
+        { name: 'مطاعم قِرمز', logo: '/assets/media-glow-icon.png', category: 'F&B Luxury' },
+        { name: 'مجمع عيادات النور التخصصية', logo: '/assets/media-glow-icon.png', category: 'Healthcare' },
+        { name: 'براند كازا للأثاث والديكور', logo: '/assets/media-glow-icon.png', category: 'E-Commerce' },
+        { name: 'شركة الدلتا للتوريدات الصناعية', logo: '/assets/media-glow-icon.png', category: 'Industrial' },
+        { name: 'رويال فاشون للأزياء', logo: '/assets/media-glow-icon.png', category: 'Fashion' },
+        { name: 'تطبيق وصّلها للخدمات اللوجستية', logo: '/assets/media-glow-icon.png', category: 'Logistics' }
       ]
     },
     team: {
-      title: { ar: 'فريق الإخراج والقيادة الإبداعية', en: 'Creative Leadership Team' },
+      title: { ar: 'فريق القيادة والخبراء', en: 'Leadership & Marketing Team' },
       items: [
-        { name_ar: 'م. أحمد الشريف', name_en: 'Ahmed El-Sherif', role_ar: 'المخرج الإبداعي ومؤسس الاستوديو', role_en: 'Creative Director & Founder', image: '/assets/media-glow-icon.png' },
-        { name_ar: 'د. ليلى فهمي', name_en: 'Dr. Layla Fahmy', role_ar: 'مديرة استراتيجيات النمو والتسويق', role_en: 'Head of Growth Strategy', image: '/assets/media-glow-icon.png' },
-        { name_ar: 'كريم ممدوح', name_en: 'Karim Mamdouh', role_ar: 'مدير التصوير والإنتاج السينمائي', role_en: 'Director of Photography (DoP)', image: '/assets/media-glow-icon.png' }
+        { name_ar: 'م. أحمد الشريف', name_en: 'Ahmed El-Sherif', role_ar: 'المدير الإبداعي ومؤسس الوكالة', role_en: 'Creative Director & Founder', image: '/assets/media-glow-icon.png' },
+        { name_ar: 'د. ليلى فهمي', name_en: 'Dr. Layla Fahmy', role_ar: 'مديرة استراتيجيات النمو والتسويق الرقمي', role_en: 'Head of Growth Strategy', image: '/assets/media-glow-icon.png' },
+        { name_ar: 'كريم ممدوح', name_en: 'Karim Mamdouh', role_ar: 'مدير تصوير المنتجات والإنتاج المرئي', role_en: 'Head of Commercial Photography', image: '/assets/media-glow-icon.png' }
       ]
     },
     newsletter: {

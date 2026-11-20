@@ -315,6 +315,12 @@ class Task extends Model
 
     public function getSubtasksCountAttribute()
     {
+        if (array_key_exists('subtasks_count', $this->attributes)) {
+            return (int) $this->attributes['subtasks_count'];
+        }
+        if ($this->relationLoaded('subtasks')) {
+            return $this->subtasks->count();
+        }
         return $this->subtasks()->count();
     }
 

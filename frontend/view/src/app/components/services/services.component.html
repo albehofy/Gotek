@@ -1,111 +1,236 @@
-<!-- ════════════════════════════════════════════
-     SERVICES — ULTRA-LUXURY EDITORIAL SUITE
-     ════════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════════════════════════════
+     SERVICES — MARKETING & ADVERTISING SERVICES
+     Media Glow Marketing Agency
+     ══════════════════════════════════════════════════════════════════ -->
 
-<section class="services-hero">
-  <div class="wrap">
-    <div class="badge-award">
-      <i class="fa-solid fa-wand-magic-sparkles icon-twinkle"></i>
-      <span>{{ getHeroTag() }}</span>
+<div class="services-page">
+
+  <!-- Ambient Glow Mesh -->
+  <div class="ambient-glow-mesh"></div>
+
+  <!-- 1. MONUMENTAL HERO SECTION -->
+  <section class="services-hero">
+    <div class="wrap">
+      
+      <div class="hero-eyebrow-badge">
+        <span class="live-beacon"></span>
+        <span class="eyebrow-text">{{ getHeroTag() }}</span>
+        <span class="hud-spec-pill">{{ getHeroHudPill() }}</span>
+      </div>
+
+      <h1 class="services-headline">
+        <span>{{ getHeroTitle() }}</span>
+      </h1>
+
+      <p class="services-lead">
+        {{ getHeroDesc() }}
+      </p>
+
+      <!-- Key Capabilities Metric Strip -->
+      <div class="services-metrics-strip">
+        <ng-container *ngFor="let m of getServicesMetrics(); let last = last">
+          <div class="metric-cell">
+            <span class="metric-num num">{{ m.num }}</span>
+            <span class="metric-label">{{ m.label }}</span>
+          </div>
+          <div class="metric-divider" *ngIf="!last"></div>
+        </ng-container>
+      </div>
+
     </div>
+  </section>
 
-    <h1>
-      <span>{{ getHeroTitle() }}</span>
-    </h1>
+  <!-- 2. CATEGORY FILTER TABS -->
+  <section class="services-filter-section">
+    <div class="wrap">
+      <div class="filter-deck-card">
+        <div class="filter-pills-row">
+          <button 
+            type="button" 
+            class="filter-pill-btn" 
+            [class.active]="selectedFilter === 'all'"
+            (click)="setFilter('all')"
+          >
+            <i class="fa-solid fa-layer-group"></i>
+            <span>{{ translationService.currentLang() === 'ar' ? 'كافة الخدمات التسويقية' : 'All Services' }}</span>
+          </button>
 
-    <p class="lead">
-      {{ getHeroDesc() }}
-    </p>
-  </div>
-</section>
+          <button 
+            type="button" 
+            class="filter-pill-btn" 
+            [class.active]="selectedFilter === 'ads'"
+            (click)="setFilter('ads')"
+          >
+            <i class="fa-solid fa-bullhorn"></i>
+            <span>{{ translationService.currentLang() === 'ar' ? 'الإعلانات والسوشيال ميديا' : 'Ads & Social Media' }}</span>
+          </button>
 
-<!-- Detailed Services List -->
-<section class="section section-soft">
-  <div class="wrap">
-    <div class="services-list-detailed">
-      <div class="service-block card-interactive" *ngFor="let s of (services.length ? services : defaultServices); let i = index">
-        <div class="sb-header">
-          <div class="sb-num num">0{{ i + 1 }}</div>
-          <div class="sb-icon icon-badge">
-            <img *ngIf="isImageUrl(s.icon)" [src]="s.icon" class="service-custom-icon-img" [alt]="s.title" onerror="this.src='/assets/media-glow-icon.png'" />
-            <i *ngIf="!isImageUrl(s.icon)" [class]="getServiceIcon(s.icon, i)"></i>
+          <button 
+            type="button" 
+            class="filter-pill-btn" 
+            [class.active]="selectedFilter === 'branding'"
+            (click)="setFilter('branding')"
+          >
+            <i class="fa-solid fa-palette"></i>
+            <span>{{ translationService.currentLang() === 'ar' ? 'الهوية البصرية والتصميم' : 'Brand & Design' }}</span>
+          </button>
+
+          <button 
+            type="button" 
+            class="filter-pill-btn" 
+            [class.active]="selectedFilter === 'production'"
+            (click)="setFilter('production')"
+          >
+            <i class="fa-solid fa-camera"></i>
+            <span>{{ translationService.currentLang() === 'ar' ? 'التصوير والفيديو والموشن' : 'Photo, Video & Motion' }}</span>
+          </button>
+
+          <button 
+            type="button" 
+            class="filter-pill-btn" 
+            [class.active]="selectedFilter === 'web'"
+            (click)="setFilter('web')"
+          >
+            <i class="fa-solid fa-laptop-code"></i>
+            <span>{{ translationService.currentLang() === 'ar' ? 'المتاجر والمواقع' : 'Web & E-Commerce' }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DETAILED CAPABILITY BLOCKS -->
+  <section class="section services-listing-section">
+    <div class="wrap">
+      
+      <div class="services-stack">
+        <div 
+          *ngFor="let s of filteredServices; let i = index" 
+          class="service-luxury-card card-interactive"
+        >
+          <!-- Top Status Strip -->
+          <div class="service-top-status">
+            <div class="service-index-group">
+              <span class="service-num-idx num">#0{{ i + 1 }}</span>
+              <span class="service-badge-pill" *ngIf="s.badge">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>{{ s.badge }}</span>
+              </span>
+            </div>
+
+            <a [href]="getWhatsAppUrl(getServiceTitle(s))" target="_blank" rel="noopener noreferrer" class="service-direct-wa">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>{{ translationService.currentLang() === 'ar' ? 'استشارة فورية' : 'Direct Inquiry' }}</span>
+            </a>
           </div>
-          <div class="sb-title">
-            <h3>{{ getServiceTitle(s) }}</h3>
-            <p>{{ getServiceDesc(s) }}</p>
+
+          <!-- Main Info Row -->
+          <div class="service-main-row">
+            <div class="service-icon-col">
+              <div class="service-monogram-badge">
+                <img *ngIf="isImageUrl(s.icon)" [src]="s.icon" class="service-custom-img" [alt]="getServiceTitle(s)" />
+                <i *ngIf="!isImageUrl(s.icon)" [class]="getServiceIcon(s.icon, i)"></i>
+              </div>
+            </div>
+
+            <div class="service-dossier-col">
+              <h3 class="service-title">
+                <a [routerLink]="['/services', getServiceSlug(s, i)]">{{ getServiceTitle(s) }}</a>
+              </h3>
+              <p class="service-lead-text">{{ getServiceDesc(s) }}</p>
+
+              <!-- Capability Features Grid -->
+              <div class="service-features-grid" *ngIf="getServiceFeatures(s).length">
+                <div class="feature-cell" *ngFor="let f of getServiceFeatures(s)">
+                  <i class="fa-solid fa-circle-check feature-check-icon"></i>
+                  <span>{{ f }}</span>
+                </div>
+              </div>
+
+              <!-- Deliverables Checklist -->
+              <div class="service-deliverables-strip" *ngIf="getServiceDeliverables(s).length">
+                <span class="deliv-label">
+                  <i class="fa-solid fa-box-open"></i>
+                  <span>{{ translationService.currentLang() === 'ar' ? 'المخرجات المسلمة:' : 'Deliverables:' }}</span>
+                </span>
+                <div class="deliv-items-flow">
+                  <span class="deliv-chip" *ngFor="let d of getServiceDeliverables(s)">
+                    {{ d }}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Actions Row -->
+              <div class="service-actions-row">
+                <a [routerLink]="['/services', getServiceSlug(s, i)]" class="btn btn-solid">
+                  <span>{{ translationService.currentLang() === 'ar' ? 'استعراض مواصفات التخصص' : 'Explore Capability Dossier' }}</span>
+                  <i class="fa-solid fa-arrow-left arrow-dir"></i>
+                </a>
+
+                <a [href]="getWhatsAppUrl(getServiceTitle(s))" target="_blank" rel="noopener noreferrer" class="btn btn-line wa-inquiry-btn">
+                  <i class="fa-brands fa-whatsapp"></i>
+                  <span>{{ translationService.currentLang() === 'ar' ? 'طلب ميزانية تقديرية' : 'Request Scope & Budget' }}</span>
+                </a>
+              </div>
+
+            </div>
           </div>
         </div>
+      </div>
 
-        <div class="sb-features" *ngIf="getServiceFeatures(s).length">
-          <div class="feature-item" *ngFor="let f of getServiceFeatures(s)">
-            <i class="fa-solid fa-circle-check feature-check-icon icon-pulse"></i>
-            <span>{{ f }}</span>
-          </div>
+    </div>
+  </section>
+
+  <!-- 4. PRODUCTION PROCESS METHODOLOGY (4 STEPS) -->
+  <section class="section methodology-section">
+    <div class="wrap">
+      <div class="head-block">
+        <div class="eyebrow">
+          <span class="dash"></span>
+          <span>{{ getMethodologyHeader().eyebrow }}</span>
         </div>
+        <h2>{{ getMethodologyHeader().title }}</h2>
+        <p class="sub">{{ getMethodologyHeader().sub }}</p>
+      </div>
 
-        <div class="sb-cta">
-          <a [routerLink]="['/services', getServiceSlug(s, i)]" class="btn btn-line">
-            <span>{{ translationService.currentLang() === 'ar' ? 'تفاصيل الخدمة' : 'Service Details' }}</span>
+      <div class="methodology-track">
+        <div class="method-card card-interactive" *ngFor="let p of processSteps">
+          <div class="method-top">
+            <span class="method-num num">{{ p.num }}</span>
+            <div class="method-icon-wrap">
+              <i [class]="p.icon"></i>
+            </div>
+          </div>
+          <h3>{{ getProcessTitle(p) }}</h3>
+          <p>{{ getProcessDesc(p) }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MASTERPIECE FINALE CTA -->
+  <section class="cta" id="contact">
+    <div class="wrap">
+      <div class="cta-inner-card card-interactive">
+        <div class="cta-ambient-glow"></div>
+        <div class="eyebrow" style="justify-content:center;">
+          <span class="dash"></span> 
+          <span>{{ translationService.translate('cta.eyebrow') }}</span>
+        </div>
+        <h2>{{ translationService.translate('cta.title') }}</h2>
+        <p class="sub">{{ translationService.translate('cta.sub') }}</p>
+        <div class="cta-actions">
+          <a routerLink="/contact" class="btn btn-solid cta-main-btn">
+            <span>{{ translationService.translate('cta.btn') }}</span>
             <i class="fa-solid fa-arrow-left arrow-dir"></i>
           </a>
-          <a [href]="getWhatsAppUrl(getServiceTitle(s))" target="_blank" rel="noopener noreferrer" class="btn btn-solid">
+          <a [href]="getWhatsAppUrl()" target="_blank" rel="noopener noreferrer" class="btn btn-line cta-wa-btn">
             <i class="fa-brands fa-whatsapp"></i>
-            <span>{{ translationService.currentLang() === 'ar' ? 'طلب استشارة سريعة' : 'Instant Consultation' }}</span>
+            <span>{{ translationService.currentLang() === 'ar' ? 'استشارة مجانية مع مستشار التسويق' : 'Free Strategy Consultation' }}</span>
           </a>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Production Process Methodology -->
-<section class="section">
-  <div class="wrap">
-    <div class="head-block">
-      <div class="eyebrow">
-        <span class="dash"></span>
-        <span>{{ translationService.currentLang() === 'ar' ? 'منهجية العمل والإنتاج' : 'PRODUCTION METHODOLOGY' }}</span>
-      </div>
-      <h2>{{ translationService.currentLang() === 'ar' ? 'كيف نحوّل الرؤية إلى إنتاج استثنائي' : 'From Conceptual Spark To High Impact' }}</h2>
-      <p class="sub">{{ translationService.currentLang() === 'ar' ? 'مسار منظم ومعايير عالمية تضمن أعلى مقاييس الجودة والإبهار البصري في كل مرحلة.' : 'A rigorous, repeatable creative process engineered for world-class caliber.' }}</p>
-    </div>
-
-    <div class="process-grid">
-      <div class="process-card card-interactive" *ngFor="let p of processSteps">
-        <div class="proc-top">
-          <span class="proc-num num">{{ p.num }}</span>
-          <div class="proc-icon-badge icon-badge">
-            <i [class]="p.icon"></i>
-          </div>
-        </div>
-        <h3>{{ getProcessTitle(p) }}</h3>
-        <p>{{ getProcessDesc(p) }}</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Masterpiece CTA -->
-<section class="cta" id="contact">
-  <div class="wrap">
-    <div class="cta-inner-card">
-      <div class="cta-ambient-glow"></div>
-      <div class="eyebrow" style="justify-content:center;">
-        <span class="dash"></span> 
-        <span>{{ translationService.translate('cta.eyebrow') }}</span>
-      </div>
-      <h2>{{ translationService.translate('cta.title') }}</h2>
-      <p class="sub">{{ translationService.translate('cta.sub') }}</p>
-      <div class="cta-actions">
-        <a routerLink="/contact" class="btn btn-solid cta-main-btn">
-          <span>{{ translationService.translate('cta.btn') }}</span>
-          <i class="fa-solid fa-arrow-left arrow-dir"></i>
-        </a>
-        <a [href]="getWhatsAppUrl()" target="_blank" rel="noopener noreferrer" class="btn btn-line cta-wa-btn">
-          <i class="fa-brands fa-whatsapp"></i>
-          <span>{{ translationService.currentLang() === 'ar' ? 'تحدث مباشرة عبر واتساب' : 'Chat via WhatsApp' }}</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
+</div>

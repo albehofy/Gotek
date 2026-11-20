@@ -604,7 +604,7 @@ import { ConfirmService } from '../../services/confirm.service';
 
           <div class="history-timeline-box" *ngIf="!loadingHistory && dealHistory && dealHistory.length > 0">
             <div class="history-timeline-item" *ngFor="let item of dealHistory">
-              <div class="history-item-marker" [style.background-color]="item.color || '#6366f1'">
+              <div class="history-item-marker" [style.background-color]="item.color || '#2caaa0'">
                 <i class="fa-solid" [ngClass]="item.icon || 'fa-clock-rotate-left'"></i>
               </div>
               <div class="history-item-content">
@@ -658,14 +658,14 @@ import { ConfirmService } from '../../services/confirm.service';
     .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
     .crm-table { width: 100%; min-width: 1050px; border-collapse: separate; border-spacing: 0; text-align: right; direction: rtl; }
-    .crm-table th { text-align: right; padding: 16px 20px; border-bottom: 1px solid rgba(99, 102, 241, 0.18); color: var(--violet-light); font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; background: rgba(99, 102, 241, 0.05); white-space: nowrap; }
+    .crm-table th { text-align: right; padding: 16px 20px; border-bottom: 1px solid rgba(44, 170, 160, 0.18); color: var(--violet-light); font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; background: rgba(44, 170, 160, 0.05); white-space: nowrap; }
     .crm-table td { padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 0.88rem; color: var(--text); vertical-align: middle; white-space: nowrap; }
     .crm-table tr:last-child td { border-bottom: none; }
     .crm-table tr:hover td { background: rgba(255,255,255,0.015); }
     
     .actions-group { display: flex; align-items: center; gap: 6px; }
     .action-icon-btn { width: 34px; height: 34px; border-radius: 8px; border: 1px solid transparent; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; font-size: 0.88rem; }
-    .btn-violet { background: rgba(99, 102, 241, 0.12); color: var(--violet-light); border-color: rgba(99, 102, 241, 0.25); }
+    .btn-violet { background: rgba(44, 170, 160, 0.12); color: var(--violet-light); border-color: rgba(44, 170, 160, 0.25); }
     .btn-violet:hover { background: var(--violet); color: #ffffff; }
     .btn-emerald { background: rgba(16, 185, 129, 0.12); color: #34d399; border-color: rgba(16, 185, 129, 0.25); }
     .btn-emerald:hover { background: #10b981; color: #ffffff; }
@@ -684,7 +684,7 @@ import { ConfirmService } from '../../services/confirm.service';
 
     /* History Timeline */
     .history-timeline-box { display: flex; flex-direction: column; gap: 14px; position: relative; padding-right: 18px; max-height: 480px; overflow-y: auto; }
-    .history-timeline-box::before { content: ''; position: absolute; top: 12px; bottom: 12px; right: 17px; width: 2px; background: rgba(99, 102, 241, 0.18); }
+    .history-timeline-box::before { content: ''; position: absolute; top: 12px; bottom: 12px; right: 17px; width: 2px; background: rgba(44, 170, 160, 0.18); }
     .history-timeline-item { display: flex; gap: 14px; position: relative; align-items: flex-start; }
     .history-item-marker { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #ffffff; font-size: 0.88rem; z-index: 2; flex-shrink: 0; box-shadow: 0 0 10px rgba(0,0,0,0.25); }
     .history-item-content { flex: 1; background: rgba(0, 0, 0, 0.15); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
@@ -709,7 +709,7 @@ import { ConfirmService } from '../../services/confirm.service';
     :host-context(body.light-theme) .history-item-title { color: #0f172a !important; }
     :host-context(body.light-theme) .history-item-desc { color: #334155 !important; }
 
-    .discount-summary-card { background: rgba(99, 102, 241, 0.08); border: 1px dashed rgba(99, 102, 241, 0.3); border-radius: 8px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .discount-summary-card { background: rgba(44, 170, 160, 0.08); border: 1px dashed rgba(44, 170, 160, 0.3); border-radius: 8px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
     .disc-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; }
 
     .task-upload-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
@@ -723,7 +723,7 @@ import { ConfirmService } from '../../services/confirm.service';
     /* Status Pills */
     .status-pill { font-size: 0.74rem; font-weight: 800; padding: 4px 12px; border-radius: 8px; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; white-space: nowrap; }
     .status-pending { background: rgba(245, 158, 11, 0.12); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
-    .status-active { background: rgba(99, 102, 241, 0.12); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.3); }
+    .status-active { background: rgba(44, 170, 160, 0.12); color: #5eead4; border: 1px solid rgba(44, 170, 160, 0.3); }
     .status-completed { background: rgba(16, 185, 129, 0.12); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
     .status-cancelled { background: rgba(244, 63, 94, 0.12); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.3); }
 
@@ -738,11 +738,11 @@ import { ConfirmService } from '../../services/confirm.service';
     /* Task Builder inside Deal Modal */
     .tasks-builder-section { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border); display: flex; flex-direction: column; gap: 12px; }
     .tasks-builder-head { display: flex; justify-content: space-between; align-items: center; }
-    .btn-add-task-row { background: rgba(99, 102, 241, 0.12); color: var(--violet-light); border: 1px solid rgba(99, 102, 241, 0.25); padding: 6px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-family: inherit; }
+    .btn-add-task-row { background: rgba(44, 170, 160, 0.12); color: var(--violet-light); border: 1px solid rgba(44, 170, 160, 0.25); padding: 6px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; font-family: inherit; }
     .btn-add-task-row:hover { background: var(--violet); color: #fff; }
     .tasks-list-rows { display: flex; flex-direction: column; gap: 12px; }
-    .task-input-card { background: rgba(99, 102, 241, 0.04); border: 1px solid rgba(99, 102, 241, 0.2); border-radius: 8px; padding: 14px 16px; transition: all 0.2s ease; }
-    .task-input-card:hover { background: rgba(99, 102, 241, 0.07); border-color: rgba(99, 102, 241, 0.35); }
+    .task-input-card { background: rgba(44, 170, 160, 0.04); border: 1px solid rgba(44, 170, 160, 0.2); border-radius: 8px; padding: 14px 16px; transition: all 0.2s ease; }
+    .task-input-card:hover { background: rgba(44, 170, 160, 0.07); border-color: rgba(44, 170, 160, 0.35); }
     :host-context(body.light-theme) .task-input-card { background: #f8fafc !important; border-color: #cbd5e1 !important; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03) !important; }
     .task-card-inner { display: flex; flex-direction: column; gap: 12px; }
     .task-details-row { display: flex; gap: 12px; align-items: flex-end; }
@@ -753,7 +753,7 @@ import { ConfirmService } from '../../services/confirm.service';
     .btn-remove-task-row:hover { background: #f43f5e; color: #ffffff; border-color: #f43f5e; }
     :host-context(body.light-theme) .btn-remove-task-row { background: #fff1f2 !important; border-color: #fecdd3 !important; color: #e11d48 !important; }
     :host-context(body.light-theme) .btn-remove-task-row:hover { background: #e11d48 !important; color: #ffffff !important; }
-    .tasks-empty-hint { font-size: 0.82rem; color: var(--text-2); background: rgba(99, 102, 241, 0.05); border: 1px dashed rgba(99, 102, 241, 0.2); padding: 12px 16px; border-radius: 8px; display: flex; align-items: center; gap: 8px; }
+    .tasks-empty-hint { font-size: 0.82rem; color: var(--text-2); background: rgba(44, 170, 160, 0.05); border: 1px dashed rgba(44, 170, 160, 0.2); padding: 12px 16px; border-radius: 8px; display: flex; align-items: center; gap: 8px; }
 
     /* Light Theme Overrides */
     :host-context(body.light-theme) .crm-module-container { background: #f8fafc !important; }
@@ -762,15 +762,15 @@ import { ConfirmService } from '../../services/confirm.service';
     :host-context(body.light-theme) .crm-table td { border-bottom-color: #f1f5f9 !important; color: #0f172a !important; }
     :host-context(body.light-theme) .crm-table tr:hover td { background: #f8fafc !important; }
     :host-context(body.light-theme) .deal-title-clickable { color: #0f172a !important; }
-    :host-context(body.light-theme) .deal-title-clickable:hover { color: #4f46e5 !important; }
+    :host-context(body.light-theme) .deal-title-clickable:hover { color: #1a756e !important; }
     :host-context(body.light-theme) .status-pending { background: #fffbeb !important; color: #b45309 !important; border-color: #fde68a !important; }
-    :host-context(body.light-theme) .status-active { background: #eef2ff !important; color: #4338ca !important; border-color: #c7d2fe !important; }
+    :host-context(body.light-theme) .status-active { background: #f0fdfa !important; color: #15655e !important; border-color: #99f6e4 !important; }
     :host-context(body.light-theme) .status-completed { background: #ecfdf5 !important; color: #047857 !important; border-color: #a7f3d0 !important; }
     :host-context(body.light-theme) .status-cancelled { background: #fff1f2 !important; color: #be123c !important; border-color: #fecdd3 !important; }
     :host-context(body.light-theme) .form-group input,
     :host-context(body.light-theme) .form-group textarea { background: #ffffff !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
     :host-context(body.light-theme) .tasks-empty-hint { color: #475569 !important; background: #f8fafc !important; }
-    :host-context(body.light-theme) .btn-add-task-row { background: rgba(99, 102, 241, 0.08) !important; color: #4338ca !important; }
+    :host-context(body.light-theme) .btn-add-task-row { background: rgba(44, 170, 160, 0.08) !important; color: #15655e !important; }
   `]
 })
 export class DealsManagementComponent implements OnInit {

@@ -183,6 +183,28 @@ export class TranslationService {
         });
       }
 
+      // Map Selected Works Header overrides
+      if (content.home?.work_header) {
+        const wh = content.home.work_header;
+        ['eyebrow', 'title', 'viewall'].forEach(k => {
+          if (wh[k]) {
+            if (wh[k].ar) this.setDynamicOverride('ar', `work.${k}`, wh[k].ar);
+            if (wh[k].en) this.setDynamicOverride('en', `work.${k}`, wh[k].en);
+          }
+        });
+      }
+
+      // Map Testimonials Header overrides
+      if (content.home?.testimonials_header) {
+        const th = content.home.testimonials_header;
+        ['eyebrow', 'title'].forEach(k => {
+          if (th[k]) {
+            if (th[k].ar) this.setDynamicOverride('ar', `testi.${k}`, th[k].ar);
+            if (th[k].en) this.setDynamicOverride('en', `testi.${k}`, th[k].en);
+          }
+        });
+      }
+
       // Map Services Page overrides
       if (content.services?.hero) {
         const s = content.services.hero;

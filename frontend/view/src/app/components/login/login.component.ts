@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ApiService } from '../../services/api.service';
-
+import { TranslationService } from '../../services/translation.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 
 @Component({
@@ -17,6 +17,7 @@ export class LoginComponent implements OnInit {
   fb = inject(FormBuilder);
   router = inject(Router);
   apiService = inject(ApiService);
+  translationService = inject(TranslationService);
 
   loginForm!: FormGroup;
   loading = false;

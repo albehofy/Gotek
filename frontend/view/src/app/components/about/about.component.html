@@ -1,120 +1,207 @@
-<!-- ════════════════════════════════════════════
-     ABOUT — MINIMALIST EDITORIAL STORY
-     ════════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════════════════════════════
+     ABOUT — MINIMALIST EDITORIAL MANIFESTO & STUDIO STORY
+     Media Glow Marketing Agency — Itay El Barud, Beheira
+     ══════════════════════════════════════════════════════════════════ -->
 
-<section class="about-hero">
-  <div class="wrap">
-    <div class="badge-award">
-      <i class="fa-solid fa-award icon-twinkle"></i>
-      <span>{{ getHeroEyebrow() }}</span>
-    </div>
+<div class="about-page">
 
-    <h1>
-      <span>{{ getHeroTitle1() }}</span>
-      <span class="accent"> {{ getHeroTitle2() }}</span>
-    </h1>
+  <!-- Ambient Glow Mesh -->
+  <div class="ambient-glow-mesh"></div>
 
-    <p class="lead">
-      {{ getHeroSub() }}
-    </p>
-  </div>
-</section>
-
-<!-- Values / Pillars -->
-<section class="section section-soft">
-  <div class="wrap">
-    <div class="head-block">
-      <div class="eyebrow">
-        <span class="dash"></span>
-        <span>{{ translationService.currentLang() === 'ar' ? 'مبادئنا' : 'Our Values' }}</span>
+  <!-- 1. HERO SECTION -->
+  <section class="about-hero">
+    <div class="wrap">
+      
+      <div class="hero-eyebrow-badge">
+        <span class="live-beacon"></span>
+        <span class="eyebrow-text">{{ getHeroEyebrow() }}</span>
+        <span class="hud-spec-pill">{{ getHeroHudPill() }}</span>
       </div>
-      <h2>{{ translationService.currentLang() === 'ar' ? 'كيف نفكر ونعمل' : 'How We Think & Operate' }}</h2>
-    </div>
 
-    <div class="pillars-grid">
-      <div class="pillar-card card-interactive" *ngFor="let p of getPrinciples(); let i = index">
-        <div class="pillar-top">
-          <div class="pillar-num num">{{ p.num }}</div>
-          <div class="pillar-icon-badge icon-badge">
-            <i [class]="getPrincipleIcon(p, i)"></i>
+      <h1 class="about-headline">
+        <span>{{ getHeroTitle1() }}</span>
+        <span class="accent"> {{ getHeroTitle2() }}</span>
+      </h1>
+
+      <p class="about-lead">
+        {{ getHeroSub() }}
+      </p>
+
+      <!-- Key Heritage Metrics Strip -->
+      <div class="about-metrics-strip">
+        <ng-container *ngFor="let m of getAboutMetrics(); let last = last">
+          <div class="metric-cell">
+            <span class="metric-num num">{{ m.num }}</span>
+            <span class="metric-label">{{ m.label }}</span>
+          </div>
+          <div class="metric-divider" *ngIf="!last"></div>
+        </ng-container>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 2. STUDIO MANIFESTO (SPLIT CINEMATIC DOSSIER) -->
+  <section class="manifesto-section">
+    <div class="wrap">
+      <div class="manifesto-card card-interactive">
+        <div class="manifesto-grid">
+          
+          <!-- Cinema Media Frame -->
+          <div class="manifesto-media-col">
+            <div class="manifesto-img-box">
+              <img 
+                [src]="getManifesto().image" 
+                alt="Media Glow Marketing Agency Team" 
+                class="manifesto-img"
+              />
+              <div class="manifesto-vignette"></div>
+
+              <div class="manifesto-hud-bar">
+                <span class="rec-dot-pulse"></span>
+                <span>{{ getManifesto().hud_label }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editorial Philosophy -->
+          <div class="manifesto-text-col">
+            <div class="eyebrow">
+              <span class="dash"></span>
+              <span>{{ getManifesto().eyebrow }}</span>
+            </div>
+            
+            <h2 class="manifesto-title">
+              {{ getManifesto().title }}
+            </h2>
+
+            <p class="manifesto-p">
+              {{ getManifesto().desc }}
+            </p>
+
+            <div class="manifesto-specs-row">
+              <div class="spec-chip" *ngFor="let c of getManifesto().chips">
+                <i [class]="c.icon"></i>
+                <span>{{ c.label }}</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CORE PRINCIPLES / PILLARS -->
+  <section class="section section-soft">
+    <div class="wrap">
+      <div class="head-block">
+        <div class="eyebrow">
+          <span class="dash"></span>
+          <span>{{ getPrinciplesHeader().eyebrow }}</span>
+        </div>
+        <h2>{{ getPrinciplesHeader().title }}</h2>
+        <p class="sub">{{ getPrinciplesHeader().sub }}</p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card card-interactive" *ngFor="let p of getPrinciples(); let i = index">
+          <div class="pillar-top">
+            <div class="pillar-num num">{{ p.num || ('0' + (i + 1)) }}</div>
+            <div class="pillar-icon-badge">
+              <i [class]="getPrincipleIcon(p, i)"></i>
+            </div>
+          </div>
+          <h3>{{ getPrincipleTitle(p) }}</h3>
+          <p>{{ getPrincipleDesc(p) }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TIMELINE / MILESTONES -->
+  <section class="section timeline-section">
+    <div class="wrap">
+      <div class="head-block">
+        <div class="eyebrow">
+          <span class="dash"></span>
+          <span>{{ getTimelineHeader().eyebrow }}</span>
+        </div>
+        <h2>{{ getTimelineHeader().title }}</h2>
+      </div>
+
+      <div class="timeline-container">
+        <div class="timeline-row card-interactive" *ngFor="let t of timeline; let i = index">
+          <div class="t-year-col">
+            <span class="t-year-pill num">{{ t.year }}</span>
+            <div class="t-icon-badge">
+              <i [class]="getTimelineIcon(t, i)"></i>
+            </div>
+          </div>
+          <div class="t-content-col">
+            <h3>{{ getTimelineTitle(t) }}</h3>
+            <p>{{ getTimelineDesc(t) }}</p>
           </div>
         </div>
-        <h3>{{ getPrincipleTitle(p) }}</h3>
-        <p>{{ getPrincipleDesc(p) }}</p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Timeline / Milestones -->
-<section class="section">
-  <div class="wrap">
-    <div class="head-block">
-      <div class="eyebrow">
-        <span class="dash"></span>
-        <span>{{ translationService.currentLang() === 'ar' ? 'محطاتنا' : 'Our Journey' }}</span>
+  <!-- 5. CREATIVE LEADERSHIP TEAM -->
+  <section class="section section-soft team-section">
+    <div class="wrap">
+      <div class="head-block">
+        <div class="eyebrow">
+          <span class="dash"></span>
+          <span>{{ getTeamHeader().eyebrow }}</span>
+        </div>
+        <h2>{{ getTeamHeader().title }}</h2>
+        <p class="sub">{{ getTeamHeader().sub }}</p>
       </div>
-      <h2>{{ translationService.currentLang() === 'ar' ? 'رحلة نمو مستمرة' : 'Milestones in Our Growth' }}</h2>
-    </div>
 
-    <div class="timeline-list">
-      <div class="timeline-row card-interactive" *ngFor="let t of timeline; let i = index">
-        <div class="t-year-col">
-          <div class="t-icon-badge icon-badge">
-            <i [class]="getTimelineIcon(t, i)"></i>
+      <div class="team-grid">
+        <div class="team-card card-interactive" *ngFor="let m of getTeamMembers()">
+          <div class="team-avatar-frame">
+            <img [src]="m.image" [alt]="getTeamMemberName(m)" class="team-portrait" />
+            <div class="team-vignette"></div>
+            <div class="team-verified-seal">
+              <i class="fa-solid fa-crown"></i>
+            </div>
           </div>
-          <span class="t-year num">{{ t.year }}</span>
-        </div>
-        <div class="t-content">
-          <h3>{{ getTimelineTitle(t) }}</h3>
-          <p>{{ getTimelineDesc(t) }}</p>
+          <div class="team-card-info">
+            <h3 class="team-name">{{ getTeamMemberName(m) }}</h3>
+            <span class="team-role-tag">{{ getTeamMemberRole(m) }}</span>
+            <p class="team-spec-text" *ngIf="m.spec_ar || m.spec_en">
+              {{ translationService.currentLang() === 'ar' ? (m.spec_ar || '') : (m.spec_en || '') }}
+            </p>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Creative Leadership Team -->
-<section class="section section-soft">
-  <div class="wrap">
-    <div class="head-block">
-      <div class="eyebrow">
-        <span class="dash"></span>
-        <span>{{ translationService.currentLang() === 'ar' ? 'فريق العمل' : 'Our Leaders' }}</span>
-      </div>
-      <h2>{{ translationService.currentLang() === 'ar' ? 'عقول إبداعية تقود التحول' : 'Creative Minds Behind The Vision' }}</h2>
-      <p class="sub">{{ translationService.currentLang() === 'ar' ? 'نخبة من صناع السينما والمخرجين واستراتيجيي النمو المتفرغين لصناعة الفارق لعلامتك.' : 'Visionary directors, cinematographers, and marketing strategists dedicated to scaling your brand.' }}</p>
-    </div>
-
-    <div class="team-grid">
-      <div class="team-card card-interactive" *ngFor="let m of getTeamMembers()">
-        <div class="team-avatar-wrap">
-          <img [src]="m.image || '/assets/media-glow-icon.png'" [alt]="getTeamMemberName(m)" class="team-img" onerror="this.src='/assets/media-glow-icon.png'" />
-          <div class="team-badge-icon"><i class="fa-solid fa-crown"></i></div>
+  <!-- 6. MASTERPIECE FINALE CTA -->
+  <section class="cta" id="contact">
+    <div class="wrap">
+      <div class="cta-inner-card card-interactive">
+        <div class="cta-ambient-glow"></div>
+        <div class="eyebrow" style="justify-content:center;">
+          <span class="dash"></span> 
+          <span>{{ translationService.translate('cta.eyebrow') }}</span>
         </div>
-        <div class="team-info">
-          <h3>{{ getTeamMemberName(m) }}</h3>
-          <span class="team-role">{{ getTeamMemberRole(m) }}</span>
+        <h2>{{ translationService.translate('cta.title') }}</h2>
+        <p class="sub">{{ translationService.translate('cta.sub') }}</p>
+        <div class="cta-actions">
+          <a routerLink="/contact" class="btn btn-solid cta-main-btn">
+            <span>{{ translationService.translate('cta.btn') }}</span>
+            <i class="fa-solid fa-arrow-left arrow-dir"></i>
+          </a>
+          <a routerLink="/portfolio" class="btn btn-line">
+            <span>{{ translationService.currentLang() === 'ar' ? 'استعراض سابقة الأعمال' : 'View Works Archive' }}</span>
+          </a>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- CTA -->
-<section class="cta" id="contact">
-  <div class="wrap">
-    <div class="cta-inner-card">
-      <div class="cta-ambient-glow"></div>
-      <div class="eyebrow" style="justify-content:center;"><span class="dash"></span> <span>{{ translationService.translate('cta.eyebrow') }}</span></div>
-      <h2>{{ translationService.translate('cta.title') }}</h2>
-      <p class="sub">{{ translationService.translate('cta.sub') }}</p>
-      <div class="cta-actions">
-        <a routerLink="/contact" class="btn btn-solid cta-main-btn">
-          <span>{{ translationService.translate('cta.btn') }}</span>
-          <i class="fa-solid fa-arrow-left arrow-dir"></i>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
+</div>

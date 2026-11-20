@@ -7,15 +7,25 @@
 <!-- App Footer -->
 <app-footer *ngIf="showHeaderFooter"></app-footer>
 
-<!-- Floating WhatsApp Action Button -->
-<a 
-  *ngIf="showHeaderFooter" 
-  [href]="getWhatsAppUrl()" 
-  target="_blank" 
-  rel="noopener noreferrer" 
-  class="whatsapp-fab"
-  [title]="translationService.currentLang() === 'ar' ? 'تحدث معنا على واتساب' : 'Chat on WhatsApp'"
->
-  <i class="fa-brands fa-whatsapp"></i>
-  <span>{{ translationService.currentLang() === 'ar' ? 'تحدث معنا' : 'WhatsApp Us' }}</span>
-</a>
+<!-- Floating Action Buttons (WhatsApp + Direct Call) -->
+<div class="floating-actions-stack" *ngIf="showHeaderFooter">
+  <a 
+    [href]="getWhatsAppUrl()" 
+    target="_blank" 
+    rel="noopener noreferrer" 
+    class="whatsapp-fab"
+    [title]="translationService.currentLang() === 'ar' ? 'تحدث معنا على واتساب' : 'Chat on WhatsApp'"
+  >
+    <i class="fa-brands fa-whatsapp"></i>
+    <span>{{ getWhatsAppFabLabel() }}</span>
+  </a>
+
+  <a 
+    [href]="getCallUrl()" 
+    class="call-fab"
+    [title]="translationService.currentLang() === 'ar' ? 'اتصل بنا مباشرة' : 'Call Us Directly'"
+  >
+    <i class="fa-solid fa-phone"></i>
+    <span>{{ getCallFabLabel() }}</span>
+  </a>
+</div>

@@ -19,35 +19,35 @@ export class AboutComponent implements OnInit {
 
   timeline: any[] = [
     {
-      year: '2018',
-      title: { ar: 'البداية في القاهرة', en: 'Foundation in Cairo' },
+      year: '2021',
+      title: { ar: 'الانطلاق في إيتاي البارود', en: 'Foundation in Itay El Barud' },
       desc: {
-        ar: 'انطلقت ميديا جلو كفريق إنتاج وتسويق رقمي يركز على النتائج الحقيقية والتميز البصري.',
-        en: 'Media Glow was founded as a passionate creative production and marketing team.'
-      }
-    },
-    {
-      year: '2020',
-      title: { ar: 'التوسع التقني والإنتاجي', en: 'Production & Tech Scale' },
-      desc: {
-        ar: 'إطلاق قسم الإنتاج السينمائي وهندسة وتطوير المنصات الرقمية المتكاملة.',
-        en: 'Expanded into cinema-grade production sets, commercial films, and bespoke digital platforms.'
+        ar: 'تأسيس وكالة ميديا جلو في إيتاي البارود بمحافظة البحيرة لخدمة الأنشطة التجارية والمطاعم والمصانع المحلية.',
+        en: 'Media Glow Agency was established in Itay El Barud, El Beheira, empowering regional retail, healthcare, and enterprise commerce.'
       }
     },
     {
       year: '2023',
-      title: { ar: 'التوسع الإقليمي', en: 'Regional Expansion' },
+      title: { ar: 'التوسع الإقليمي وإدارة الحملات', en: 'Regional Expansion & Paid Media' },
       desc: {
-        ar: 'خدمة أكثر من 200 علامة تجارية رائدة في مصر والمملكة العربية السعودية والإمارات.',
-        en: 'Delivered landmark campaigns for 200+ visionary brands across Egypt, KSA, and UAE.'
+        ar: 'توسيع التغطية إلى الإسكندرية والقاهرة وطنطا وإدارة ميزانيات إعلانية بملايين الجنيهات مع مضاعفة مبيعات الشركاء.',
+        en: 'Expanded across Alexandria, Cairo, and Tanta, managing seven-figure ad budgets delivering exceptional ROAS.'
+      }
+    },
+    {
+      year: '2025',
+      title: { ar: 'استوديو تصوير المنتجات والمتاجر', en: 'Commercial Photography & E-Commerce' },
+      desc: {
+        ar: 'إطلاق استوديو تصوير الأطعمة والمنتجات، وتطوير المتاجر الإلكترونية السريعة، وخدمة عملاء السعودية والإمارات.',
+        en: 'Launched dedicated commercial photo studio, turnkey e-commerce store unit, and regional client partnerships in KSA & UAE.'
       }
     },
     {
       year: '2026',
-      title: { ar: 'الريادة والحلول المتكاملة', en: 'Industry Leadership' },
+      title: { ar: 'الريادة والحلول التسويقية الشاملة', en: 'Marketing Agency Leadership' },
       desc: {
-        ar: 'بناء استوديو إعلامي وسينمائي متكامل يقود الحملات الكبرى والأفلام الإعلانية بمعايير عالمية.',
-        en: 'A flagship full-service production powerhouse shaping cinematic culture and digital dominance.'
+        ar: 'ترسيخ ميديا جلو كأقوى وكالة تسويق رقمي ودعاية في البحيرة والدلتا وشريك النجاح لأكثر من 200 علامة تجارية.',
+        en: 'Solidified as the benchmark digital marketing & advertising agency in Egypt and the Nile Delta with 200+ partner brands.'
       }
     }
   ];
@@ -92,6 +92,80 @@ export class AboutComponent implements OnInit {
     return this.translationService.siteContent()?.about || this.aboutContent || {};
   }
 
+  getHeroHudPill(): string {
+    return this.getAboutData()?.hero?.hud_pill || 'ITAY EL BARUD • BEHEIRA • EGYPT';
+  }
+
+  getAboutMetrics(): { num: string; label: string }[] {
+    const lang = this.translationService.currentLang();
+    const m = this.getAboutData()?.metrics;
+    if (Array.isArray(m) && m.length) {
+      return m.map((x: any) => ({
+        num: x.num || '',
+        label: x.label?.[lang] || x.label?.ar || ''
+      }));
+    }
+    return [
+      { num: '8+', label: lang === 'ar' ? 'سنوات من الخبرة في السوق المصري' : 'Years of Excellence' },
+      { num: '200+', label: lang === 'ar' ? 'حملة تسويقية ناجحة' : 'Winning Campaigns' },
+      { num: '15+', label: lang === 'ar' ? 'جوائز وتكريمات إقليمية' : 'Industry Accolades' },
+      { num: '100%', label: lang === 'ar' ? 'متوسط عائد الإعلانات ROAS' : 'Average Ad ROAS' }
+    ];
+  }
+
+  getManifesto(): any {
+    const lang = this.translationService.currentLang();
+    const man = this.getAboutData()?.manifesto || {};
+    const defaultChips = [
+      { icon: 'fa-solid fa-bullhorn', label: lang === 'ar' ? 'إعلانات ممولة عالية العائد (ROAS)' : 'High-ROAS Paid Ads' },
+      { icon: 'fa-solid fa-share-nodes', label: lang === 'ar' ? 'إدارة ونمو السوشيال ميديا' : 'Social Media Growth' },
+      { icon: 'fa-solid fa-cart-shopping', label: lang === 'ar' ? 'متاجر وتصوير منتجات احترافي' : 'E-Commerce & Product Shoots' }
+    ];
+    return {
+      image: man.image || 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=85',
+      hud_label: man.hud_label || 'MEDIA GLOW AGENCY • ITAY EL BARUD HQ',
+      eyebrow: man.eyebrow?.[lang] || man.eyebrow?.ar || (lang === 'ar' ? 'منهجية ورؤية الوكالة' : 'THE AGENCY ETHOS'),
+      title: man.title?.[lang] || man.title?.ar || (lang === 'ar'
+        ? 'التسويق الرقمي ليس مجرد بوستات وإعلانات عابرة، بل هو منظومة نمو تضاعف المبيعات وتبني علامات تجارية رائدة'
+        : 'Digital Marketing is Not Just Ephemeral Posts; It is a Complete Growth Engine for Revenue and Authority'),
+      desc: man.desc?.[lang] || man.desc?.ar || (lang === 'ar'
+        ? 'تأسست وكالة ميديا جلو في قلب مدينة إيتاي البارود بمحافظة البحيرة لتكون الشريك الاستراتيجي لرواد الأعمال وأصحاب المشروعات الطموحة في الدلتا وجميع محافظات مصر والخليج العربي. نحن لا نقدم خدمات روتينية، بل نصمم استراتيجيات تسويق موجهة نحو النتائج المادية، تجمع بين التحليل الدقيق لسلوك المستهلك، الإعلانات الممولة عالية العائد، والتصاميم الراقية.'
+        : 'Media Glow was founded in Itay El Barud, El Beheira Governorate, Egypt, to be the benchmark strategic marketing partner for visionary enterprises across the Nile Delta, Egypt, and the Gulf.'),
+      chips: Array.isArray(man.chips) && man.chips.length
+        ? man.chips.map((c: any) => ({ icon: c.icon || 'fa-solid fa-check', label: c.label?.[lang] || c.label?.ar || '' }))
+        : defaultChips
+    };
+  }
+
+  getPrinciplesHeader(): any {
+    const lang = this.translationService.currentLang();
+    const h = this.getAboutData()?.principles_header || {};
+    return {
+      eyebrow: h.eyebrow?.[lang] || h.eyebrow?.ar || (lang === 'ar' ? 'مبادئنا الراسخة' : 'OUR CORE PILLARS'),
+      title: h.title?.[lang] || h.title?.ar || (lang === 'ar' ? 'مبادئ ثابتة تحكم كل حملة ننفذها' : 'Principles That Govern Every Campaign'),
+      sub: h.sub?.[lang] || h.sub?.ar || (lang === 'ar' ? 'التزام لا يقبل المساومة بالتميز الفني، الشفافية التامة، وتحقيق أعلى عائد ملموس لشركائنا.' : 'An uncompromising commitment to artistic mastery, total transparency, and measurable enterprise ROI.')
+    };
+  }
+
+  getTimelineHeader(): any {
+    const lang = this.translationService.currentLang();
+    const h = this.getAboutData()?.timeline_header || {};
+    return {
+      eyebrow: h.eyebrow?.[lang] || h.eyebrow?.ar || (lang === 'ar' ? 'محطات الرحلة' : 'OUR MILESTONES'),
+      title: h.title?.[lang] || h.title?.ar || (lang === 'ar' ? 'رحلة نمو وتوسع استراتيجي مستمر' : 'A Continuous Trajectory of Strategic Expansion')
+    };
+  }
+
+  getTeamHeader(): any {
+    const lang = this.translationService.currentLang();
+    const h = this.getAboutData()?.team_header || {};
+    return {
+      eyebrow: h.eyebrow?.[lang] || h.eyebrow?.ar || (lang === 'ar' ? 'القيادة الإبداعية' : 'EXECUTIVE LEADERSHIP'),
+      title: h.title?.[lang] || h.title?.ar || (lang === 'ar' ? 'فريق خبراء التسويق والإبداع' : 'Visionary Directors & Strategists Behind The Studio'),
+      sub: h.sub?.[lang] || h.sub?.ar || (lang === 'ar' ? 'نخبة من استراتيجيي التسويق والمصممين والمصورين ومديري الإعلانات الملتزمين بصناعة الفارق التاريخي لعلامتك.' : 'World-class directors, cinematographers, and growth partners dedicated to scaling your brand authority.')
+    };
+  }
+
   getHeroEyebrow(): string {
     const d = this.getAboutData();
     const lang = this.translationService.currentLang();
@@ -114,8 +188,8 @@ export class AboutComponent implements OnInit {
     const d = this.getAboutData();
     const lang = this.translationService.currentLang();
     return d?.hero?.sub?.[lang] || d?.hero?.sub?.ar || d?.hero?.sub?.en || (lang === 'ar'
-       ? 'ميديا جلو استوديو إنتاج وتسويق رقمي، بنجمع بين الفكر الاستراتيجي، الهوية البصرية الجذابة، والهندسة المتقنة.'
-       : 'Media Glow is a premier production and branding agency.');
+       ? 'وكالة تسويق رقمي ودعاية وإعلان متكاملة في إيتاي البارود بمحافظة البحيرة، نجمع بين الفكر الاستراتيجي، الهوية البصرية الجذابة، وإدارة الحملات الممولة عالية العائد لنمو نشاطك التجاري.'
+       : 'Media Glow is a premier full-service marketing & advertising agency headquartered in Itay El Barud, Beheira, Egypt.');
   }
 
   getPrinciples(): any[] {
@@ -178,23 +252,29 @@ export class AboutComponent implements OnInit {
       {
         name_ar: 'م. أحمد الشريف',
         name_en: 'Ahmed El-Sherif',
-        role_ar: 'المخرج الإبداعي ومؤسس الاستوديو',
+        role_ar: 'المدير الإبداعي ومؤسس الوكالة',
         role_en: 'Creative Director & Founder',
-        image: '/assets/media-glow-icon.png'
+        spec_ar: 'استراتيجيات العلامات التجارية وإدارة الحملات',
+        spec_en: 'Brand Strategy & Campaign Architecture',
+        image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80'
       },
       {
         name_ar: 'د. ليلى فهمي',
         name_en: 'Dr. Layla Fahmy',
-        role_ar: 'مديرة استراتيجيات النمو والتسويق',
-        role_en: 'Head of Growth Strategy',
-        image: '/assets/media-glow-icon.png'
+        role_ar: 'رئيسة استراتيجيات النمو والتسويق الرقمي',
+        role_en: 'Head of Growth & Performance Marketing',
+        spec_ar: 'تحليل البيانات وإعلانات Meta & Google',
+        spec_en: 'Data Analytics & Paid Acquisition',
+        image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80'
       },
       {
         name_ar: 'كريم ممدوح',
         name_en: 'Karim Mamdouh',
-        role_ar: 'مدير التصوير والإنتاج السينمائي',
-        role_en: 'Director of Photography (DoP)',
-        image: '/assets/media-glow-icon.png'
+        role_ar: 'مدير تصوير المنتجات والإنتاج المرئي',
+        role_en: 'Head of Commercial Photography & Video',
+        spec_ar: 'تصوير الأطعمة، المنتجات، وفيديوهات الريلز',
+        spec_en: 'Commercial Food, Product & Reels Production',
+        image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80'
       }
     ];
   }

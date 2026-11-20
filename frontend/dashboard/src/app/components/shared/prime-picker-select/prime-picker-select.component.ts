@@ -69,8 +69,8 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/f
       align-items: center;
       justify-content: space-between;
       padding: 10px 16px;
-      background: rgba(99, 102, 241, 0.04);
-      border: 1px solid var(--border, rgba(99, 102, 241, 0.2));
+      background: rgba(44, 170, 160, 0.04);
+      border: 1px solid var(--border, rgba(44, 170, 160, 0.2));
       border-radius: 8px;
       color: var(--text, #ffffff);
       font-size: 0.9rem;
@@ -80,8 +80,8 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/f
       transition: all 0.25s ease;
     }
     .picker-trigger:hover {
-      border-color: var(--violet, #6366f1);
-      background: rgba(99, 102, 241, 0.08);
+      border-color: var(--violet, #2caaa0);
+      background: rgba(44, 170, 160, 0.08);
     }
     :host-context(body.light-theme) .picker-trigger {
       background: #ffffff !important;
@@ -89,8 +89,8 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/f
       color: #0f172a !important;
     }
     :host-context(body.light-theme) .picker-trigger:hover {
-      border-color: #6366f1 !important;
-      background: rgba(99, 102, 241, 0.04) !important;
+      border-color: #2caaa0 !important;
+      background: rgba(44, 170, 160, 0.04) !important;
     }
     .placeholder-text {
       color: var(--text-2, #94a3b8);
@@ -100,11 +100,11 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/f
     }
     .toggle-icon {
       font-size: 0.8rem;
-      color: var(--violet-light, #818cf8);
+      color: var(--violet-light, #5eead4);
       transition: transform 0.2s;
     }
     :host-context(body.light-theme) .toggle-icon {
-      color: #6366f1 !important;
+      color: #2caaa0 !important;
     }
     .open .toggle-icon {
       transform: rotate(180deg);
@@ -114,8 +114,8 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/f
     .picker-dropdown-panel {
       position: fixed !important;
       z-index: 99999999 !important;
-      background: #111228;
-      border: 1px solid rgba(99, 102, 241, 0.3);
+      background: #0e161b;
+      border: 1px solid rgba(44, 170, 160, 0.3);
       border-radius: 8px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
       overflow: hidden;
@@ -161,7 +161,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/f
       color: #64748b !important;
     }
     .search-icon {
-      color: #818cf8 !important;
+      color: #5eead4 !important;
       font-size: 0.95rem;
       width: 18px;
       height: 18px;
@@ -171,7 +171,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/f
       justify-content: center;
     }
     :host-context(body.light-theme) .search-icon {
-      color: #4f46e5 !important;
+      color: #1a756e !important;
     }
     .clear-icon {
       color: #94a3b8;
@@ -209,20 +209,20 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/f
       color: #1e293b !important;
     }
     .picker-options-list li:hover {
-      background: rgba(99, 102, 241, 0.12);
-      color: var(--violet-light, #818cf8);
+      background: rgba(44, 170, 160, 0.12);
+      color: var(--violet-light, #5eead4);
     }
     :host-context(body.light-theme) .picker-options-list li:hover {
-      background: rgba(99, 102, 241, 0.08) !important;
-      color: #4f46e5 !important;
+      background: rgba(44, 170, 160, 0.08) !important;
+      color: #1a756e !important;
     }
     .picker-options-list li.active {
-      background: var(--violet, #6366f1);
+      background: var(--violet, #2caaa0);
       color: #ffffff !important;
       font-weight: 700;
     }
     :host-context(body.light-theme) .picker-options-list li.active {
-      background: #6366f1 !important;
+      background: #2caaa0 !important;
       color: #ffffff !important;
     }
     .item-sublabel {
@@ -243,15 +243,15 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/f
     }
     :host-context(body.light-theme) .picker-footer-action {
       background: #f8fafc !important;
-      border-top-color: rgba(99, 102, 241, 0.12) !important;
+      border-top-color: rgba(44, 170, 160, 0.12) !important;
     }
     .btn-inline-add {
       width: 100%;
       padding: 8px 12px;
-      background: rgba(99, 102, 241, 0.12);
-      border: 1px dashed rgba(99, 102, 241, 0.4);
+      background: rgba(44, 170, 160, 0.12);
+      border: 1px dashed rgba(44, 170, 160, 0.4);
       border-radius: 8px;
-      color: var(--violet-light, #818cf8);
+      color: var(--violet-light, #5eead4);
       font-weight: 700;
       font-size: 0.84rem;
       cursor: pointer;
@@ -263,17 +263,17 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/f
       font-family: inherit;
     }
     .btn-inline-add:hover {
-      background: var(--violet, #6366f1);
+      background: var(--violet, #2caaa0);
       color: #ffffff !important;
       border-style: solid;
     }
     :host-context(body.light-theme) .btn-inline-add {
-      background: rgba(99, 102, 241, 0.08) !important;
-      color: #4f46e5 !important;
-      border-color: rgba(99, 102, 241, 0.4) !important;
+      background: rgba(44, 170, 160, 0.08) !important;
+      color: #1a756e !important;
+      border-color: rgba(44, 170, 160, 0.4) !important;
     }
     :host-context(body.light-theme) .btn-inline-add:hover {
-      background: #6366f1 !important;
+      background: #2caaa0 !important;
       color: #ffffff !important;
     }
   `]

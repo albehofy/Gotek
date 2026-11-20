@@ -6,7 +6,7 @@
   <!-- Loading State -->
   <div class="project-loader-container" *ngIf="loading">
     <div class="cinema-pulse-spinner"></div>
-    <span class="loader-status-text">{{ translationService.currentLang() === 'ar' ? 'جاري تحميل المواد السينمائية...' : 'Loading Cinema Master Assets...' }}</span>
+    <span class="loader-status-text">{{ translationService.currentLang() === 'ar' ? 'جاري تحميل دراسة الحالة...' : 'Loading Cinema Master Assets...' }}</span>
   </div>
 
   <div *ngIf="!loading && project" class="project-content-flow">
@@ -58,10 +58,10 @@
 
           <div class="meta-cell">
             <span class="meta-micro-label">
-              <i class="fa-solid fa-camera-retro"></i>
-              {{ translationService.currentLang() === 'ar' ? 'أسطول الكاميرات' : 'Camera Fleet' }}
+              <i class="fa-solid fa-briefcase"></i>
+              {{ translationService.currentLang() === 'ar' ? 'القطاع والتخصص' : 'Industry & Scope' }}
             </span>
-            <span class="meta-strong-val">{{ getCameraFleet() }}</span>
+            <span class="meta-strong-val">{{ getIndustryScope() }}</span>
           </div>
 
           <div class="meta-cell">
@@ -94,11 +94,11 @@
             <div class="hud-top-bar">
               <div class="hud-rec-indicator">
                 <span class="rec-red-dot"></span>
-                <span>REC • 8K RAW • MASTER AUDIO</span>
+                <span>MEDIA GLOW • VERIFIED CASE STUDY</span>
               </div>
               <div class="hud-timecode">
                 <i class="fa-solid fa-clock"></i>
-                <span>TC 00:01:28:16</span>
+                <span>ITAY EL BARUD, EGYPT</span>
               </div>
             </div>
 
@@ -112,11 +112,11 @@
             <div class="hud-bottom-bar">
               <div class="hud-client-scope">
                 <span class="hud-client-title">{{ getProjectTitle() }}</span>
-                <span class="hud-scope-tag">2.39:1 CINEMATIC SCOPE</span>
+                <span class="hud-scope-tag">RESULTS-DRIVEN</span>
               </div>
               <div class="hud-audio-spec">
                 <i class="fa-solid fa-volume-high"></i>
-                <span>DOLBY ATMOS SPATIAL SOUND</span>
+                <span>DATA-BACKED GROWTH</span>
               </div>
             </div>
           </div>
@@ -155,7 +155,7 @@
               <div class="cs-icon-badge">
                 <i class="fa-solid fa-compass-drafting"></i>
               </div>
-              <span class="cs-eyebrow">{{ translationService.currentLang() === 'ar' ? 'التحدي الفني والإنتاجي' : 'THE TECHNICAL CHALLENGE' }}</span>
+              <span class="cs-eyebrow">{{ translationService.currentLang() === 'ar' ? 'التحدي التسويقي' : 'THE MARKETING CHALLENGE' }}</span>
             </div>
             <h3 class="cs-card-title">{{ translationService.currentLang() === 'ar' ? 'العقبات الإخراجية واللوجستية' : 'Production Complexity' }}</h3>
             <p class="cs-card-body">{{ getChallenge() }}</p>
@@ -167,7 +167,7 @@
               <div class="cs-icon-badge solution-glow">
                 <i class="fa-solid fa-wand-magic-sparkles"></i>
               </div>
-              <span class="cs-eyebrow">{{ translationService.currentLang() === 'ar' ? 'الحل والابتكار الإخراجي' : 'OUR CINEMATIC APPROACH' }}</span>
+              <span class="cs-eyebrow">{{ translationService.currentLang() === 'ar' ? 'استراتيجية الحملة والتنفيذ' : 'CAMPAIGN STRATEGY' }}</span>
             </div>
             <h3 class="cs-card-title">{{ translationService.currentLang() === 'ar' ? 'كيف صنعت ميديا جلو الفارق' : 'How Media Glow Executed' }}</h3>
             <p class="cs-card-body">{{ getSolution() }}</p>
@@ -259,10 +259,10 @@
           <div class="executive-hotline-card">
             <div class="hotline-badge">
               <span class="live-glow-dot"></span>
-              <span>{{ translationService.currentLang() === 'ar' ? 'استشارة إنتاجية فورية' : 'DIRECT PRODUCER HOTLINE' }}</span>
+              <span>{{ translationService.currentLang() === 'ar' ? 'استشارة تسويقية فورية' : 'DIRECT STRATEGIST HOTLINE' }}</span>
             </div>
-            <h3 class="hotline-title">{{ translationService.currentLang() === 'ar' ? 'هل تخطط لإنتاج عمل مماثل؟' : 'Ready to Engineer a Similar Production?' }}</h3>
-            <p class="hotline-desc">{{ translationService.currentLang() === 'ar' ? 'تحدث مباشرة مع المنتج التنفيذي لمناقشة المتطلبات الفنية والميزانية وحجز الطاقم.' : 'Consult directly with our executive producer to align on camera packages, schedules, and custom pricing.' }}</p>
+            <h3 class="hotline-title">{{ translationService.currentLang() === 'ar' ? 'هل تريد نتائج مماثلة لمشروعك؟' : 'Ready to Engineer a Similar Production?' }}</h3>
+            <p class="hotline-desc">{{ translationService.currentLang() === 'ar' ? 'تحدث مباشرة مع مستشار التسويق لمناقشة المتطلبات الفنية والميزانية وحجز الطاقم.' : 'Consult directly with our executive producer to align on camera packages, schedules, and custom pricing.' }}</p>
             <div class="hotline-buttons-row">
               <a [href]="getWhatsAppProjectUrl()" target="_blank" rel="noopener noreferrer" class="btn btn-solid whatsapp-cta">
                 <i class="fa-brands fa-whatsapp"></i>

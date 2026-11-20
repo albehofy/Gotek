@@ -1,61 +1,209 @@
-<!-- ════════════════════════════════════════════
-     BLOGS — MINIMALIST EDITORIAL ARTICLES
-     ════════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════════════════════════════
+     BLOGS — MARKETING INSIGHTS & GROWTH GUIDES
+     Media Glow Marketing Agency
+     ══════════════════════════════════════════════════════════════════ -->
 
-<section class="blogs-hero">
-  <div class="wrap">
-    <div class="badge-award">
-      <i class="fa-solid fa-book-open-reader icon-twinkle"></i>
-      <span>{{ getHeroTag() }}</span>
-    </div>
+<div class="blogs-page">
 
-    <h1>
-      <span>{{ getHeroTitle() }}</span>
-    </h1>
+  <!-- Ambient Glow Mesh -->
+  <div class="ambient-glow-mesh"></div>
 
-    <p class="lead">
-      {{ getHeroDesc() }}
-    </p>
+  <!-- 1. HERO SECTION -->
+  <section class="blogs-hero">
+    <div class="wrap">
+      
+      <div class="hero-eyebrow-badge">
+        <span class="live-beacon"></span>
+        <span class="eyebrow-text">{{ getHeroTag() }}</span>
+        <span class="hud-spec-pill">{{ getHeroHudPill() }}</span>
+      </div>
 
-    <!-- Search Input -->
-    <div class="search-bar">
-      <i class="fa-solid fa-magnifying-glass icon-pulse"></i>
-      <input 
-        type="text" 
-        [(ngModel)]="searchQuery" 
-        (ngModelChange)="filterBlogs()" 
-        [placeholder]="translationService.currentLang() === 'ar' ? 'ابحث في المقالات...' : 'Search articles...'" 
-      />
-    </div>
-  </div>
-</section>
+      <h1 class="blogs-headline">
+        <span>{{ getHeroTitle() }}</span>
+      </h1>
 
-<section class="section section-soft">
-  <div class="wrap">
-    <div class="articles-grid">
-      <a *ngFor="let b of filteredBlogs" [routerLink]="['/blog-details', b.id]" class="article-card card-interactive">
-        <div class="art-thumb">
-          <img *ngIf="b.media_path || b.image" [src]="b.media_path || b.image" [alt]="b.title?.ar || b.title" />
-          <div *ngIf="!b.media_path && !b.image" class="art-placeholder">
-            <i class="fa-solid fa-newspaper icon-pulse"></i>
+      <p class="blogs-lead">
+        {{ getHeroDesc() }}
+      </p>
+
+      <!-- Search & Filters Control Deck -->
+      <div class="blogs-control-deck card-interactive">
+        <div class="deck-row">
+          
+          <!-- Live Search Bar -->
+          <div class="search-input-wrap">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input 
+              type="text" 
+              [(ngModel)]="searchQuery" 
+              (ngModelChange)="filterBlogs()" 
+              [placeholder]="translationService.currentLang() === 'ar' ? 'ابحث في المقالات ونصائح التسويق...' : 'Search articles and technical papers...'" 
+              class="search-input-box"
+            />
+            <button 
+              *ngIf="searchQuery" 
+              type="button" 
+              (click)="searchQuery = ''; filterBlogs()" 
+              class="clear-btn"
+              aria-label="Clear search"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
           </div>
-        </div>
 
-        <div class="art-body">
-          <div class="art-tag">{{ getBlogCategory(b) }}</div>
-          <h3>{{ getBlogTitle(b) }}</h3>
-          <p>{{ getBlogDesc(b) }}</p>
-          <span class="read-more">
-            <span>{{ translationService.currentLang() === 'ar' ? 'اقرأ المقال' : 'Read Article' }}</span>
-            <i class="fa-solid fa-arrow-left arrow-dir"></i>
-          </span>
-        </div>
-      </a>
-    </div>
+          <!-- Category Pills -->
+          <div class="cat-pills-flow">
+            <button 
+              type="button" 
+              class="cat-filter-btn" 
+              [class.active]="selectedCategory === 'all'"
+              (click)="setCategory('all')"
+            >
+              <span>{{ translationService.currentLang() === 'ar' ? 'كافة المقالات' : 'All Papers' }}</span>
+            </button>
 
-    <div *ngIf="!filteredBlogs.length" class="empty-state">
-      <i class="fa-regular fa-folder-open icon-float"></i>
-      <h3>{{ translationService.currentLang() === 'ar' ? 'لا توجد نتائج بحث مطابقة' : 'No articles match your search' }}</h3>
+            <button 
+              type="button" 
+              class="cat-filter-btn" 
+              [class.active]="selectedCategory === 'ads'"
+              (click)="setCategory('ads')"
+            >
+              <i class="fa-solid fa-film"></i>
+              <span>{{ translationService.currentLang() === 'ar' ? 'الإعلانات الممولة' : 'Paid Ads' }}</span>
+            </button>
+
+            <button 
+              type="button" 
+              class="cat-filter-btn" 
+              [class.active]="selectedCategory === 'branding'"
+              (click)="setCategory('branding')"
+            >
+              <i class="fa-solid fa-palette"></i>
+              <span>{{ translationService.currentLang() === 'ar' ? 'هوية بصرية' : 'Brand Identity' }}</span>
+            </button>
+
+            <button 
+              type="button" 
+              class="cat-filter-btn" 
+              [class.active]="selectedCategory === 'ecommerce'"
+              (click)="setCategory('ecommerce')"
+            >
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>{{ translationService.currentLang() === 'ar' ? 'المتاجر وتصوير المنتجات' : 'E-Commerce & Photo' }}</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- 2. FEATURED SPOTLIGHT ARTICLE BANNER -->
+  <section class="featured-article-section" *ngIf="featuredBlog && selectedCategory === 'all' && !searchQuery">
+    <div class="wrap">
+      <div class="featured-editorial-card card-interactive">
+        <div class="editorial-grid">
+          
+          <div class="editorial-media-col">
+            <img [src]="featuredBlog.image" [alt]="getBlogTitle(featuredBlog)" class="editorial-poster-img" />
+            <div class="editorial-vignette"></div>
+            <div class="editorial-top-badge">
+              <span class="live-dot-pulse"></span>
+              <span>FEATURED PAPER</span>
+            </div>
+          </div>
+
+          <div class="editorial-info-col">
+            <div class="editorial-meta-row">
+              <span class="editorial-cat">{{ getBlogCategory(featuredBlog) }}</span>
+              <span class="editorial-readtime">
+                <i class="fa-solid fa-clock"></i>
+                {{ featuredBlog.read_time }}
+              </span>
+            </div>
+
+            <h2 class="editorial-headline">
+              <a [routerLink]="['/blog-details', featuredBlog.id]">{{ getBlogTitle(featuredBlog) }}</a>
+            </h2>
+
+            <p class="editorial-desc">{{ getBlogDesc(featuredBlog) }}</p>
+
+            <div class="editorial-author-row">
+              <div class="author-meta">
+                <i class="fa-solid fa-user-pen"></i>
+                <span>{{ getBlogAuthor(featuredBlog) }}</span>
+              </div>
+
+              <a [routerLink]="['/blog-details', featuredBlog.id]" class="btn btn-solid read-btn">
+                <span>{{ translationService.currentLang() === 'ar' ? 'قراءة التحليل كاملاً' : 'Read Full Paper' }}</span>
+                <i class="fa-solid fa-arrow-left arrow-dir"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ARTICLES GRID -->
+  <section class="section articles-section">
+    <div class="wrap">
+      
+      <!-- Empty State -->
+      <div *ngIf="!filteredBlogs.length" class="empty-state-box card-interactive">
+        <i class="fa-regular fa-folder-open empty-icon"></i>
+        <h3>{{ translationService.currentLang() === 'ar' ? 'لم يتم العثور على أوراق عمل مطابقة' : 'No matching papers found' }}</h3>
+        <p>{{ translationService.currentLang() === 'ar' ? 'جرّب البحث بكلمات أخرى أو اختر تصنيفاً مختلفاً من الأعلى.' : 'Try adjusting your search terms or category filter.' }}</p>
+        <button type="button" class="btn btn-solid" (click)="selectedCategory = 'all'; searchQuery = ''; filterBlogs()">
+          <span>{{ translationService.currentLang() === 'ar' ? 'عرض جميع المقالات' : 'View All Papers' }}</span>
+        </button>
+      </div>
+
+      <!-- Grid -->
+      <div *ngIf="filteredBlogs.length" class="articles-grid">
+        <a 
+          *ngFor="let b of filteredBlogs; let i = index" 
+          [routerLink]="['/blog-details', b.id]" 
+          class="article-luxury-card card-interactive"
+        >
+          <div class="art-thumb-box">
+            <img [src]="b.image || '/assets/media-glow-card.jpg'" [alt]="getBlogTitle(b)" class="art-img" />
+            <div class="art-vignette"></div>
+            
+            <div class="art-top-tags">
+              <span class="art-cat-pill">{{ getBlogCategory(b) }}</span>
+              <span class="art-time-pill" *ngIf="b.read_time">
+                <i class="fa-solid fa-clock"></i>
+                <span>{{ b.read_time }}</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="art-content-box">
+            <div class="art-author-strip">
+              <span class="art-author-name">
+                <i class="fa-solid fa-feather-pointed"></i>
+                {{ getBlogAuthor(b) }}
+              </span>
+              <span class="art-idx-num num">#0{{ i + 1 }}</span>
+            </div>
+
+            <h3 class="art-title">{{ getBlogTitle(b) }}</h3>
+            <p class="art-summary">{{ getBlogDesc(b) }}</p>
+
+            <div class="art-footer-row">
+              <span class="art-read-link">
+                <span>{{ translationService.currentLang() === 'ar' ? 'اقرأ المقال بالكامل' : 'Read Full Paper' }}</span>
+                <i class="fa-solid fa-arrow-left arrow-dir"></i>
+              </span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</div>

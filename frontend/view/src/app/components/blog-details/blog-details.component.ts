@@ -24,15 +24,15 @@ export class BlogDetailsComponent implements OnInit {
   fallbackBlog = {
     id: 1,
     title: {
-      ar: 'مستقبل السينما الرقمية: كيف تعيد مستشعرات ARRI Alexa 35 تعريف جودة الإعلانات؟',
-      en: 'The Future of Cinema: How ARRI Alexa 35 Sensors Redefine Commercial Standards'
+      ar: 'كيف تحقق عائد 5x على إعلاناتك الممولة؟ دليل أصحاب المشاريع في مصر',
+      en: 'How to Achieve 5x ROAS on Paid Ads: A Guide for Egyptian Businesses'
     },
     description: {
-      ar: 'في هذا المقال التقني المتعمق، يحلل مدير التصوير التنفيذي في ميديا جلو الفارق الجوهري الذي تقدمه تقنية REVEAL Color Science ونطاق التعريض البالغ 17 وقفة، وكيف يمنح العلامات التجارية صوراً تحاكي العين البشرية بدون بهتان أو تشويه في ظروف الإضاءة القاسية.',
-      en: 'In this technical breakdown, Media Glow Lead Cinematographer analyzes how the revolutionary REVEAL Color Science and 17 stops of exposure dynamic range empower brands with hyper-organic skin tones and uncompromised highlights even in unforgiving desert lighting.'
+      ar: 'في هذا المقال يشرح فريق ميديا جلو من إيتاي البارود خطوات عملية لتقسيم الجمهور واختبار الإعلانات وقياس التحويلات على فيسبوك وتيك توك بما يناسب السوق المصري.',
+      en: 'Media Glow team in Itay El Barud explains practical steps for audience segmentation, creative testing and conversion tracking on Meta and TikTok for the Egyptian market.'
     },
-    image: 'https://images.unsplash.com/photo-1518133910546-b6c2fb7d79e3?auto=format&fit=crop&w=1200&q=80',
-    category: { name: { ar: 'السينما الرقمية', en: 'Digital Cinema' } },
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+    category: { name: { ar: 'الإعلانات الممولة', en: 'Paid Ads' } },
     created_at: new Date().toISOString()
   };
 

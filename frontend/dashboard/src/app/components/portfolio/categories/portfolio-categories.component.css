@@ -218,7 +218,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(5, 5, 16, 0.75);
+  background-color: rgba(6, 10, 13, 0.75);
   z-index: 10000;
   backdrop-filter: blur(8px);
 }

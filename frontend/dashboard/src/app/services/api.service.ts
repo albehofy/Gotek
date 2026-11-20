@@ -437,6 +437,33 @@ export class ApiService {
     return this.http.post<any>(`${API_BASE_URL}/finance/fixed-assets`, data, { headers: this.getHeaders() });
   }
 
+  getPartners(): Observable<any> {
+    return this.http.get<any>(`${API_BASE_URL}/finance/partners`, { headers: this.getHeaders() }).pipe(catchError(this.handleError('getPartners', { data: [], meta: {} })));
+  }
+
+  createPartner(data: any): Observable<any> {
+    return this.http.post<any>(`${API_BASE_URL}/finance/partners`, data, { headers: this.getHeaders() });
+  }
+
+  updatePartner(id: number, data: any): Observable<any> {
+    return this.http.put<any>(`${API_BASE_URL}/finance/partners/${id}`, data, { headers: this.getHeaders() });
+  }
+
+  deletePartner(id: number): Observable<any> {
+    return this.http.delete<any>(`${API_BASE_URL}/finance/partners/${id}`, { headers: this.getHeaders() });
+  }
+
+  getEmployeeSalaryCap(employeeId: number, date?: string, excludeLedgerId?: number | null): Observable<any> {
+    let params = new HttpParams().set('employee_id', employeeId.toString());
+    if (date) params = params.set('date', date);
+    if (excludeLedgerId) params = params.set('exclude_ledger_id', excludeLedgerId.toString());
+    return this.http.get<any>(`${API_BASE_URL}/finance/employee-salary-cap`, { headers: this.getHeaders(), params });
+  }
+
+  updatePayrollWorkingDays(data: { employee_id: number; month: number; year: number; actual_working_days: number }): Observable<any> {
+    return this.http.post<any>(`${API_BASE_URL}/finance/payroll/working-days`, data, { headers: this.getHeaders() });
+  }
+
   getPayrollSummary(queryParams?: any): Observable<any> {
     let params = new HttpParams();
     if (queryParams) {

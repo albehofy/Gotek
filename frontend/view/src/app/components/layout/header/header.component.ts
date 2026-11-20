@@ -46,7 +46,7 @@ export class HeaderComponent {
   }
 
   getStudioBadge(): string {
-    return this.translationService.siteContent()?.navigation?.studio_badge || 'STUDIO';
+    return this.translationService.siteContent()?.navigation?.studio_badge || 'AGENCY';
   }
 
   getLogoUrl(): string {

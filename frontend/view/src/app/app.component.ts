@@ -47,13 +47,43 @@ export class AppComponent implements OnInit {
   }
 
   getWhatsAppUrl(): string {
-    const phone = this.translationService.siteContent()?.contact?.whatsapp 
-      || this.translationService.siteContent()?.footer?.phone 
-      || '201000000000';
+    const content = this.translationService.siteContent();
+    const phone = content?.branding?.whatsapp
+      || content?.contact?.whatsapp
+      || content?.footer?.phone
+      || '201022679250';
     const cleanPhone = phone.replace(/[^0-9]/g, '');
-    const msg = this.translationService.currentLang() === 'ar' 
-      ? encodeURIComponent('مرحباً ميديا جلو، أود الاستفسار عن خدمات الإنتاج والتسويق') 
-      : encodeURIComponent('Hello Media Glow, I would like to inquire about your production & marketing services');
-    return `https://wa.me/${cleanPhone}?text=${msg}`;
+    const lang = this.translationService.currentLang();
+    const prefill = content?.branding?.whatsapp_prefill?.[lang]
+      || content?.branding?.whatsapp_prefill?.ar
+      || (lang === 'ar'
+        ? 'مرحباً ميديا جلو، أود الاستفسار عن باقات التسويق الرقمي وإدارة الحملات'
+        : 'Hello Media Glow, I would like to inquire about your digital marketing & production services');
+    return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(prefill)}`;
+  }
+
+  getWhatsAppFabLabel(): string {
+    const content = this.translationService.siteContent();
+    const lang = this.translationService.currentLang();
+    return content?.branding?.fab_label?.[lang]
+      || content?.branding?.fab_label?.ar
+      || (lang === 'ar' ? 'تحدث معنا' : 'WhatsApp Us');
+  }
+
+  getCallUrl(): string {
+    const content = this.translationService.siteContent();
+    const phone = content?.branding?.phone
+      || content?.contact?.phone
+      || content?.footer?.phone
+      || '+201022679250';
+    return `tel:${phone.replace(/\s+/g, '')}`;
+  }
+
+  getCallFabLabel(): string {
+    const content = this.translationService.siteContent();
+    const lang = this.translationService.currentLang();
+    return content?.branding?.call_label?.[lang]
+      || content?.branding?.call_label?.ar
+      || (lang === 'ar' ? 'اتصل بنا' : 'Call Us');
   }
 }

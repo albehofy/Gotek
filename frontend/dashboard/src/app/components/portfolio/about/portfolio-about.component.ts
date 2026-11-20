@@ -106,7 +106,11 @@ export class PortfolioAboutComponent implements OnInit {
 
   saveAbout() {
     this.isSaving = true;
-    this.apiService.updateAbout(this.aboutData).subscribe({
+    const payload = {
+      ...this.aboutData.content,
+      timeline: this.aboutData.timeline
+    };
+    this.apiService.updateAbout(payload).subscribe({
       next: () => {
         this.isSaving = false;
         this.saveMessage = 'تم حفظ التغييرات بنجاح!';

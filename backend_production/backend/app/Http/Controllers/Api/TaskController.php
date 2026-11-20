@@ -25,7 +25,7 @@ class TaskController extends Controller
     public function index(Request $request)
     {
         $user = Auth::user();
-        $query = Task::with(['deal.attachments.uploader', 'department', 'subCategory', 'users', 'subtasks.users', 'subtasks.attachments', 'attachments', 'customFieldValues.field', 'notes.user', 'parent'])->latest();
+        $query = Task::with(['deal.attachments.uploader', 'deal.tasks.department', 'deal.tasks.subCategory.department', 'deal.payments', 'department', 'subCategory', 'users', 'subtasks.users', 'subtasks.attachments', 'attachments', 'customFieldValues.field', 'notes.user', 'parent'])->withCount('subtasks')->latest();
 
         // Scope filtering based on role
         if ($user->role === 'employee') {
@@ -307,6 +307,15 @@ class TaskController extends Controller
                     'notifiable_type' => Task::class,
                     'notifiable_id' => $task->id
                 ]);
+
+                if ($targetUser) {
+                    EmailNotificationService::sendNotificationEmail(
+                        $targetUser,
+                        'مهمة جديدة مسندة إليك (' . $task->title . ')',
+                        'تم إسناد مهمة جديدة لك',
+                        "تم إسناد المهمة: {$task->title}\nيرجى مراجعة التفاصيل والبدء في التنفيذ عبر النظام."
+                    );
+                }
             }
         }
 
@@ -721,15 +730,20 @@ class TaskController extends Controller
 
         $statusLabels = [
             'new'             => 'جديد',
+            'todo'            => 'مطلوب التنفيذ',
             'in_progress'     => 'قيد التنفيذ',
             'content_creator' => 'كتابة المحتوى',
             'in_review'       => 'قيد المراجعة',
+            'client_review'   => 'مراجعة العميل',
             'client_feedback' => 'ملاحظات العميل',
             'done'            => 'مكتمل',
+            'completed'       => 'مكتمل',
+            'approved'        => 'معتمد',
             'cancelled'       => 'ملغاة'
         ];
 
         $newStatusName = $statusLabels[$newStatus] ?? $newStatus;
+        $isClientReviewStage = in_array($newStatus, ['client_review', 'client_feedback']);
 
         $recipientIds = $task->users->pluck('id')->toArray();
         if (isset($task->created_by) && $task->created_by) {
@@ -738,8 +752,9 @@ class TaskController extends Controller
         if (isset($task->user_id) && $task->user_id) {
             $recipientIds[] = $task->user_id;
         }
-        if (isset($task->client_id) && $task->client_id) {
-            $recipientIds[] = $task->client_id;
+        $clientId = $task->client_id ?? $task->deal?->client_id;
+        if ($isClientReviewStage && $clientId) {
+            $recipientIds[] = $clientId;
         }
 
         $recipientIds = array_unique(array_filter($recipientIds));
@@ -750,18 +765,35 @@ class TaskController extends Controller
                 continue;
             }
             $targetUser = User::find($uid);
-            if ($targetUser && in_array(strtolower($targetUser->role), ['client'])) {
+            if (!$targetUser) {
                 continue;
             }
+
+            $isTargetClient = in_array(strtolower($targetUser->role), ['client']);
+            if ($isTargetClient && !$isClientReviewStage) {
+                continue;
+            }
+
+            $title = $isTargetClient ? 'مهمة جاهزة لمراجعتك: ' . $task->title : 'تحديث حالة المهمة';
+            $message = $isTargetClient
+                ? 'المهمة (' . $task->title . ') أصبحت الآن في مرحلة (' . $newStatusName . ') وبانتظار مراجعتك واعتمادك.'
+                : 'تم تغيير حالة المهمة (' . $task->title . ') إلى: ' . $newStatusName;
 
             NotificationModel::create([
                 'user_id' => $uid,
                 'type' => 'status_change',
-                'title' => 'تحديث حالة المهمة',
-                'message' => 'تم تغيير حالة المهمة (' . $task->title . ') إلى: ' . $newStatusName,
+                'title' => $title,
+                'message' => $message,
                 'notifiable_type' => Task::class,
                 'notifiable_id' => $task->id
             ]);
+
+            EmailNotificationService::sendNotificationEmail(
+                $targetUser,
+                ($isTargetClient ? 'مهمة جاهزة للمراجعة: ' : 'تحديث حالة المهمة: ') . $task->title,
+                $title,
+                $message
+            );
         }
     }
 
@@ -826,6 +858,15 @@ class TaskController extends Controller
                 'notifiable_type' => Task::class,
                 'notifiable_id' => $task->id
             ]);
+
+            if ($targetUser) {
+                EmailNotificationService::sendNotificationEmail(
+                    $targetUser,
+                    'تم إسناد مهمة لك (' . $task->title . ')',
+                    'تم إسناد المهمة لك',
+                    "تم إسناد المهمة: {$task->title}\nيرجى مراجعة التفاصيل عبر النظام."
+                );
+            }
         }
 
         return response()->json(['status' => 'success', 'data' => $task->load('users')]);

@@ -6,15 +6,17 @@
         <div class="logo-text">
           <img [src]="getLogoUrl()" alt="Media Glow" class="brand-logo-img" />
           <span class="brand-name">{{ translationService.translate('brand') }}</span>
-          <span class="studio-badge">STUDIO</span>
+          <span class="studio-badge">{{ getStudioBadge() }}</span>
           <span class="dot"></span>
         </div>
         <p>{{ getFooterDesc() }}</p>
         <div class="social-row">
-          <a [href]="getSocial('instagram', 'https://instagram.com')" target="_blank" rel="noopener" aria-label="Instagram" class="social-btn social-ig"><i class="fa-brands fa-instagram"></i></a>
-          <a [href]="getSocial('linkedin', 'https://linkedin.com')" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-btn social-li"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a [href]="getSocial('twitter', 'https://twitter.com')" target="_blank" rel="noopener" aria-label="Twitter" class="social-btn social-tw"><i class="fa-brands fa-x-twitter"></i></a>
-          <a [href]="getSocial('whatsapp', 'https://wa.me/201000000000')" target="_blank" rel="noopener" aria-label="WhatsApp" class="social-btn social-wa"><i class="fa-brands fa-whatsapp"></i></a>
+          <a *ngIf="getSocial('facebook', 'https://facebook.com/mediaglowagency')" [href]="getSocial('facebook', 'https://facebook.com/mediaglowagency')" target="_blank" rel="noopener" aria-label="Facebook" class="social-btn social-fb"><i class="fa-brands fa-facebook-f"></i></a>
+          <a *ngIf="getSocial('instagram', 'https://instagram.com/mediaglowagency')" [href]="getSocial('instagram', 'https://instagram.com/mediaglowagency')" target="_blank" rel="noopener" aria-label="Instagram" class="social-btn social-ig"><i class="fa-brands fa-instagram"></i></a>
+          <a *ngIf="getSocial('tiktok', 'https://tiktok.com/@mediaglowagency')" [href]="getSocial('tiktok', 'https://tiktok.com/@mediaglowagency')" target="_blank" rel="noopener" aria-label="TikTok" class="social-btn social-tt"><i class="fa-brands fa-tiktok"></i></a>
+          <a *ngIf="getSocial('whatsapp', 'https://wa.me/201022679250')" [href]="getSocial('whatsapp', 'https://wa.me/201022679250')" target="_blank" rel="noopener" aria-label="WhatsApp" class="social-btn social-wa"><i class="fa-brands fa-whatsapp"></i></a>
+          <a *ngIf="getSocial('linkedin', '')" [href]="getSocial('linkedin', '')" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-btn social-li"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a *ngIf="getSocial('twitter', '')" [href]="getSocial('twitter', '')" target="_blank" rel="noopener" aria-label="Twitter" class="social-btn social-tw"><i class="fa-brands fa-x-twitter"></i></a>
         </div>
       </div>
 
@@ -48,9 +50,9 @@
       <div class="newsletter-info">
         <div class="newsletter-badge">
           <i class="fa-solid fa-paper-plane icon-twinkle"></i>
-          <span>{{ translationService.currentLang() === 'ar' ? 'النشرة البريدية الإبداعية' : 'VIP CREATIVE NEWSLETTER' }}</span>
+          <span>{{ getNewsletterBadge() }}</span>
         </div>
-        <h3>{{ translationService.currentLang() === 'ar' ? 'كن أول من يطّلع على أحدث إنتاجاتنا واستراتيجيات النمو' : 'Stay Ahead with Exclusive Production Insights & Industry Trends' }}</h3>
+        <h3>{{ getNewsletterTitle() }}</h3>
       </div>
       <div class="newsletter-form-wrap">
         <div *ngIf="newsletterSuccess" class="newsletter-success-msg">

@@ -305,8 +305,8 @@ import { ConfirmService } from '../../services/confirm.service';
             </div>
 
             <!-- Subtasks Checklist Section (الخطوات والمهام الفرعية) -->
-            <div class="client-subtasks-box" *ngIf="task.subtasks && task.subtasks.length > 0" style="margin-top:10px; background:rgba(99,102,241,0.06); border:1px dashed rgba(99,102,241,0.25); border-radius: 8px; padding:10px 14px;">
-              <div style="font-size:0.78rem; font-weight:800; color:var(--violet-light, #818cf8); margin-bottom:6px; display:flex; align-items:center; justify-content:space-between;">
+            <div class="client-subtasks-box" *ngIf="task.subtasks && task.subtasks.length > 0" style="margin-top:10px; background:rgba(44,170,160,0.06); border:1px dashed rgba(44,170,160,0.25); border-radius: 8px; padding:10px 14px;">
+              <div style="font-size:0.78rem; font-weight:800; color:var(--violet-light, #5eead4); margin-bottom:6px; display:flex; align-items:center; justify-content:space-between;">
                 <span><i class="fa-solid fa-list-check"></i> الخطوات الفرعية ({{ getCompletedSubtasksCount(task) }}/{{ task.subtasks.length }})</span>
               </div>
               <div style="display:flex; flex-direction:column; gap:6px;">
@@ -639,7 +639,7 @@ import { ConfirmService } from '../../services/confirm.service';
             <div class="drawer-tab-content" *ngIf="activeDrawerTab === 'details'">
 
               <!-- Scope / Description Card (وصف وتفاصيل ومواصفات المهمة أولاً) -->
-              <div class="drawer-card description-hero-card" *ngIf="selectedTask.scope || selectedTask.description" style="border:1px solid rgba(99,102,241,0.25); background:linear-gradient(135deg, rgba(99,102,241,0.06), rgba(6,182,212,0.06)); padding:18px; border-radius:8px;">
+              <div class="drawer-card description-hero-card" *ngIf="selectedTask.scope || selectedTask.description" style="border:1px solid rgba(44,170,160,0.25); background:linear-gradient(135deg, rgba(44,170,160,0.06), rgba(6,182,212,0.06)); padding:18px; border-radius:8px;">
                 <div class="dc-head" style="font-size:0.95rem; font-weight:800; color:var(--violet-light); margin-bottom:10px; display:flex; align-items:center; gap:8px;">
                   <i class="fa-solid fa-file-lines"></i> وصف وتفاصيل المهمة
                 </div>
@@ -647,9 +647,9 @@ import { ConfirmService } from '../../services/confirm.service';
               </div>
 
               <!-- Parent Task Info Card (When viewing a subtask) -->
-              <div class="drawer-card parent-task-link-card" *ngIf="selectedTask.parent_id || selectedTask.parent" (click)="openTaskDetail(selectedTask.parent || findParentTask(selectedTask.parent_id))" style="cursor:pointer; background:rgba(99,102,241,0.06); border:1px solid rgba(99,102,241,0.25); transition:all 0.2s;" title="انقر لعرض المهمة الرئيسية المرتبطة">
+              <div class="drawer-card parent-task-link-card" *ngIf="selectedTask.parent_id || selectedTask.parent" (click)="openTaskDetail(selectedTask.parent || findParentTask(selectedTask.parent_id))" style="cursor:pointer; background:rgba(44,170,160,0.06); border:1px solid rgba(44,170,160,0.25); transition:all 0.2s;" title="انقر لعرض المهمة الرئيسية المرتبطة">
                 <div class="dc-head flex align-items-center justify-content-between" style="margin-bottom:6px;">
-                  <span style="color:var(--violet-light, #818cf8); font-weight:800; font-size:0.88rem;">
+                  <span style="color:var(--violet-light, #5eead4); font-weight:800; font-size:0.88rem;">
                     <i class="fa-solid fa-code-branch"></i> المهمة الرئيسية المرتبطة
                   </span>
                   <span style="font-size:0.75rem; color:var(--text-2); display:flex; align-items:center; gap:4px;">
@@ -662,7 +662,7 @@ import { ConfirmService } from '../../services/confirm.service';
               </div>
 
               <!-- Client Review Interactive Actions (للعميل أو الإدارة نيابة عن العميل) -->
-              <div class="drawer-card client-review-actions-card" *ngIf="isClient() || canApproveOnBehalfOfClient(selectedTask)" style="background:linear-gradient(135deg, rgba(6,182,212,0.12), rgba(99,102,241,0.12)); border:1px solid rgba(6,182,212,0.3); border-radius: 8px; padding:16px;">
+              <div class="drawer-card client-review-actions-card" *ngIf="isClient() || canApproveOnBehalfOfClient(selectedTask)" style="background:linear-gradient(135deg, rgba(6,182,212,0.12), rgba(44,170,160,0.12)); border:1px solid rgba(6,182,212,0.3); border-radius: 8px; padding:16px;">
                 <div class="dc-head" style="color:#67e8f9; font-weight:800; font-size:0.95rem; margin-bottom:8px;">
                   <i class="fa-solid fa-stamp"></i> حالة اعتماد وتفاعل العميل
                 </div>
@@ -750,9 +750,9 @@ import { ConfirmService } from '../../services/confirm.service';
               </div>
 
               <!-- Deal Plan & Monthly Brief Card (خطة الشهر المعتمدة وبريف التعاقد) -->
-              <div class="drawer-card deal-plan-brief-card" *ngIf="selectedTask.deal && hasDealAttachments(selectedTask.deal)" style="background:linear-gradient(135deg, rgba(99,102,241,0.08), rgba(16,185,129,0.08)); border:1px solid rgba(99,102,241,0.25); border-radius:8px; padding:16px;">
+              <div class="drawer-card deal-plan-brief-card" *ngIf="selectedTask.deal && hasDealAttachments(selectedTask.deal)" style="background:linear-gradient(135deg, rgba(44,170,160,0.08), rgba(16,185,129,0.08)); border:1px solid rgba(44,170,160,0.25); border-radius:8px; padding:16px;">
                 <div class="dc-head flex align-items-center justify-content-between" style="margin-bottom:10px;">
-                  <span style="color:var(--violet-light, #a5b4fc); font-weight:800; font-size:0.9rem; display:flex; align-items:center; gap:8px;">
+                  <span style="color:var(--violet-light, #5eead4); font-weight:800; font-size:0.9rem; display:flex; align-items:center; gap:8px;">
                     <i class="fa-solid fa-folder-open"></i> خطة الشهر المعتمدة وبريف التعاقد (Deal Plan & Brief)
                   </span>
                   <span style="font-size:0.75rem; color:var(--text-2); background:rgba(255,255,255,0.05); padding:2px 8px; border-radius:6px;">
@@ -778,7 +778,7 @@ import { ConfirmService } from '../../services/confirm.service';
                       </div>
                     </div>
                     <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-                      <a [href]="getFileUrl(dAtt)" target="_blank" style="background:rgba(99,102,241,0.15); color:var(--violet-light); border:1px solid rgba(99,102,241,0.3); padding:5px 10px; border-radius:6px; font-size:0.75rem; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">
+                      <a [href]="getFileUrl(dAtt)" target="_blank" style="background:rgba(44,170,160,0.15); color:var(--violet-light); border:1px solid rgba(44,170,160,0.3); padding:5px 10px; border-radius:6px; font-size:0.75rem; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">
                         <i class="fa-solid fa-arrow-up-right-from-square"></i> معاينة
                       </a>
                       <a [href]="getDownloadUrl(dAtt)" download style="background:rgba(16,185,129,0.15); color:#34d399; border:1px solid rgba(16,185,129,0.3); padding:5px 10px; border-radius:6px; font-size:0.75rem; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">
@@ -942,8 +942,8 @@ import { ConfirmService } from '../../services/confirm.service';
 
                 <!-- Dual Upload Buttons: Images and Word/PDF Documents -->
                 <div class="upload-dual-actions" *ngIf="!isClient()" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;">
-                  <button type="button" class="btn-att-dual" (click)="imgFileInput.click()" style="display:flex; align-items:center; justify-content:center; gap:8px; padding:12px 14px; border-radius:8px; background:rgba(99,102,241,0.12); border:1px solid rgba(99,102,241,0.3); color:#818cf8; cursor:pointer; font-weight:700; font-size:0.84rem; font-family:inherit; transition:all 0.2s ease;">
-                    <i class="fa-solid fa-image" style="font-size:1.15rem; color:#6366f1;"></i>
+                  <button type="button" class="btn-att-dual" (click)="imgFileInput.click()" style="display:flex; align-items:center; justify-content:center; gap:8px; padding:12px 14px; border-radius:8px; background:rgba(44,170,160,0.12); border:1px solid rgba(44,170,160,0.3); color:#5eead4; cursor:pointer; font-weight:700; font-size:0.84rem; font-family:inherit; transition:all 0.2s ease;">
+                    <i class="fa-solid fa-image" style="font-size:1.15rem; color:#2caaa0;"></i>
                     <span>رفع صورة / مخرج</span>
                   </button>
                   <input type="file" #imgFileInput accept="image/*" (change)="onFileSelected($event)" style="display:none" />
@@ -968,7 +968,7 @@ import { ConfirmService } from '../../services/confirm.service';
               <div class="drawer-card subtasks-embedded-card" *ngIf="(selectedTask.subtasks || []).length > 0">
                 <div class="dc-head flex-between" style="display:flex; justify-content:space-between; align-items:center;">
                   <span style="font-weight:800; color:var(--teal-light, #38bdf8);"><i class="fa-solid fa-list-check"></i> المهام والخطوات الفرعية التابعة للمهمة</span>
-                  <span class="badge-sub-progress" style="background:rgba(99,102,241,0.12); color:var(--violet-light); font-size:0.75rem; font-weight:800; padding:2px 8px; border-radius: 8px; border:1px solid rgba(99,102,241,0.25);">
+                  <span class="badge-sub-progress" style="background:rgba(44,170,160,0.12); color:var(--violet-light); font-size:0.75rem; font-weight:800; padding:2px 8px; border-radius: 8px; border:1px solid rgba(44,170,160,0.25);">
                     {{ getCompletedSubtasksCount(selectedTask) }} من {{ selectedTask.subtasks.length }} مكتملة ({{ getSubtasksProgressPercent(selectedTask) }}%)
                   </span>
                 </div>
@@ -1049,7 +1049,7 @@ import { ConfirmService } from '../../services/confirm.service';
                       *ngIf="showMentionDropdown"
                       style="position:absolute; bottom:calc(100% + 6px); right:0; left:0; max-height:220px; overflow-y:auto; background:#1e1b4b; border:1px solid rgba(139,92,246,0.4); border-radius:12px; box-shadow:0 12px 30px rgba(0,0,0,0.55); z-index:100; backdrop-filter:blur(12px); padding:6px;"
                     >
-                      <div style="padding:6px 10px; font-size:0.75rem; color:#a5b4fc; border-bottom:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; align-items:center;">
+                      <div style="padding:6px 10px; font-size:0.75rem; color:#5eead4; border-bottom:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; align-items:center;">
                         <span><i class="fa-solid fa-at" style="color:var(--violet-light)"></i> إشارة إلى زميل من أي تيم ({{ filteredMentionUsers.length }})</span>
                         <i class="fa-solid fa-xmark" style="cursor:pointer; color:#f43f5e;" (click)="showMentionDropdown = false"></i>
                       </div>
@@ -1060,7 +1060,7 @@ import { ConfirmService } from '../../services/confirm.service';
                         style="display:flex; align-items:center; justify-content:space-between; padding:8px 10px; border-radius:8px; cursor:pointer; margin-top:2px;"
                       >
                         <div style="display:flex; align-items:center; gap:8px;">
-                          <div style="width:28px; height:28px; border-radius:50%; background:linear-gradient(135deg, #6366f1, #a855f7); color:#fff; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:700;">
+                          <div style="width:28px; height:28px; border-radius:50%; background:linear-gradient(135deg, #2caaa0, #a855f7); color:#fff; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:700;">
                             {{ mUser.name ? mUser.name.charAt(0).toUpperCase() : 'U' }}
                           </div>
                           <div>
@@ -1068,7 +1068,7 @@ import { ConfirmService } from '../../services/confirm.service';
                             <div style="font-size:0.72rem; color:#94a3b8;">{{ mUser.email || mUser.role }}</div>
                           </div>
                         </div>
-                        <span style="font-size:0.7rem; font-weight:600; padding:2px 8px; border-radius:6px; background:rgba(99,102,241,0.25); color:#c7d2fe;">
+                        <span style="font-size:0.7rem; font-weight:600; padding:2px 8px; border-radius:6px; background:rgba(44,170,160,0.25); color:#99f6e4;">
                           {{ mUser.department?.name || 'عام' }}
                         </span>
                       </div>
@@ -1084,7 +1084,7 @@ import { ConfirmService } from '../../services/confirm.service';
                         type="button" 
                         class="btn-quick-mention" 
                         (click)="openMentionPicker()"
-                        style="background:rgba(99,102,241,0.15); border:1px solid rgba(99,102,241,0.3); color:#a5b4fc; border-radius:8px; padding:4px 10px; font-size:0.78rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:all 0.2s;"
+                        style="background:rgba(44,170,160,0.15); border:1px solid rgba(44,170,160,0.3); color:#5eead4; border-radius:8px; padding:4px 10px; font-size:0.78rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:all 0.2s;"
                         title="إشارة إلى أي موظف من أي قسم"
                       >
                         <i class="fa-solid fa-at"></i> إشارة لزميل
@@ -1110,7 +1110,7 @@ import { ConfirmService } from '../../services/confirm.service';
               <div class="subtasks-drawer-view" dir="rtl" style="display:flex; flex-direction:column; gap:16px;">
 
                 <!-- Progress & Stats Header -->
-                <div class="subtask-progress-card" style="background:rgba(99,102,241,0.06); padding:16px 18px; border-radius: 8px; border:1px solid rgba(99,102,241,0.2);">
+                <div class="subtask-progress-card" style="background:rgba(44,170,160,0.06); padding:16px 18px; border-radius: 8px; border:1px solid rgba(44,170,160,0.2);">
                   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
                     <strong style="font-size:0.92rem; color:var(--text);"><i class="fa-solid fa-list-check" style="color:var(--violet-light)"></i> إنجاز المهام الفرعية</strong>
                     <span class="subtask-progress-pill" *ngIf="(selectedTask.subtasks || []).length">
@@ -1188,7 +1188,7 @@ import { ConfirmService } from '../../services/confirm.service';
                 </div>
 
                 <!-- Selected Subtask Full Details (Displayed right inside the same drawer) -->
-                <div class="drawer-card" *ngIf="selectedSubtask" style="border:1px solid rgba(99,102,241,0.3); background:rgba(99,102,241,0.03);">
+                <div class="drawer-card" *ngIf="selectedSubtask" style="border:1px solid rgba(44,170,160,0.3); background:rgba(44,170,160,0.03);">
                   <div class="dc-head flex align-items-center justify-content-between">
                     <span><i class="fa-solid fa-circle-info" style="color:var(--violet-light)"></i> تفاصيل المهمة الفرعية: {{ selectedSubtask.title }}</span>
                     <div style="display:flex; align-items:center; gap:6px;">
@@ -1297,7 +1297,7 @@ import { ConfirmService } from '../../services/confirm.service';
 
                     <!-- Dual Upload Buttons for Subtask -->
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
-                      <button type="button" (click)="drawerSubtaskImgInput.click()" style="display:flex; align-items:center; justify-content:center; gap:6px; padding:8px 10px; border-radius:6px; background:rgba(99,102,241,0.12); border:1px solid rgba(99,102,241,0.3); color:#818cf8; cursor:pointer; font-weight:700; font-size:0.78rem; font-family:inherit;">
+                      <button type="button" (click)="drawerSubtaskImgInput.click()" style="display:flex; align-items:center; justify-content:center; gap:6px; padding:8px 10px; border-radius:6px; background:rgba(44,170,160,0.12); border:1px solid rgba(44,170,160,0.3); color:#5eead4; cursor:pointer; font-weight:700; font-size:0.78rem; font-family:inherit;">
                         <i class="fa-solid fa-image"></i> رفع صورة
                       </button>
                       <input type="file" #drawerSubtaskImgInput accept="image/*" (change)="onSubtaskDetailFileSelected($event)" style="display:none" />
@@ -1366,12 +1366,12 @@ import { ConfirmService } from '../../services/confirm.service';
 
                 <div class="activity-timeline-enhanced" *ngIf="taskActivities.length > 0">
                   <div class="act-enhanced-card" *ngFor="let act of taskActivities">
-                    <div class="act-icon-box" [style.background]="act.color || '#6366f1'">
+                    <div class="act-icon-box" [style.background]="act.color || '#2caaa0'">
                       <i class="fa-solid" [class]="act.icon || 'fa-clock-rotate-left'"></i>
                     </div>
                     <div class="act-enhanced-content">
                       <div class="act-enhanced-head">
-                        <span class="act-title-tag" [style.color]="act.color || '#818cf8'">{{ act.action_title || 'نشاط' }}</span>
+                        <span class="act-title-tag" [style.color]="act.color || '#5eead4'">{{ act.action_title || 'نشاط' }}</span>
                         <span class="act-time-pill"><i class="fa-regular fa-clock"></i> {{ act.created_at | date:'yyyy-MM-dd | hh:mm a' }}</span>
                       </div>
                       <div class="act-enhanced-desc">{{ act.description }}</div>
@@ -1412,12 +1412,12 @@ import { ConfirmService } from '../../services/confirm.service';
 
           <div class="activity-timeline-enhanced" *ngIf="taskActivities.length > 0">
             <div class="act-enhanced-card" *ngFor="let act of taskActivities">
-              <div class="act-icon-box" [style.background]="act.color || '#6366f1'">
+              <div class="act-icon-box" [style.background]="act.color || '#2caaa0'">
                 <i class="fa-solid" [class]="act.icon || 'fa-clock-rotate-left'"></i>
               </div>
               <div class="act-enhanced-content">
                 <div class="act-enhanced-head">
-                  <span class="act-title-tag" [style.color]="act.color || '#818cf8'">{{ act.action_title || 'نشاط' }}</span>
+                  <span class="act-title-tag" [style.color]="act.color || '#5eead4'">{{ act.action_title || 'نشاط' }}</span>
                   <span class="act-time-pill"><i class="fa-regular fa-clock"></i> {{ act.created_at | date:'yyyy-MM-dd | hh:mm a' }}</span>
                 </div>
                 <div class="act-enhanced-desc">{{ act.description }}</div>
@@ -1448,7 +1448,7 @@ import { ConfirmService } from '../../services/confirm.service';
         <div class="subtask-detail-modal-body" *ngIf="selectedSubtask" dir="rtl" style="display:flex; flex-direction:column; gap:16px; padding-top:8px;">
 
           <!-- Title & Priority Header Card -->
-          <div class="st-hd-card" style="background:rgba(99,102,241,0.06); padding:16px 18px; border-radius: 8px; border:1px solid rgba(99,102,241,0.2); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div class="st-hd-card" style="background:rgba(44,170,160,0.06); padding:16px 18px; border-radius: 8px; border:1px solid rgba(44,170,160,0.2); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <div>
               <h4 style="margin:0 0 6px 0; font-size:1.05rem; font-weight:800; color:var(--text);">{{ selectedSubtask.title }}</h4>
               <div style="display:flex; align-items:center; gap:8px;">
@@ -1477,7 +1477,7 @@ import { ConfirmService } from '../../services/confirm.service';
           </div>
 
           <!-- Description Section (الوصف أولاً) -->
-          <div class="drawer-card" *ngIf="selectedSubtask.description || selectedSubtask.scope" style="border:1px solid rgba(99,102,241,0.25); background:rgba(99,102,241,0.04);">
+          <div class="drawer-card" *ngIf="selectedSubtask.description || selectedSubtask.scope" style="border:1px solid rgba(44,170,160,0.25); background:rgba(44,170,160,0.04);">
             <div class="dc-head"><i class="fa-solid fa-file-lines" style="color:var(--violet-light);"></i> الوصف والمواصفات التفصيلية</div>
             <div class="dc-body scope-text" style="font-size:0.9rem; line-height:1.7; white-space:pre-wrap;">{{ selectedSubtask.description || selectedSubtask.scope }}</div>
           </div>
@@ -1654,7 +1654,7 @@ import { ConfirmService } from '../../services/confirm.service';
 
             <!-- Selected Assignees Chips -->
             <div class="subtask-assigned-chips" *ngIf="subtaskForm.user_ids.length" style="display:flex; flex-wrap:wrap; gap:6px;">
-              <span class="tc-chip" *ngFor="let uid of subtaskForm.user_ids" style="background:rgba(99,102,241,0.15); color:#818cf8; padding:4px 10px; border-radius:8px; font-size:0.75rem; display:inline-flex; align-items:center; gap:6px;">
+              <span class="tc-chip" *ngFor="let uid of subtaskForm.user_ids" style="background:rgba(44,170,160,0.15); color:#5eead4; padding:4px 10px; border-radius:8px; font-size:0.75rem; display:inline-flex; align-items:center; gap:6px;">
                 <i class="fa-solid fa-user"></i> {{ getUserName(uid) }}
                 <i class="fa-solid fa-xmark remove-chip" (click)="removeSubtaskUser(uid)" style="cursor:pointer; color:#f43f5e"></i>
               </span>
@@ -1673,7 +1673,7 @@ import { ConfirmService } from '../../services/confirm.service';
                 </div>
               </div>
               <div class="st-img-preview" *ngIf="subtaskFilePreview" style="margin-top:10px; text-align:center;">
-                <img [src]="subtaskFilePreview" style="max-height:120px; border-radius: 8px; border:1px solid rgba(99,102,241,0.3);" alt="Preview">
+                <img [src]="subtaskFilePreview" style="max-height:120px; border-radius: 8px; border:1px solid rgba(44,170,160,0.3);" alt="Preview">
               </div>
             </div>
 
@@ -1718,7 +1718,7 @@ import { ConfirmService } from '../../services/confirm.service';
                 </div>
 
                 <!-- Standalone Task Option -->
-                <div class="fg full" style="background:rgba(99,102,241,0.06); border:1px solid rgba(99,102,241,0.25); border-radius: 8px; padding:12px;">
+                <div class="fg full" style="background:rgba(44,170,160,0.06); border:1px solid rgba(44,170,160,0.25); border-radius: 8px; padding:12px;">
                   <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:#fff; font-weight:700; margin:0;">
                     <input type="checkbox" formControlName="is_standalone" style="accent-color:var(--violet); width:18px; height:18px;" />
                     <span>مهمة مباشرة ومستقلة بدون صفقة (Standalone Task)</span>
@@ -1825,7 +1825,7 @@ import { ConfirmService } from '../../services/confirm.service';
                   <label>مرفقات وصور المهمة (يمكن رفع أكثر من ملف)</label>
                   <input type="file" multiple (change)="onCreateTaskFilesSelected($event)" style="padding:8px; background:var(--bg-input); border:1px solid var(--border); border-radius:var(--r); color:var(--text-2); font-size:0.82rem; width:100%; box-sizing:border-box;" />
                   <div *ngIf="createTaskFiles.length > 0" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
-                    <span *ngFor="let f of createTaskFiles; let fIdx = index" style="background:rgba(99,102,241,0.15); color:var(--violet-light); border:1px solid rgba(99,102,241,0.3); padding:3px 8px; border-radius:6px; font-size:0.74rem; display:inline-flex; align-items:center; gap:6px;">
+                    <span *ngFor="let f of createTaskFiles; let fIdx = index" style="background:rgba(44,170,160,0.15); color:var(--violet-light); border:1px solid rgba(44,170,160,0.3); padding:3px 8px; border-radius:6px; font-size:0.74rem; display:inline-flex; align-items:center; gap:6px;">
                       <i class="fa-solid fa-paperclip"></i> {{ f.name }}
                       <i class="fa-solid fa-xmark" (click)="removeCreateTaskFile(fIdx)" style="cursor:pointer; color:#f87171;"></i>
                     </span>
@@ -1958,7 +1958,7 @@ import { ConfirmService } from '../../services/confirm.service';
       right: 14px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--violet, #818cf8);
+      color: var(--violet, #5eead4);
       font-size: 0.95rem;
       pointer-events: none;
     }
@@ -1976,8 +1976,8 @@ import { ConfirmService } from '../../services/confirm.service';
       transition: all 0.2s ease;
     }
     .toolbar-search-input:focus {
-      border-color: var(--violet, #6366f1);
-      box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+      border-color: var(--violet, #2caaa0);
+      box-shadow: 0 0 0 3px rgba(44,170,160,0.2);
     }
     .btn-clear-search {
       position: absolute;
@@ -2022,9 +2022,9 @@ import { ConfirmService } from '../../services/confirm.service';
       background: rgba(255, 255, 255, 0.08);
     }
     .type-tab-btn.active {
-      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      background: linear-gradient(135deg, #2caaa0 0%, #8b5cf6 100%);
       color: #fff !important;
-      box-shadow: 0 2px 10px rgba(99, 102, 241, 0.4);
+      box-shadow: 0 2px 10px rgba(44, 170, 160, 0.4);
     }
     .type-tab-btn .tab-count {
       display: inline-block;
@@ -2062,7 +2062,7 @@ import { ConfirmService } from '../../services/confirm.service';
     .btn-trigger-filters {
       padding: 11px 22px;
       border-radius: 8px;
-      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      background: linear-gradient(135deg, #2caaa0 0%, #8b5cf6 100%);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #ffffff !important;
       font-size: 0.9rem;
@@ -2073,15 +2073,15 @@ import { ConfirmService } from '../../services/confirm.service';
       align-items: center;
       gap: 10px;
       transition: all 0.25s ease;
-      box-shadow: 0 4px 18px rgba(99, 102, 241, 0.4);
+      box-shadow: 0 4px 18px rgba(44, 170, 160, 0.4);
     }
     .btn-trigger-filters:hover {
-      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      background: linear-gradient(135deg, #1a756e 0%, #7c3aed 100%);
       transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6);
+      box-shadow: 0 8px 25px rgba(44, 170, 160, 0.6);
     }
     .btn-trigger-filters.has-active {
-      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      background: linear-gradient(135deg, #1a756e 0%, #7c3aed 100%);
       border-color: rgba(255, 255, 255, 0.4);
       box-shadow: 0 6px 22px rgba(124, 58, 237, 0.5);
     }
@@ -2091,7 +2091,7 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     .btn-trigger-filters .active-badge {
       background: #ffffff;
-      color: #4f46e5;
+      color: #1a756e;
       font-size: 0.78rem;
       font-weight: 900;
       padding: 2px 9px;
@@ -2121,18 +2121,18 @@ import { ConfirmService } from '../../services/confirm.service';
       max-height: 90vh;
       border-radius: 8px;
       background: linear-gradient(165deg, rgba(15, 16, 38, 0.98) 0%, rgba(8, 9, 24, 0.99) 100%);
-      border: 1px solid rgba(99, 102, 241, 0.28);
+      border: 1px solid rgba(44, 170, 160, 0.28);
       display: flex;
       flex-direction: column;
       animation: modalFadeInScale 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(99, 102, 241, 0.15);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(44, 170, 160, 0.15);
       overflow: hidden;
       margin: auto;
       position: relative;
     }
     :host-context(body.light-theme) .filter-drawer-content {
       background: #ffffff !important;
-      border: 1px solid rgba(99, 102, 241, 0.2) !important;
+      border: 1px solid rgba(44, 170, 160, 0.2) !important;
       box-shadow: 0 25px 70px rgba(15, 23, 42, 0.2) !important;
     }
     .drawer-header {
@@ -2151,7 +2151,7 @@ import { ConfirmService } from '../../services/confirm.service';
       color: #fff;
     }
     .dh-title .icon-violet {
-      color: var(--violet, #818cf8);
+      color: var(--violet, #5eead4);
     }
     .btn-close-drawer {
       background: rgba(255,255,255,0.06);
@@ -2186,7 +2186,7 @@ import { ConfirmService } from '../../services/confirm.service';
     .filter-label {
       font-size: 0.85rem;
       font-weight: 700;
-      color: var(--violet-light, #a5b4fc);
+      color: var(--violet-light, #5eead4);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -2201,7 +2201,7 @@ import { ConfirmService } from '../../services/confirm.service';
       flex: 1;
       padding: 12px;
       border-radius: 8px;
-      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      background: linear-gradient(135deg, #2caaa0, #1a756e);
       color: #fff;
       font-size: 0.88rem;
       font-weight: 800;
@@ -2211,12 +2211,12 @@ import { ConfirmService } from '../../services/confirm.service';
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 4px 16px rgba(99,102,241,0.35);
+      box-shadow: 0 4px 16px rgba(44,170,160,0.35);
       transition: all 0.2s ease;
     }
     .btn-apply-filters:hover {
       transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(99,102,241,0.5);
+      box-shadow: 0 6px 20px rgba(44,170,160,0.5);
     }
     .btn-clear-drawer {
       padding: 12px 18px;
@@ -2242,8 +2242,8 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     ::ng-deep .prime-luxury-dropdown:hover,
     ::ng-deep .prime-luxury-dropdown.p-inputwrapper-focus {
-      border-color: var(--violet, #6366f1) !important;
-      box-shadow: 0 0 0 3px rgba(99,102,241,0.2) !important;
+      border-color: var(--violet, #2caaa0) !important;
+      box-shadow: 0 0 0 3px rgba(44,170,160,0.2) !important;
     }
     ::ng-deep .prime-luxury-dropdown .p-dropdown-label {
       padding: 9px 14px !important;
@@ -2254,7 +2254,7 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     ::ng-deep .prime-luxury-dropdown .p-dropdown-trigger {
       width: 2.5rem !important;
-      color: var(--violet-light, #a5b4fc) !important;
+      color: var(--violet-light, #5eead4) !important;
     }
     ::ng-deep .p-dropdown-panel,
     ::ng-deep .p-connected-overlay,
@@ -2300,7 +2300,7 @@ import { ConfirmService } from '../../services/confirm.service';
       top: 50% !important;
       margin-top: 0 !important;
       transform: translateY(-50%) !important;
-      color: #818cf8 !important;
+      color: #5eead4 !important;
       font-size: 0.9rem !important;
       pointer-events: none !important;
       z-index: 5 !important;
@@ -2316,7 +2316,7 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     ::ng-deep .p-dropdown-panel .p-dropdown-items .p-dropdown-item:hover,
     ::ng-deep .p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight {
-      background: rgba(99,102,241,0.2) !important;
+      background: rgba(44,170,160,0.2) !important;
       color: #ffffff !important;
     }
     .btn-reset-filters {
@@ -2392,8 +2392,8 @@ import { ConfirmService } from '../../services/confirm.service';
     .btn-new-task:hover { box-shadow: 0 8px 28px var(--violet-glow); }
 
     .tb-icon-badge.client-badge-icon {
-      background: linear-gradient(135deg, #6366f1, #06b6d4);
-      box-shadow: 0 4px 20px rgba(99,102,241,0.35);
+      background: linear-gradient(135deg, #2caaa0, #06b6d4);
+      box-shadow: 0 4px 20px rgba(44,170,160,0.35);
     }
 
     /* ── CLIENT STATS & TOOLBAR ── */
@@ -2413,8 +2413,8 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     .client-stat-pill span { font-weight: 800; color: var(--text); }
     .client-stat-pill:hover, .client-stat-pill.active {
-      border-color: var(--violet, #6366f1);
-      box-shadow: 0 4px 12px rgba(99,102,241,0.15);
+      border-color: var(--violet, #2caaa0);
+      box-shadow: 0 4px 12px rgba(44,170,160,0.15);
       color: var(--text);
     }
     .client-stat-pill.amber-glow {
@@ -2472,7 +2472,7 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     .client-search-input:focus {
       border-color: var(--violet);
-      box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+      box-shadow: 0 0 0 3px rgba(44,170,160,0.2);
     }
     .btn-clear-search {
       position: absolute;
@@ -2526,7 +2526,7 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     .client-deal-select:focus {
       border-color: var(--violet);
-      box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+      box-shadow: 0 0 0 3px rgba(44,170,160,0.2);
     }
 
     .client-filter-tabs {
@@ -2556,10 +2556,10 @@ import { ConfirmService } from '../../services/confirm.service';
       color: var(--text);
     }
     .c-tab.active {
-      background: linear-gradient(135deg, var(--violet), #4f46e5);
+      background: linear-gradient(135deg, var(--violet), #1a756e);
       color: #ffffff !important;
       border-color: transparent;
-      box-shadow: 0 4px 14px rgba(99,102,241,0.35);
+      box-shadow: 0 4px 14px rgba(44,170,160,0.35);
     }
     .c-tab-amber.active {
       background: linear-gradient(135deg, #f59e0b, #d97706);
@@ -2605,7 +2605,7 @@ import { ConfirmService } from '../../services/confirm.service';
       position: absolute;
       top: 0; left: 0; right: 0;
       height: 4px;
-      background: linear-gradient(90deg, #6366f1, #06b6d4);
+      background: linear-gradient(90deg, #2caaa0, #06b6d4);
       border-radius: 8px 8px 0 0;
     }
     .client-card-item.card-status-pending::before {
@@ -2652,9 +2652,9 @@ import { ConfirmService } from '../../services/confirm.service';
       border: 1px solid rgba(16,185,129,0.3);
     }
     .badge-in-progress {
-      background: rgba(99,102,241,0.12);
-      color: #4f46e5;
-      border: 1px solid rgba(99,102,241,0.3);
+      background: rgba(44,170,160,0.12);
+      color: #1a756e;
+      border: 1px solid rgba(44,170,160,0.3);
     }
     .badge-feedback {
       background: rgba(236,72,153,0.12);
@@ -2666,7 +2666,7 @@ import { ConfirmService } from '../../services/confirm.service';
       font-size: 0.75rem;
       font-weight: 700;
       color: var(--text-2);
-      background: rgba(99,102,241,0.06);
+      background: rgba(44,170,160,0.06);
       padding: 4px 10px;
       border-radius: 8px;
       border: 1px solid var(--border);
@@ -2687,7 +2687,7 @@ import { ConfirmService } from '../../services/confirm.service';
     /* Scope Box */
     .client-scope-box {
       position: relative;
-      background: rgba(99,102,241,0.03);
+      background: rgba(44,170,160,0.03);
       border: 1px solid var(--border);
       border-right: 3px solid var(--violet);
       border-radius: 8px;
@@ -2728,7 +2728,7 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     .att-sec-header i { color: var(--violet); }
     .att-count-badge {
-      background: rgba(99,102,241,0.12);
+      background: rgba(44,170,160,0.12);
       color: var(--violet);
       font-size: 0.7rem;
       padding: 2px 8px;
@@ -2903,7 +2903,7 @@ import { ConfirmService } from '../../services/confirm.service';
       width: 64px;
       height: 64px;
       border-radius: 50%;
-      background: rgba(99,102,241,0.1);
+      background: rgba(44,170,160,0.1);
       color: var(--violet);
       display: flex;
       align-items: center;
@@ -2934,7 +2934,7 @@ import { ConfirmService } from '../../services/confirm.service';
       padding-bottom: 12px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: thin;
-      scrollbar-color: rgba(99, 102, 241, 0.45) rgba(255, 255, 255, 0.04);
+      scrollbar-color: rgba(44, 170, 160, 0.45) rgba(255, 255, 255, 0.04);
     }
     .kanban-board::-webkit-scrollbar {
       height: 9px;
@@ -2944,11 +2944,11 @@ import { ConfirmService } from '../../services/confirm.service';
       border-radius: 8px;
     }
     .kanban-board::-webkit-scrollbar-thumb {
-      background: linear-gradient(90deg, #6366f1, #38bdf8);
+      background: linear-gradient(90deg, #2caaa0, #38bdf8);
       border-radius: 8px;
     }
     .kanban-board::-webkit-scrollbar-thumb:hover {
-      background: linear-gradient(90deg, #818cf8, #0ea5e9);
+      background: linear-gradient(90deg, #5eead4, #0ea5e9);
     }
 
     /* ── COLUMN ─────────────────────────────────────────────────── */
@@ -2966,8 +2966,8 @@ import { ConfirmService } from '../../services/confirm.service';
       backdrop-filter: blur(12px);
     }
     .kanban-col.drag-over {
-      border-color: rgba(99,102,241,0.6);
-      box-shadow: 0 0 0 2px rgba(99,102,241,0.25), 0 8px 32px rgba(99,102,241,0.15);
+      border-color: rgba(44,170,160,0.6);
+      box-shadow: 0 0 0 2px rgba(44,170,160,0.25), 0 8px 32px rgba(44,170,160,0.15);
     }
 
     /* Column Header */
@@ -2975,7 +2975,7 @@ import { ConfirmService } from '../../services/confirm.service';
       padding: 14px 16px;
       display: flex; align-items: center; justify-content: space-between;
       border-bottom: 1px solid var(--border);
-      background: rgba(99, 102, 241, 0.08);
+      background: rgba(44, 170, 160, 0.08);
       border-radius: 8px 8px 0 0;
       border-top: 3px solid var(--col-accent, var(--violet));
     }
@@ -3002,8 +3002,8 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     .col-body::-webkit-scrollbar { width: 7px; }
     .col-body::-webkit-scrollbar-track { background: rgba(10, 11, 28, 0.4); border-radius: 8px; }
-    .col-body::-webkit-scrollbar-thumb { background: linear-gradient(180deg, rgba(99,102,241,0.65), rgba(6,182,212,0.65)); border-radius: 8px; border: 1px solid rgba(10,11,28,0.5); }
-    .col-body::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #818cf8, #22d3ee); box-shadow: 0 0 8px rgba(99,102,241,0.5); }
+    .col-body::-webkit-scrollbar-thumb { background: linear-gradient(180deg, rgba(44,170,160,0.65), rgba(6,182,212,0.65)); border-radius: 8px; border: 1px solid rgba(10,11,28,0.5); }
+    .col-body::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #5eead4, #22d3ee); box-shadow: 0 0 8px rgba(44,170,160,0.5); }
 
     .col-empty {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -3011,7 +3011,7 @@ import { ConfirmService } from '../../services/confirm.service';
       color: var(--text-2); font-size: 0.78rem;
       border: 2px dashed var(--border-v);
       border-radius: 8px; min-height: 80px;
-      background: rgba(99, 102, 241, 0.03);
+      background: rgba(44, 170, 160, 0.03);
     }
     .col-empty i { font-size: 1.2rem; color: var(--violet-light); opacity: 0.85; }
 
@@ -3050,7 +3050,7 @@ import { ConfirmService } from '../../services/confirm.service';
       width: 26px;
       height: 26px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--violet, #6366f1), var(--teal, #06b6d4));
+      background: linear-gradient(135deg, var(--violet, #2caaa0), var(--teal, #06b6d4));
       color: #fff;
       font-size: 0.7rem;
       font-weight: 800;
@@ -3118,7 +3118,7 @@ import { ConfirmService } from '../../services/confirm.service';
       color: #0284c7 !important;
       border-color: #bae6fd !important;
     }
-    .tag-deal { background: var(--violet-soft); color: var(--violet-light); border: 1px solid rgba(99,102,241,0.2); }
+    .tag-deal { background: var(--violet-soft); color: var(--violet-light); border: 1px solid rgba(44,170,160,0.2); }
     .tag-cat  { background: var(--teal-soft);   color: var(--teal-light);   border: 1px solid rgba(6,182,212,0.2); }
 
     /* Card content */
@@ -3137,13 +3137,13 @@ import { ConfirmService } from '../../services/confirm.service';
     :host-context(body.light-theme) .kanban-col,
     :host-context(body.light-theme) .kanban-col {
       background: #ffffff !important;
-      border-color: rgba(99, 102, 241, 0.2) !important;
-      box-shadow: 0 4px 20px -2px rgba(99, 102, 241, 0.08) !important;
+      border-color: rgba(44, 170, 160, 0.2) !important;
+      box-shadow: 0 4px 20px -2px rgba(44, 170, 160, 0.08) !important;
     }
     :host-context(body.light-theme) .col-hd,
     :host-context(body.light-theme) .col-hd {
-      background: rgba(99, 102, 241, 0.05) !important;
-      border-bottom-color: rgba(99, 102, 241, 0.12) !important;
+      background: rgba(44, 170, 160, 0.05) !important;
+      border-bottom-color: rgba(44, 170, 160, 0.12) !important;
     }
     :host-context(body.light-theme) .col-title,
     :host-context(body.light-theme) .col-title {
@@ -3151,30 +3151,30 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     :host-context(body.light-theme) .col-count,
     :host-context(body.light-theme) .col-count {
-      color: #4f46e5 !important;
-      background: rgba(99, 102, 241, 0.1) !important;
-      border-color: rgba(99, 102, 241, 0.2) !important;
+      color: #1a756e !important;
+      background: rgba(44, 170, 160, 0.1) !important;
+      border-color: rgba(44, 170, 160, 0.2) !important;
     }
     :host-context(body.light-theme) .col-empty,
     :host-context(body.light-theme) .col-empty {
       background: rgba(248, 250, 252, 0.8) !important;
-      border-color: rgba(99, 102, 241, 0.2) !important;
+      border-color: rgba(44, 170, 160, 0.2) !important;
       color: #64748b !important;
     }
     :host-context(body.light-theme) .col-empty i,
     :host-context(body.light-theme) .col-empty i {
-      color: #4f46e5 !important;
+      color: #1a756e !important;
     }
     :host-context(body.light-theme) .tk-card,
     :host-context(body.light-theme) .tk-card {
       background: #ffffff !important;
-      border-color: rgba(99, 102, 241, 0.18) !important;
+      border-color: rgba(44, 170, 160, 0.18) !important;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
     }
     :host-context(body.light-theme) .tk-card:hover,
     :host-context(body.light-theme) .tk-card:hover {
       background: #f8fafc !important;
-      border-color: rgba(99, 102, 241, 0.35) !important;
+      border-color: rgba(44, 170, 160, 0.35) !important;
     }
     :host-context(body.light-theme) .tk-title,
     :host-context(body.light-theme) .tk-title {
@@ -3242,22 +3242,22 @@ import { ConfirmService } from '../../services/confirm.service';
     .thumb:hover { transform: scale(1.1); }
     .thumb-more {
       width: 38px; height: 38px; border-radius: 8px;
-      background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3);
+      background: rgba(44,170,160,0.15); border: 1px solid rgba(44,170,160,0.3);
       display: flex; align-items: center; justify-content: center;
       font-size: 0.68rem; font-weight: 700; color: var(--violet-light);
     }
     .tk-subtasks-tag {
       display: inline-flex; align-items: center; gap: 4px;
       font-size: 0.68rem; font-weight: 800;
-      color: var(--violet-light, #818cf8);
-      background: rgba(99, 102, 241, 0.12);
-      border: 1px solid rgba(99, 102, 241, 0.25);
+      color: var(--violet-light, #5eead4);
+      background: rgba(44, 170, 160, 0.12);
+      border: 1px solid rgba(44, 170, 160, 0.25);
       padding: 2px 7px; border-radius: 6px;
     }
     :host-context(body.light-theme) .tk-subtasks-tag {
-      background: rgba(99, 102, 241, 0.1) !important;
-      color: #4f46e5 !important;
-      border-color: rgba(99, 102, 241, 0.3) !important;
+      background: rgba(44, 170, 160, 0.1) !important;
+      color: #1a756e !important;
+      border-color: rgba(44, 170, 160, 0.3) !important;
     }
 
     .drawer-backdrop {
@@ -3278,10 +3278,10 @@ import { ConfirmService } from '../../services/confirm.service';
       max-height: 90vh;
       border-radius: 8px;
       background: linear-gradient(165deg, rgba(15, 16, 38, 0.98) 0%, rgba(8, 9, 24, 0.99) 100%);
-      border: 1px solid rgba(99, 102, 241, 0.28);
+      border: 1px solid rgba(44, 170, 160, 0.28);
       display: flex; flex-direction: column;
       animation: modalFadeInScale 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(99, 102, 241, 0.15);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(44, 170, 160, 0.15);
       transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       overflow: hidden;
       position: relative;
@@ -3289,7 +3289,7 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     :host-context(body.light-theme) .detail-drawer {
       background: #ffffff !important;
-      border: 1px solid rgba(99, 102, 241, 0.2) !important;
+      border: 1px solid rgba(44, 170, 160, 0.2) !important;
       box-shadow: 0 25px 70px rgba(15, 23, 42, 0.2) !important;
     }
     .detail-drawer.is-wide {
@@ -3303,8 +3303,8 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     .icon-action-btn {
       width: 36px; height: 36px; border-radius: 8px;
-      background: rgba(99, 102, 241, 0.1);
-      border: 1px solid rgba(99, 102, 241, 0.25);
+      background: rgba(44, 170, 160, 0.1);
+      border: 1px solid rgba(44, 170, 160, 0.25);
       color: var(--violet-light); cursor: pointer;
       display: flex; align-items: center; justify-content: center;
       font-size: 0.95rem; position: relative;
@@ -3325,7 +3325,7 @@ import { ConfirmService } from '../../services/confirm.service';
       border-color: #f43f5e;
     }
     .icon-action-btn.active-btn {
-      background: var(--violet, #6366f1) !important;
+      background: var(--violet, #2caaa0) !important;
       color: #ffffff !important;
       box-shadow: 0 0 12px var(--violet-glow);
     }
@@ -3339,33 +3339,33 @@ import { ConfirmService } from '../../services/confirm.service';
     .btn-parent-crumb {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 4px 10px; border-radius: 8px;
-      background: rgba(99, 102, 241, 0.12);
-      border: 1px solid rgba(99, 102, 241, 0.28);
-      color: var(--violet-light, #818cf8);
+      background: rgba(44, 170, 160, 0.12);
+      border: 1px solid rgba(44, 170, 160, 0.28);
+      color: var(--violet-light, #5eead4);
       font-size: 0.74rem; font-weight: 700;
       cursor: pointer; transition: all 0.2s; font-family: inherit;
     }
     .btn-parent-crumb:hover {
-      background: var(--violet, #6366f1);
+      background: var(--violet, #2caaa0);
       color: #ffffff;
     }
     :host-context(body.light-theme) .btn-parent-crumb {
-      background: rgba(99, 102, 241, 0.1) !important;
-      color: #4f46e5 !important;
-      border-color: rgba(99, 102, 241, 0.3) !important;
+      background: rgba(44, 170, 160, 0.1) !important;
+      color: #1a756e !important;
+      border-color: rgba(44, 170, 160, 0.3) !important;
     }
     .parent-task-link-card:hover {
-      border-color: var(--violet, #6366f1) !important;
-      background: rgba(99, 102, 241, 0.14) !important;
+      border-color: var(--violet, #2caaa0) !important;
+      background: rgba(44, 170, 160, 0.14) !important;
       transform: translateY(-2px);
     }
     :host-context(body.light-theme) .parent-task-link-card {
-      background: rgba(99, 102, 241, 0.05) !important;
-      border-color: rgba(99, 102, 241, 0.25) !important;
+      background: rgba(44, 170, 160, 0.05) !important;
+      border-color: rgba(44, 170, 160, 0.25) !important;
     }
     :host-context(body.light-theme) .parent-task-link-card:hover {
-      background: rgba(99, 102, 241, 0.12) !important;
-      border-color: #6366f1 !important;
+      background: rgba(44, 170, 160, 0.12) !important;
+      border-color: #2caaa0 !important;
     }
 
     /* Drawer Navigation Tabs */
@@ -3379,7 +3379,7 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     :host-context(body.light-theme) .drawer-nav-tabs {
       background: #f8fafc !important;
-      border-bottom-color: rgba(99, 102, 241, 0.15) !important;
+      border-bottom-color: rgba(44, 170, 160, 0.15) !important;
     }
     .dnav-tab {
       padding: 8px 16px; border-radius: 8px;
@@ -3393,15 +3393,15 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     .dnav-tab:hover {
       color: var(--text, #ffffff);
-      background: rgba(99, 102, 241, 0.08);
+      background: rgba(44, 170, 160, 0.08);
     }
     .dnav-tab.active {
-      background: var(--violet, #6366f1) !important;
+      background: var(--violet, #2caaa0) !important;
       color: #ffffff !important;
-      box-shadow: 0 4px 14px var(--violet-glow, rgba(99, 102, 241, 0.4));
+      box-shadow: 0 4px 14px var(--violet-glow, rgba(44, 170, 160, 0.4));
     }
     :host-context(body.light-theme) .dnav-tab.active {
-      background: #6366f1 !important;
+      background: #2caaa0 !important;
       color: #ffffff !important;
     }
     .dnav-badge {
@@ -3416,20 +3416,20 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     ::ng-deep .prime-grouped-dropdown .p-dropdown {
       width: 100% !important;
-      background: rgba(99, 102, 241, 0.04) !important;
-      border: 1px solid var(--border, rgba(99, 102, 241, 0.2)) !important;
+      background: rgba(44, 170, 160, 0.04) !important;
+      border: 1px solid var(--border, rgba(44, 170, 160, 0.2)) !important;
       border-radius: 8px !important;
     }
     :host-context(body.light-theme) ::ng-deep .prime-grouped-dropdown .p-dropdown {
       background: #ffffff !important;
-      border-color: rgba(99, 102, 241, 0.2) !important;
+      border-color: rgba(44, 170, 160, 0.2) !important;
       color: #0f172a !important;
     }
     ::ng-deep .p-group-header {
       display: flex; align-items: center; gap: 8px;
       font-weight: 800; font-size: 0.8rem;
-      color: var(--violet-light, #6366f1); padding: 8px 12px;
-      background: rgba(99, 102, 241, 0.08); border-radius: 6px;
+      color: var(--violet-light, #2caaa0); padding: 8px 12px;
+      background: rgba(44, 170, 160, 0.08); border-radius: 6px;
     }
     ::ng-deep .p-item-row {
       display: flex; justify-content: space-between; align-items: center;
@@ -3448,7 +3448,7 @@ import { ConfirmService } from '../../services/confirm.service';
       display: flex; align-items: flex-start; justify-content: space-between;
       padding: 22px 26px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(6, 182, 212, 0.04) 100%);
+      background: linear-gradient(135deg, rgba(44, 170, 160, 0.1) 0%, rgba(6, 182, 212, 0.04) 100%);
       flex-shrink: 0;
     }
     .drawer-hd-left { display: flex; align-items: flex-start; gap: 14px; flex: 1; min-width: 0; }
@@ -3470,7 +3470,7 @@ import { ConfirmService } from '../../services/confirm.service';
       font-size: 0.72rem; font-weight: 700;
       padding: 3px 10px; border-radius: 8px;
       background: var(--violet-soft); color: var(--violet-light);
-      border: 1px solid rgba(99, 102, 241, 0.25);
+      border: 1px solid rgba(44, 170, 160, 0.25);
     }
 
     /* Pipeline Progress Switcher */
@@ -3558,15 +3558,15 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     .drawer-body::-webkit-scrollbar { width: 8px; }
     .drawer-body::-webkit-scrollbar-track { background: rgba(10, 11, 28, 0.4); border-radius: 8px; }
-    .drawer-body::-webkit-scrollbar-thumb { background: linear-gradient(180deg, rgba(99, 102, 241, 0.75), rgba(79, 70, 229, 0.9)); border-radius: 8px; border: 1px solid rgba(10, 11, 28, 0.5); }
-    .drawer-body::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #818cf8, #6366f1); box-shadow: 0 0 8px rgba(99, 102, 241, 0.5); }
+    .drawer-body::-webkit-scrollbar-thumb { background: linear-gradient(180deg, rgba(44, 170, 160, 0.75), rgba(26, 117, 110, 0.9)); border-radius: 8px; border: 1px solid rgba(10, 11, 28, 0.5); }
+    .drawer-body::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #5eead4, #2caaa0); box-shadow: 0 0 8px rgba(44, 170, 160, 0.5); }
 
     /* Pricing Hero Card */
     .pricing-hero-card {
       display: grid; grid-template-columns: 1fr auto 1fr auto 1fr;
       align-items: center;
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.08) 0%, rgba(99, 102, 241, 0.08) 100%);
-      border: 1px solid rgba(99, 102, 241, 0.2);
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.08) 0%, rgba(44, 170, 160, 0.08) 100%);
+      border: 1px solid rgba(44, 170, 160, 0.2);
       border-radius: 8px; padding: 16px 18px; gap: 10px;
       margin-bottom: 16px;
     }
@@ -3590,7 +3590,7 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     :host-context(body.light-theme) .subtask-item-clean {
       background: #ffffff !important;
-      border-color: rgba(99, 102, 241, 0.15) !important;
+      border-color: rgba(44, 170, 160, 0.15) !important;
     }
     .subtask-item-clean.completed {
       opacity: 0.65; background: rgba(16, 185, 129, 0.04);
@@ -3603,7 +3603,7 @@ import { ConfirmService } from '../../services/confirm.service';
       cursor: pointer; transition: color 0.2s;
     }
     .st-title-clean:hover {
-      color: var(--violet-light, #818cf8);
+      color: var(--violet-light, #5eead4);
     }
     :host-context(body.light-theme) .st-title-clean { color: #0f172a !important; }
     .st-open-btn {
@@ -3612,13 +3612,13 @@ import { ConfirmService } from '../../services/confirm.service';
       transition: all 0.2s;
     }
     .st-open-btn:hover {
-      color: var(--violet-light); background: rgba(99, 102, 241, 0.1);
+      color: var(--violet-light); background: rgba(44, 170, 160, 0.1);
     }
 
     .btn-open-st-modal {
       padding: 4px 12px; border-radius: 8px;
-      background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.3);
-      color: var(--violet-light, #818cf8); font-size: 0.72rem; font-weight: 700;
+      background: rgba(44, 170, 160, 0.15); border: 1px solid rgba(44, 170, 160, 0.3);
+      color: var(--violet-light, #5eead4); font-size: 0.72rem; font-weight: 700;
       cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
       transition: all 0.2s; font-family: inherit;
     }
@@ -3642,24 +3642,24 @@ import { ConfirmService } from '../../services/confirm.service';
       font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 6px;
       display: inline-flex; align-items: center; gap: 4px;
     }
-    .st-user-tag { background: rgba(99, 102, 241, 0.12); color: #a5b4fc; }
+    .st-user-tag { background: rgba(44, 170, 160, 0.12); color: #5eead4; }
     .st-att-tag { background: rgba(6, 182, 212, 0.12); color: #67e8f9; cursor: pointer; }
     .st-att-tag:hover { text-decoration: underline; }
     .st-dialog-input, .st-dialog-textarea, .st-dialog-select {
-      background: rgba(99, 102, 241, 0.05) !important;
-      border: 1px solid var(--border, rgba(99, 102, 241, 0.2)) !important;
+      background: rgba(44, 170, 160, 0.05) !important;
+      border: 1px solid var(--border, rgba(44, 170, 160, 0.2)) !important;
       border-radius: 8px !important; padding: 10px 14px !important;
       color: var(--text) !important; font-size: 0.85rem !important; font-family: inherit;
     }
     :host-context(body.light-theme) .st-dialog-input,
     :host-context(body.light-theme) .st-dialog-textarea,
     :host-context(body.light-theme) .st-dialog-select {
-      background: #ffffff !important; border-color: rgba(99, 102, 241, 0.2) !important; color: #0f172a !important;
+      background: #ffffff !important; border-color: rgba(44, 170, 160, 0.2) !important; color: #0f172a !important;
     }
     .subtask-progress-pill {
       font-size: 0.72rem; font-weight: 800;
-      color: var(--violet-light); background: rgba(99, 102, 241, 0.1);
-      padding: 3px 10px; border-radius: 8px; border: 1px solid rgba(99, 102, 241, 0.2);
+      color: var(--violet-light); background: rgba(44, 170, 160, 0.1);
+      padding: 3px 10px; border-radius: 8px; border: 1px solid rgba(44, 170, 160, 0.2);
     }
     .subtask-progress-bar {
       width: 100%; height: 6px; border-radius: 8px;
@@ -3681,7 +3681,7 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     :host-context(body.light-theme) .subtask-item {
       background: #ffffff !important;
-      border-color: rgba(99, 102, 241, 0.15) !important;
+      border-color: rgba(44, 170, 160, 0.15) !important;
     }
     .subtask-item.completed {
       opacity: 0.7; background: rgba(16, 185, 129, 0.04);
@@ -3710,11 +3710,11 @@ import { ConfirmService } from '../../services/confirm.service';
     .add-subtask-box { display: flex; gap: 8px; }
     .st-input {
       flex: 1; padding: 10px 14px; border-radius: 8px;
-      background: rgba(99, 102, 241, 0.04); border: 1px solid var(--border);
+      background: rgba(44, 170, 160, 0.04); border: 1px solid var(--border);
       color: var(--text); font-size: 0.82rem; outline: none; font-family: inherit;
     }
     :host-context(body.light-theme) .st-input {
-      background: #ffffff !important; border-color: rgba(99, 102, 241, 0.2) !important; color: #0f172a !important;
+      background: #ffffff !important; border-color: rgba(44, 170, 160, 0.2) !important; color: #0f172a !important;
     }
     .btn-add-st {
       padding: 10px 16px; border-radius: 8px; border: none;
@@ -3743,7 +3743,7 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     :host-context(body.light-theme) .drawer-card {
       background: #ffffff !important;
-      border-color: rgba(99, 102, 241, 0.15) !important;
+      border-color: rgba(44, 170, 160, 0.15) !important;
       box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04) !important;
     }
     .dc-head {
@@ -3757,7 +3757,7 @@ import { ConfirmService } from '../../services/confirm.service';
     .team-chips-grid { display: flex; flex-wrap: wrap; gap: 10px; }
     .team-chip-card {
       display: flex; align-items: center; gap: 10px;
-      background: rgba(99, 102, 241, 0.08); border: 1px solid rgba(99, 102, 241, 0.2);
+      background: rgba(44, 170, 160, 0.08); border: 1px solid rgba(44, 170, 160, 0.2);
       padding: 6px 12px; border-radius: 8px;
     }
     .tc-av {
@@ -3786,7 +3786,7 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     :host-context(body.light-theme) .user-select-input {
       background: #ffffff !important;
-      border-color: rgba(99, 102, 241, 0.2) !important;
+      border-color: rgba(44, 170, 160, 0.2) !important;
       color: #0f172a !important;
     }
 
@@ -3811,7 +3811,7 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     .att-item:hover {
       border-color: var(--violet-light);
-      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.25);
+      box-shadow: 0 4px 16px rgba(44, 170, 160, 0.25);
     }
     .att-img-wrap { position: relative; width: 100%; height: 100%; overflow: hidden; }
     .att-img {
@@ -3998,9 +3998,9 @@ import { ConfirmService } from '../../services/confirm.service';
       justify-content: center;
       font-size: 1.5rem;
       flex-shrink: 0;
-      background: rgba(99, 102, 241, 0.12);
+      background: rgba(44, 170, 160, 0.12);
       color: var(--violet-light);
-      border: 1px solid rgba(99, 102, 241, 0.25);
+      border: 1px solid rgba(44, 170, 160, 0.25);
     }
     .doc-type-pill {
       position: absolute;
@@ -4076,14 +4076,14 @@ import { ConfirmService } from '../../services/confirm.service';
       white-space: nowrap;
     }
     .btn-doc-action.btn-download {
-      background: rgba(99, 102, 241, 0.12);
-      color: #818cf8;
-      border: 1px solid rgba(99, 102, 241, 0.25);
+      background: rgba(44, 170, 160, 0.12);
+      color: #5eead4;
+      border: 1px solid rgba(44, 170, 160, 0.25);
     }
     .btn-doc-action.btn-download:hover {
-      background: #6366f1;
+      background: #2caaa0;
       color: #ffffff;
-      border-color: #6366f1;
+      border-color: #2caaa0;
     }
 
     .btn-doc-action.btn-vis {
@@ -4174,8 +4174,8 @@ import { ConfirmService } from '../../services/confirm.service';
     .history-dialog-container { display: flex; flex-direction: column; gap: 16px; }
     .history-subhd {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 14px; background: rgba(99, 102, 241, 0.06);
-      border-radius: 8px; border: 1px solid rgba(99, 102, 241, 0.18);
+      padding: 10px 14px; background: rgba(44, 170, 160, 0.06);
+      border-radius: 8px; border: 1px solid rgba(44, 170, 160, 0.18);
     }
     .hist-count-pill { font-size: 0.82rem; font-weight: 800; color: var(--violet-light); display: flex; align-items: center; gap: 6px; }
     .hist-tip { font-size: 0.72rem; color: var(--text-2); display: flex; align-items: center; gap: 4px; }
@@ -4192,7 +4192,7 @@ import { ConfirmService } from '../../services/confirm.service';
     }
     :host-context(body.light-theme) .act-enhanced-card {
       background: #ffffff !important;
-      border-color: rgba(99, 102, 241, 0.15) !important;
+      border-color: rgba(44, 170, 160, 0.15) !important;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04) !important;
     }
     .act-icon-box {
@@ -4210,19 +4210,19 @@ import { ConfirmService } from '../../services/confirm.service';
     .act-enhanced-footer { display: flex; align-items: center; }
     .act-author-chip {
       font-size: 0.72rem; font-weight: 700; color: var(--violet-light);
-      background: rgba(99, 102, 241, 0.08); padding: 3px 10px; border-radius: 8px;
+      background: rgba(44, 170, 160, 0.08); padding: 3px 10px; border-radius: 8px;
     }
 
     /* Modern Upload Zone */
     .upload-zone-modern {
       display: flex; align-items: center; gap: 14px;
       padding: 16px; border-radius: 8px;
-      border: 2px dashed rgba(99, 102, 241, 0.3);
-      background: rgba(99, 102, 241, 0.03);
+      border: 2px dashed rgba(44, 170, 160, 0.3);
+      background: rgba(44, 170, 160, 0.03);
       cursor: pointer; transition: all 0.2s;
     }
     .upload-zone-modern:hover {
-      border-color: var(--violet); background: rgba(99, 102, 241, 0.08);
+      border-color: var(--violet); background: rgba(44, 170, 160, 0.08);
     }
     .uz-icon {
       width: 42px; height: 42px; border-radius: 8px;
@@ -4262,7 +4262,7 @@ import { ConfirmService } from '../../services/confirm.service';
       color: var(--text); font-family: inherit; font-size: 0.85rem;
       outline: none; resize: none; transition: all 0.2s;
     }
-    .add-note-box textarea:focus { border-color: var(--violet); background: rgba(99, 102, 241, 0.06); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12); }
+    .add-note-box textarea:focus { border-color: var(--violet); background: rgba(44, 170, 160, 0.06); box-shadow: 0 0 0 3px rgba(44, 170, 160, 0.12); }
     .btn-send-note-modern {
       align-self: flex-end; display: inline-flex; align-items: center; gap: 8px;
       padding: 9px 20px; border-radius: 8px; border: none;
@@ -4270,11 +4270,11 @@ import { ConfirmService } from '../../services/confirm.service';
       color: #fff; font-weight: 700; font-size: 0.82rem; cursor: pointer;
       box-shadow: 0 4px 16px var(--violet-glow); transition: all 0.2s;
     }
-    .mention-user-row:hover { background: rgba(99, 102, 241, 0.22) !important; }
+    .mention-user-row:hover { background: rgba(44, 170, 160, 0.22) !important; }
     ::ng-deep .mention-pill {
-      background: rgba(99, 102, 241, 0.2);
-      color: #a5b4fc;
-      border: 1px solid rgba(99, 102, 241, 0.35);
+      background: rgba(44, 170, 160, 0.2);
+      color: #5eead4;
+      border: 1px solid rgba(44, 170, 160, 0.35);
       padding: 1px 6px;
       border-radius: 6px;
       font-weight: 700;
@@ -4282,30 +4282,30 @@ import { ConfirmService } from '../../services/confirm.service';
       direction: rtl;
     }
     :host-context(body.light-theme) ::ng-deep .mention-pill {
-      background: rgba(99, 102, 241, 0.12);
-      color: #4f46e5;
-      border-color: rgba(99, 102, 241, 0.25);
+      background: rgba(44, 170, 160, 0.12);
+      color: #1a756e;
+      border-color: rgba(44, 170, 160, 0.25);
     }
     :host-context(body.light-theme) .mention-suggestions-box {
       background: #ffffff !important;
-      border: 1px solid rgba(99, 102, 241, 0.25) !important;
+      border: 1px solid rgba(44, 170, 160, 0.25) !important;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15) !important;
     }
     :host-context(body.light-theme) .mention-suggestions-box .mention-user-row:hover {
-      background: rgba(99, 102, 241, 0.08) !important;
+      background: rgba(44, 170, 160, 0.08) !important;
     }
 
     /* ── LIGHT THEME OVERRIDES FOR DETAIL DRAWER ─────────────────────── */
     :host-context(body.light-theme) .detail-drawer,
     :host-context(body.light-theme) .detail-drawer {
       background: #ffffff !important;
-      border: 1px solid rgba(99, 102, 241, 0.2) !important;
+      border: 1px solid rgba(44, 170, 160, 0.2) !important;
       box-shadow: 0 25px 70px rgba(15, 23, 42, 0.18) !important;
     }
     :host-context(body.light-theme) .drawer-hd,
     :host-context(body.light-theme) .drawer-hd {
-      background: rgba(99, 102, 241, 0.05) !important;
-      border-bottom-color: rgba(99, 102, 241, 0.12) !important;
+      background: rgba(44, 170, 160, 0.05) !important;
+      border-bottom-color: rgba(44, 170, 160, 0.12) !important;
     }
     :host-context(body.light-theme) .drawer-title,
     :host-context(body.light-theme) .drawer-title {
@@ -4314,25 +4314,25 @@ import { ConfirmService } from '../../services/confirm.service';
     :host-context(body.light-theme) .pipeline-switcher,
     :host-context(body.light-theme) .pipeline-switcher {
       background: rgba(248, 250, 252, 0.8) !important;
-      border-bottom-color: rgba(99, 102, 241, 0.12) !important;
+      border-bottom-color: rgba(44, 170, 160, 0.12) !important;
     }
     :host-context(body.light-theme) .ps-step,
     :host-context(body.light-theme) .ps-step {
       background: #ffffff !important;
-      border-color: rgba(99, 102, 241, 0.2) !important;
+      border-color: rgba(44, 170, 160, 0.2) !important;
       color: #475569 !important;
     }
     :host-context(body.light-theme) .ps-step.active,
     :host-context(body.light-theme) .ps-step.active {
-      background: #4f46e5 !important;
-      border-color: #4f46e5 !important;
+      background: #1a756e !important;
+      border-color: #1a756e !important;
       color: #ffffff !important;
-      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3) !important;
+      box-shadow: 0 4px 14px rgba(26, 117, 110, 0.3) !important;
     }
     :host-context(body.light-theme) .pricing-hero-card,
     :host-context(body.light-theme) .pricing-hero-card {
-      background: rgba(99, 102, 241, 0.05) !important;
-      border-color: rgba(99, 102, 241, 0.18) !important;
+      background: rgba(44, 170, 160, 0.05) !important;
+      border-color: rgba(44, 170, 160, 0.18) !important;
     }
     :host-context(body.light-theme) .ph-lbl,
     :host-context(body.light-theme) .ph-lbl {
@@ -4345,11 +4345,11 @@ import { ConfirmService } from '../../services/confirm.service';
     :host-context(body.light-theme) .drawer-card,
     :host-context(body.light-theme) .drawer-card {
       background: #f8fafc !important;
-      border-color: rgba(99, 102, 241, 0.15) !important;
+      border-color: rgba(44, 170, 160, 0.15) !important;
     }
     :host-context(body.light-theme) .dc-head,
     :host-context(body.light-theme) .dc-head {
-      color: #4f46e5 !important;
+      color: #1a756e !important;
     }
     :host-context(body.light-theme) .dc-body,
     :host-context(body.light-theme) .dc-body {
@@ -4362,7 +4362,7 @@ import { ConfirmService } from '../../services/confirm.service';
     :host-context(body.light-theme) .upload-zone-modern,
     :host-context(body.light-theme) .upload-zone-modern {
       background: #ffffff !important;
-      border-color: rgba(99, 102, 241, 0.25) !important;
+      border-color: rgba(44, 170, 160, 0.25) !important;
     }
     :host-context(body.light-theme) .uz-text strong,
     :host-context(body.light-theme) .uz-text strong {
@@ -4371,11 +4371,11 @@ import { ConfirmService } from '../../services/confirm.service';
     :host-context(body.light-theme) .note-content,
     :host-context(body.light-theme) .note-content {
       background: #ffffff !important;
-      border-color: rgba(99, 102, 241, 0.15) !important;
+      border-color: rgba(44, 170, 160, 0.15) !important;
     }
     :host-context(body.light-theme) .note-author,
     :host-context(body.light-theme) .note-author {
-      color: #4f46e5 !important;
+      color: #1a756e !important;
     }
     :host-context(body.light-theme) .note-text,
     :host-context(body.light-theme) .note-text {
@@ -4384,7 +4384,7 @@ import { ConfirmService } from '../../services/confirm.service';
     :host-context(body.light-theme) .add-note-box textarea,
     :host-context(body.light-theme) .add-note-box textarea {
       background: #ffffff !important;
-      border-color: rgba(99, 102, 241, 0.2) !important;
+      border-color: rgba(44, 170, 160, 0.2) !important;
       color: #0f172a !important;
     }
     .btn-send-note:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -4400,7 +4400,7 @@ import { ConfirmService } from '../../services/confirm.service';
     .create-modal {
       width: 100%; max-width: 640px;
       background: linear-gradient(90deg, rgba(9, 9, 24, 0.95) 0%, rgba(9, 9, 24, 0.7) 60%, rgba(9, 9, 24, 0.9) 100%);
-      border: 1px solid rgba(99,102,241,0.2);
+      border: 1px solid rgba(44,170,160,0.2);
       border-radius: 8px;
       box-shadow: 0 24px 80px rgba(0,0,0,0.7);
       animation: modalIn 0.25s cubic-bezier(0.16,1,0.3,1);
@@ -4438,8 +4438,8 @@ import { ConfirmService } from '../../services/confirm.service';
     /* PrimeNG Luxury MultiSelect Styling */
     ::ng-deep .prime-luxury-multiselect {
       width: 100% !important;
-      background: rgba(99, 102, 241, 0.05) !important;
-      border: 1px solid var(--border, rgba(99, 102, 241, 0.2)) !important;
+      background: rgba(44, 170, 160, 0.05) !important;
+      border: 1px solid var(--border, rgba(44, 170, 160, 0.2)) !important;
       border-radius: 8px !important;
       padding: 4px 8px !important;
       transition: all 0.2s ease !important;
@@ -4447,8 +4447,8 @@ import { ConfirmService } from '../../services/confirm.service';
     ::ng-deep .prime-luxury-multiselect:hover,
     ::ng-deep .prime-luxury-multiselect.p-multiselect-focus {
       border-color: var(--violet-light) !important;
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18) !important;
-      background: rgba(99, 102, 241, 0.08) !important;
+      box-shadow: 0 0 0 3px rgba(44, 170, 160, 0.18) !important;
+      background: rgba(44, 170, 160, 0.08) !important;
     }
     ::ng-deep .prime-luxury-multiselect .p-multiselect-label {
       padding: 6px 10px !important;
@@ -4460,8 +4460,8 @@ import { ConfirmService } from '../../services/confirm.service';
       gap: 6px !important;
     }
     ::ng-deep .prime-luxury-multiselect .p-multiselect-token {
-      background: linear-gradient(135deg, rgba(99,102,241,0.25), rgba(6,182,212,0.25)) !important;
-      border: 1px solid rgba(99,102,241,0.35) !important;
+      background: linear-gradient(135deg, rgba(44,170,160,0.25), rgba(6,182,212,0.25)) !important;
+      border: 1px solid rgba(44,170,160,0.35) !important;
       color: #ffffff !important;
       border-radius: 8px !important;
       padding: 3px 10px !important;
@@ -4479,7 +4479,7 @@ import { ConfirmService } from '../../services/confirm.service';
     ::ng-deep body > .prime-luxury-multiselect-panel,
     ::ng-deep .p-multiselect-panel {
       background: #10101e !important;
-      border: 1px solid rgba(99, 102, 241, 0.3) !important;
+      border: 1px solid rgba(44, 170, 160, 0.3) !important;
       border-radius: 8px !important;
       box-shadow: 0 20px 60px rgba(0,0,0,0.85) !important;
       backdrop-filter: blur(16px) !important;
@@ -4489,7 +4489,7 @@ import { ConfirmService } from '../../services/confirm.service';
     ::ng-deep .prime-luxury-multiselect-panel .p-multiselect-header,
     ::ng-deep .p-multiselect-panel .p-multiselect-header {
       background: rgba(255,255,255,0.04) !important;
-      border-bottom: 1px solid rgba(99, 102, 241, 0.2) !important;
+      border-bottom: 1px solid rgba(44, 170, 160, 0.2) !important;
       padding: 10px 14px !important;
       border-radius: 8px 8px 0 0 !important;
       display: flex !important;
@@ -4511,7 +4511,7 @@ import { ConfirmService } from '../../services/confirm.service';
     ::ng-deep .p-multiselect-panel .p-inputtext {
       width: 100% !important;
       background: rgba(0, 0, 0, 0.3) !important;
-      border: 1px solid rgba(99, 102, 241, 0.3) !important;
+      border: 1px solid rgba(44, 170, 160, 0.3) !important;
       color: #ffffff !important;
       border-radius: 8px !important;
       padding: 8px 36px 8px 12px !important;
@@ -4527,15 +4527,15 @@ import { ConfirmService } from '../../services/confirm.service';
       left: auto !important;
       top: 50% !important;
       transform: translateY(-50%) !important;
-      color: #818cf8 !important;
+      color: #5eead4 !important;
       font-size: 0.85rem !important;
       pointer-events: none !important;
       z-index: 5 !important;
     }
     ::ng-deep .prime-luxury-multiselect-panel .p-multiselect-item-group,
     ::ng-deep .p-multiselect-panel .p-multiselect-item-group {
-      background: rgba(99, 102, 241, 0.08) !important;
-      color: var(--violet-light, #818cf8) !important;
+      background: rgba(44, 170, 160, 0.08) !important;
+      color: var(--violet-light, #5eead4) !important;
       font-weight: 800 !important;
       font-size: 0.8rem !important;
       padding: 8px 14px !important;
@@ -4552,13 +4552,13 @@ import { ConfirmService } from '../../services/confirm.service';
     ::ng-deep .prime-luxury-multiselect-panel .p-multiselect-item.p-highlight,
     ::ng-deep .p-multiselect-panel .p-multiselect-item:hover,
     ::ng-deep .p-multiselect-panel .p-multiselect-item.p-highlight {
-      background: rgba(99,102,241,0.2) !important;
+      background: rgba(44,170,160,0.2) !important;
       color: #ffffff !important;
     }
     ::ng-deep .prime-luxury-multiselect-panel .p-checkbox .p-checkbox-box,
     ::ng-deep .p-multiselect-panel .p-checkbox .p-checkbox-box {
       border-radius: 6px !important;
-      border-color: rgba(99, 102, 241, 0.4) !important;
+      border-color: rgba(44, 170, 160, 0.4) !important;
       background: rgba(255, 255, 255, 0.05) !important;
     }
 
@@ -4623,13 +4623,13 @@ import { ConfirmService } from '../../services/confirm.service';
     :host-context(body.light-theme) ::ng-deep .prime-luxury-multiselect-panel .p-multiselect-item.p-highlight,
     :host-context(body.light-theme) ::ng-deep .p-multiselect-panel .p-multiselect-item:hover,
     :host-context(body.light-theme) ::ng-deep .p-multiselect-panel .p-multiselect-item.p-highlight {
-      background: rgba(99, 102, 241, 0.12) !important;
-      color: #4f46e5 !important;
+      background: rgba(44, 170, 160, 0.12) !important;
+      color: #1a756e !important;
     }
     :host-context(body.light-theme) ::ng-deep .prime-luxury-multiselect .p-multiselect-token {
-      background: rgba(99, 102, 241, 0.12) !important;
-      color: #4f46e5 !important;
-      border-color: rgba(99, 102, 241, 0.25) !important;
+      background: rgba(44, 170, 160, 0.12) !important;
+      color: #1a756e !important;
+      border-color: rgba(44, 170, 160, 0.25) !important;
     }
     :host-context(body.light-theme) ::ng-deep .prime-luxury-multiselect-panel .p-checkbox .p-checkbox-box,
     :host-context(body.light-theme) ::ng-deep .p-multiselect-panel .p-checkbox .p-checkbox-box,
@@ -4640,8 +4640,8 @@ import { ConfirmService } from '../../services/confirm.service';
     }
 
     .fg input:focus, .fg select:focus, .fg textarea:focus {
-      border-color: var(--violet); background: rgba(99,102,241,0.06);
-      box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+      border-color: var(--violet); background: rgba(44,170,160,0.06);
+      box-shadow: 0 0 0 3px rgba(44,170,160,0.12);
     }
     .fg select option { background: #12121e; color: var(--text); }
     .fg textarea { resize: vertical; }
@@ -4730,6 +4730,41 @@ import { ConfirmService } from '../../services/confirm.service';
       .form-grid { grid-template-columns: 1fr; }
       .fg.full { grid-column: span 1; }
     }
+
+    :host-context(body.light-theme) .create-modal {
+      background: #ffffff !important;
+      border-color: #e2e8f0 !important;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16) !important;
+    }
+    :host-context(body.light-theme) .modal-hd {
+      background: #f8fafc !important;
+      border-bottom-color: #e2e8f0 !important;
+    }
+    :host-context(body.light-theme) .modal-hd h3 {
+      color: #0f172a !important;
+    }
+    :host-context(body.light-theme) .modal-ft {
+      background: #f8fafc !important;
+      border-top-color: #e2e8f0 !important;
+    }
+    :host-context(body.light-theme) .fg input,
+    :host-context(body.light-theme) .fg select,
+    :host-context(body.light-theme) .fg textarea {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    :host-context(body.light-theme) .btn-cancel,
+    :host-context(body.light-theme) .btn-ghost {
+      background: #f1f5f9 !important;
+      border-color: #cbd5e1 !important;
+      color: #334155 !important;
+    }
+    :host-context(body.light-theme) .btn-cancel:hover,
+    :host-context(body.light-theme) .btn-ghost:hover {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
   `]
 })
 export class TasksBoardComponent implements OnInit {
@@ -4762,7 +4797,7 @@ export class TasksBoardComponent implements OnInit {
   ];
 
   columns = [
-    { key: 'new',             title: 'جديد',             color: '#a5b4fc' },
+    { key: 'new',             title: 'جديد',             color: '#5eead4' },
     { key: 'in_progress',     title: 'قيد التنفيذ',     color: '#fbbf24' },
     { key: 'content_creator', title: 'كتابة المحتوى', color: '#f472b6' },
     { key: 'in_review',       title: 'قيد المراجعة',     color: '#67e8f9' },
@@ -5172,7 +5207,7 @@ export class TasksBoardComponent implements OnInit {
       case 'new':
       case 'todo':
       case 'pending':
-        return '#a5b4fc';
+        return '#5eead4';
       case 'in_progress':
       case 'progress':
       case 'active':
@@ -5201,7 +5236,7 @@ export class TasksBoardComponent implements OnInit {
       case 'new':
       case 'todo':
       case 'pending':
-        return 'rgba(129, 140, 248, 0.15)';
+        return 'rgba(94, 234, 212, 0.15)';
       case 'in_progress':
       case 'progress':
       case 'active':
@@ -6412,7 +6447,7 @@ export class TasksBoardComponent implements OnInit {
       case 'plan': return '#ef4444';
       case 'brief': return '#3b82f6';
       case 'contract': return '#10b981';
-      default: return '#6366f1';
+      default: return '#2caaa0';
     }
   }
 

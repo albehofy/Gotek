@@ -20,7 +20,7 @@ class DealController extends Controller
     {
         $user = Auth::user();
 
-        $query = Deal::with(['client', 'creator', 'department', 'salesPerson', 'tasks.users', 'payments', 'attachments.uploader'])->latest();
+        $query = Deal::with(['client', 'creator', 'department', 'salesPerson', 'tasks.users', 'tasks.department', 'tasks.subCategory.department', 'payments', 'attachments.uploader'])->latest();
 
         if ($user->role === 'client') {
             $query->where('client_id', $user->id);

@@ -88,8 +88,8 @@ import { ToastService, ToastMessage } from '../../../services/toast.service';
     }
 
     .toast-info {
-      background: rgba(99, 102, 241, 0.92);
-      border-color: rgba(129, 140, 248, 0.5);
+      background: rgba(44, 170, 160, 0.92);
+      border-color: rgba(94, 234, 212, 0.5);
     }
 
     .toast-icon {
@@ -141,7 +141,7 @@ import { ToastService, ToastMessage } from '../../../services/toast.service';
       background: #d97706 !important;
     }
     :host-context(body.light-theme) .toast-info {
-      background: #4f46e5 !important;
+      background: #1a756e !important;
     }
   `]
 })

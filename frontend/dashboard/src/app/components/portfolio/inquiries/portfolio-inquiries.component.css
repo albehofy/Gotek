@@ -68,13 +68,13 @@
 }
 
 .nav-tab-btn:hover {
-  border-color: rgba(99, 102, 241, 0.4);
+  border-color: rgba(44, 170, 160, 0.4);
   color: var(--text, #ffffff);
 }
 
 .nav-tab-btn.active {
-  background: var(--violet, #6366f1);
-  border-color: var(--violet, #6366f1);
+  background: var(--violet, #2caaa0);
+  border-color: var(--violet, #2caaa0);
   color: #ffffff;
 }
 
@@ -120,7 +120,7 @@
 }
 
 .search-box input:focus {
-  border-color: var(--violet, #6366f1);
+  border-color: var(--violet, #2caaa0);
 }
 
 .filter-actions {
@@ -237,7 +237,7 @@
 }
 
 .table-row-hover:hover {
-  background: rgba(99, 102, 241, 0.04);
+  background: rgba(44, 170, 160, 0.04);
 }
 
 .client-name {
@@ -271,14 +271,14 @@
 }
 
 .contact-line a:hover {
-  color: var(--violet, #818cf8);
+  color: var(--violet, #5eead4);
   text-decoration: underline;
 }
 
 .badge-service {
   display: inline-block;
-  background: rgba(99, 102, 241, 0.12);
-  color: #818cf8;
+  background: rgba(44, 170, 160, 0.12);
+  color: #5eead4;
   font-size: 0.76rem;
   font-weight: 700;
   padding: 3px 10px;
@@ -320,8 +320,8 @@
   transition: all 0.2s ease;
 }
 
-.btn-action.view { background: rgba(99, 102, 241, 0.15); color: #818cf8; }
-.btn-action.view:hover { background: #6366f1; color: #ffffff; }
+.btn-action.view { background: rgba(44, 170, 160, 0.15); color: #5eead4; }
+.btn-action.view:hover { background: #2caaa0; color: #ffffff; }
 
 .btn-action.call { background: rgba(16, 185, 129, 0.15); color: #34d399; }
 .btn-action.call:hover { background: #10b981; color: #ffffff; }
@@ -405,8 +405,8 @@
 }
 
 .form-field input:focus {
-  border-color: var(--violet, #6366f1);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+  border-color: var(--violet, #2caaa0);
+  box-shadow: 0 0 0 3px rgba(44, 170, 160, 0.2);
 }
 
 .hint {
@@ -424,7 +424,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--violet, #6366f1);
+  background: var(--violet, #2caaa0);
   color: #ffffff;
   border: none;
   border-radius: 8px;
@@ -437,7 +437,7 @@
 }
 
 .btn-save-contact:hover:not(:disabled) {
-  background: #4f46e5;
+  background: #1a756e;
   transform: translateY(-1px);
 }
 
@@ -542,7 +542,7 @@
 .info-link {
   font-size: 0.88rem;
   font-weight: 700;
-  color: #818cf8;
+  color: #5eead4;
   text-decoration: none;
 }
 
@@ -630,7 +630,7 @@
 }
 
 .btn-modal-action.email {
-  background: var(--violet, #6366f1);
+  background: var(--violet, #2caaa0);
   color: #ffffff;
   border: none;
 }

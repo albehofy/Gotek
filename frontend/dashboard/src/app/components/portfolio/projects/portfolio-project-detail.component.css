@@ -28,9 +28,9 @@
   align-items: center;
   gap: 8px;
   padding: 8px 16px;
-  background: rgba(99, 102, 241, 0.1);
+  background: rgba(44, 170, 160, 0.1);
   color: var(--violet);
-  border: 1px solid rgba(99, 102, 241, 0.25);
+  border: 1px solid rgba(44, 170, 160, 0.25);
   border-radius: 8px;
   font-size: 0.88rem;
   font-weight: 600;
@@ -40,7 +40,7 @@
 }
 
 .back-btn:hover {
-  background: rgba(99, 102, 241, 0.2);
+  background: rgba(44, 170, 160, 0.2);
 }
 
 .breadcrumb-trail {
@@ -93,8 +93,8 @@
 .category-badge-hero {
   display: inline-block;
   padding: 4px 14px;
-  background: rgba(99, 102, 241, 0.4);
-  border: 1px solid rgba(99, 102, 241, 0.6);
+  background: rgba(44, 170, 160, 0.4);
+  border: 1px solid rgba(44, 170, 160, 0.6);
   border-radius: 8px;
   font-size: 0.75rem;
   font-weight: 700;
@@ -170,7 +170,7 @@
   gap: 14px;
   padding: 18px 24px;
   border-bottom: 1px solid var(--border);
-  background: rgba(99, 102, 241, 0.04);
+  background: rgba(44, 170, 160, 0.04);
 }
 
 .section-icon {
@@ -178,7 +178,7 @@
   color: var(--violet);
   width: 38px;
   height: 38px;
-  background: rgba(99, 102, 241, 0.12);
+  background: rgba(44, 170, 160, 0.12);
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -360,17 +360,17 @@
 
 .tag-chip {
   padding: 5px 14px;
-  background: rgba(99, 102, 241, 0.1);
-  border: 1px solid rgba(99, 102, 241, 0.25);
+  background: rgba(44, 170, 160, 0.1);
+  border: 1px solid rgba(44, 170, 160, 0.25);
   border-radius: 8px;
   font-size: 0.78rem;
-  color: var(--violet-light, #818cf8);
+  color: var(--violet-light, #5eead4);
   font-weight: 600;
 }
 
 /* ── TESTIMONIAL ──────────────────────────────────────────────── */
 .testimonial-section {
-  border-color: rgba(99, 102, 241, 0.2);
+  border-color: rgba(44, 170, 160, 0.2);
 }
 
 .testimonial-card {

@@ -98,7 +98,20 @@ import { catchError } from 'rxjs/operators';
                 <td style="color:var(--text-2); font-weight:600; direction:ltr; text-align:right;">{{ client.phone || client.client_phone || '—' }}</td>
                 <td><span class="badge badge-v">{{ client.deals_count || 0 }} صفقات</span></td>
                 <td style="color:var(--emerald-light); font-weight:700;">{{ (client.total_paid || 0) | number:'1.2-2' }} ج.م</td>
-                <td style="color:var(--rose-light); font-weight:700;">{{ (client.outstanding_balance || 0) | number:'1.2-2' }} ج.م</td>
+                <td>
+                  <ng-container *ngIf="(client.outstanding_balance || 0) < 0; else dueOrSettled">
+                    <span style="color:var(--emerald-light); font-weight:700;">
+                      {{ (client.outstanding_balance * -1) | number:'1.2-2' }} ج.م
+                      <small style="display:block; font-size:0.7rem; color:var(--teal-light);">له عند الشركة</small>
+                    </span>
+                  </ng-container>
+                  <ng-template #dueOrSettled>
+                    <span [style.color]="(client.outstanding_balance || 0) > 0 ? 'var(--rose-light)' : 'var(--text-2)'" style="font-weight:700;">
+                      {{ (client.outstanding_balance || 0) | number:'1.2-2' }} ج.م
+                      <small *ngIf="(client.outstanding_balance || 0) > 0" style="display:block; font-size:0.7rem; color:var(--rose-light);">عليه للشركة</small>
+                    </span>
+                  </ng-template>
+                </td>
                 <td>
                   <span *ngIf="client.is_hold" class="status-badge status-hold">
                     <i class="fa-solid fa-circle-pause"></i> معلق مؤقتاً
@@ -207,6 +220,12 @@ import { catchError } from 'rxjs/operators';
               <input type="text" pInputText formControlName="phone" placeholder="مثال: 01012345678" />
             </div>
 
+            <div class="form-group">
+              <label>رصيد البداية (ج.م)</label>
+              <input type="number" step="0.01" pInputText formControlName="opening_balance" placeholder="موجب (+) عليه للشركة / سالب (-) له عند الشركة" />
+              <span class="field-hint-text">أدخل قيمة موجبة إذا كان على العميل مديونية سابقة، أو سالبة إذا كان له رصيد دائن عند الشركة (0 إذا لم يوجد).</span>
+            </div>
+
             <!-- Client Classification (تصنيف العميل) -->
             <div class="form-group">
               <label>تصنيف العميل (Classification) <span class="required">*</span></label>
@@ -268,7 +287,7 @@ import { catchError } from 'rxjs/operators';
 
     .table-card { padding: 0; overflow: hidden; border-radius: var(--r-lg); background: var(--bg-card); border: 1px solid var(--border); }
     .crm-table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: right; direction: rtl; }
-    .crm-table th { text-align: right; padding: 14px 16px; border-bottom: 1px solid rgba(99, 102, 241, 0.18); color: var(--violet-light); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; background: rgba(99, 102, 241, 0.05); white-space: nowrap; }
+    .crm-table th { text-align: right; padding: 14px 16px; border-bottom: 1px solid rgba(44, 170, 160, 0.18); color: var(--violet-light); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; background: rgba(44, 170, 160, 0.05); white-space: nowrap; }
     .crm-table td { padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 0.86rem; color: var(--text); vertical-align: middle; }
     .crm-table tr:last-child td { border-bottom: none; }
     .crm-table tr:hover td { background: rgba(255,255,255,0.015); }
@@ -276,7 +295,7 @@ import { catchError } from 'rxjs/operators';
 
     .client-code-badge { background: rgba(16, 185, 129, 0.12); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.25); padding: 3px 8px; border-radius: 6px; font-weight: 800; font-family: monospace; font-size: 0.78rem; }
     .client-cell { display: flex; align-items: center; gap: 10px; }
-    .open-client-btn { width: 28px; height: 28px; border-radius: 8px; background: rgba(99, 102, 241, 0.12); border: 1px solid rgba(99, 102, 241, 0.25); color: var(--violet-light); display: flex; align-items: center; justify-content: center; font-size: 0.72rem; cursor: pointer; transition: all 0.2s; flex-shrink: 0; }
+    .open-client-btn { width: 28px; height: 28px; border-radius: 8px; background: rgba(44, 170, 160, 0.12); border: 1px solid rgba(44, 170, 160, 0.25); color: var(--violet-light); display: flex; align-items: center; justify-content: center; font-size: 0.72rem; cursor: pointer; transition: all 0.2s; flex-shrink: 0; }
     .open-client-btn:hover { background: var(--violet); color: #ffffff; transform: scale(1.08); }
     .client-av { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--violet), var(--teal)); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; color: #fff; flex-shrink: 0; }
     .client-name-link { font-weight: 700; color: var(--text); cursor: pointer; text-decoration: none; transition: color 0.2s; }
@@ -326,8 +345,8 @@ import { catchError } from 'rxjs/operators';
     .dialog-footer-actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
     .btn-dialog-cancel { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text-2); padding: 9px 18px; border-radius: 8px; font-weight: 700; font-size: 0.86rem; cursor: pointer; transition: all 0.2s; font-family: inherit; }
     .btn-dialog-cancel:hover { background: rgba(255, 255, 255, 0.1); color: var(--text); }
-    .btn-dialog-submit { background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); border: none; color: #ffffff; padding: 9px 22px; border-radius: 8px; font-weight: 700; font-size: 0.86rem; cursor: pointer; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35); transition: all 0.2s; font-family: inherit; }
-    .btn-dialog-submit:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5); transform: translateY(-1px); }
+    .btn-dialog-submit { background: linear-gradient(135deg, #2caaa0 0%, #1a756e 100%); border: none; color: #ffffff; padding: 9px 22px; border-radius: 8px; font-weight: 700; font-size: 0.86rem; cursor: pointer; box-shadow: 0 4px 14px rgba(44, 170, 160, 0.35); transition: all 0.2s; font-family: inherit; }
+    .btn-dialog-submit:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(44, 170, 160, 0.5); transform: translateY(-1px); }
     .btn-dialog-submit:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
 
     /* ══ LIGHT THEME OVERRIDES FOR CLIENTS LIST ══ */
@@ -340,9 +359,9 @@ import { catchError } from 'rxjs/operators';
     :host-context(body.light-theme) .table-card { background: #ffffff !important; border-color: #e2e8f0 !important; box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04) !important; }
     :host-context(body.light-theme) .crm-table th { background: #f8fafc !important; color: #334155 !important; border-bottom: 2px solid #e2e8f0 !important; }
     :host-context(body.light-theme) .crm-table td { border-bottom: 1px solid #f1f5f9 !important; color: #0f172a !important; }
-    :host-context(body.light-theme) .crm-table tr:hover td { background: rgba(99, 102, 241, 0.04) !important; }
+    :host-context(body.light-theme) .crm-table tr:hover td { background: rgba(44, 170, 160, 0.04) !important; }
     :host-context(body.light-theme) .client-name-link { color: #0f172a !important; }
-    :host-context(body.light-theme) .client-name-link:hover { color: #4f46e5 !important; }
+    :host-context(body.light-theme) .client-name-link:hover { color: #1a756e !important; }
     :host-context(body.light-theme) .action-icon-btn { background: #f8fafc !important; border-color: #cbd5e1 !important; color: #334155 !important; }
     :host-context(body.light-theme) .action-icon-btn:hover { background: #f1f5f9 !important; color: #0f172a !important; }
     :host-context(body.light-theme) .form-group label { color: #334155 !important; }
@@ -403,6 +422,7 @@ export class ClientsListComponent implements OnInit {
       name: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
       phone: [''],
+      opening_balance: [0],
       password: [''],
       client_category: ['normal'],
       is_hold: [false]
@@ -488,6 +508,7 @@ export class ClientsListComponent implements OnInit {
             deals_count: b.deals_count !== undefined ? Number(b.deals_count) : (existing.deals_count || 0),
             total_billed: b.total_billed !== undefined ? Number(b.total_billed) : (existing.total_billed || 0),
             total_paid: b.total_paid !== undefined ? Number(b.total_paid) : (existing.total_paid || 0),
+            opening_balance: b.opening_balance !== undefined ? Number(b.opening_balance) : Number(existing.opening_balance || 0),
             outstanding_balance: b.outstanding_balance !== undefined ? Number(b.outstanding_balance) : (existing.outstanding_balance || 0),
           });
         });
@@ -627,6 +648,7 @@ export class ClientsListComponent implements OnInit {
       name: '',
       email: '',
       phone: '',
+      opening_balance: 0,
       password: '',
       client_category: 'normal',
       is_hold: false
@@ -641,6 +663,7 @@ export class ClientsListComponent implements OnInit {
       name: '',
       email: '',
       phone: '',
+      opening_balance: 0,
       password: 'password123',
       client_category: 'normal',
       is_hold: false
@@ -659,6 +682,7 @@ export class ClientsListComponent implements OnInit {
       name: client.name || client.client_name,
       email: client.email || client.client_email,
       phone: client.phone || client.client_phone || '',
+      opening_balance: Number(client.opening_balance ?? 0),
       password: '',
       client_category: cat,
       is_hold: !!client.is_hold
@@ -683,6 +707,7 @@ export class ClientsListComponent implements OnInit {
       email: formVal.email,
       phone: formVal.phone,
       role: 'client',
+      opening_balance: Number(formVal.opening_balance ?? 0),
       client_category: cat,
       is_vip: cat === 'vip',
       is_hold: formVal.is_hold

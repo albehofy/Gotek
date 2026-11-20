@@ -1,102 +1,624 @@
-<!-- ════════════════════════════════════════════
-     PORTFOLIO — CINEMATIC SELECTED WORKS SHOWCASE
-     ════════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════════════════════════════
+     MEDIA GLOW — CINEMATIC WORKS ARCHIVE (CURATED PORTFOLIO)
+     Ultra-Luxury Minimalist Editorial Aesthetic
+     ══════════════════════════════════════════════════════════════════ -->
 
-<section class="portfolio-hero">
-  <div class="wrap">
-    <div class="badge-award">
-      <i class="fa-solid fa-clapperboard icon-twinkle"></i>
-      <span>{{ getHeroTag() }}</span>
-    </div>
+<div class="portfolio-page">
 
-    <h1>
-      <span>{{ getHeroTitle() }}</span>
-    </h1>
+  <!-- Ambient Cinematic Glow -->
+  <div class="ambient-glow-mesh"></div>
 
-    <p class="lead">
-      {{ getHeroDesc() }}
-    </p>
+  <!-- 1. MONUMENTAL HERO SECTION -->
+  <section class="portfolio-hero">
+    <div class="wrap">
+      
+      <!-- Top Agency Tag -->
+      <div class="hero-eyebrow-badge">
+        <span class="live-beacon"></span>
+        <span class="eyebrow-text">{{ getHeroTag() }}</span>
+        <span class="hud-spec-pill">{{ getHeroHudPill() }}</span>
+      </div>
 
-    <!-- Filter Buttons Row (Pill styling) -->
-    <div class="portfolio-filters">
-      <button 
-        type="button"
-        class="filter-pill" 
-        [class.active]="selectedCategory === 'all'"
-        (click)="filterCategory('all')"
-      >
-        <span>{{ translationService.currentLang() === 'ar' ? 'كل الإنتاجات' : 'All Productions' }}</span>
-      </button>
+      <!-- Monumental Headline -->
+      <h1 class="portfolio-headline">
+        <span>{{ getHeroTitle() }}</span>
+      </h1>
 
-      <button 
-        *ngFor="let cat of categories"
-        type="button"
-        class="filter-pill" 
-        [class.active]="selectedCategory === (cat.id || cat.slug || cat.name)"
-        (click)="filterCategory(cat.id || cat.slug || cat.name)"
-      >
-        <span>{{ getCategoryName(cat) }}</span>
-      </button>
-    </div>
-  </div>
-</section>
+      <p class="portfolio-lead">
+        {{ getHeroDesc() }}
+      </p>
 
-<section class="section section-soft">
-  <div class="wrap">
-
-    <div *ngIf="loading" class="loading-state">
-      <i class="fa-solid fa-spinner fa-spin"></i>
-      <p>{{ translationService.currentLang() === 'ar' ? 'جاري تحميل الإنتاجات...' : 'Loading productions...' }}</p>
-    </div>
-
-    <div *ngIf="!loading && filteredProjects.length" class="cinematic-grid">
-      <a *ngFor="let p of filteredProjects; let i = index" [routerLink]="['/project', p.id]" class="cinema-card">
-        <div class="cinema-thumb">
-          <img *ngIf="p.image || p.main_image" [src]="p.image || p.main_image" [alt]="getProjectTitle(p)" class="cinema-img" />
-          <div *ngIf="!p.image && !p.main_image" class="cinema-placeholder" [class]="'cinema-grad-' + (i % 3 + 1)">
-            <i class="fa-solid fa-clapperboard placeholder-icon"></i>
+      <!-- Key Performance Metrics Strip -->
+      <div class="portfolio-metrics-strip">
+        <ng-container *ngFor="let m of getPortfolioMetrics(); let last = last">
+          <div class="metric-cell">
+            <span class="metric-num num">{{ m.num }}</span>
+            <span class="metric-label">{{ m.label }}</span>
           </div>
-          <div class="cinema-gradient-overlay"></div>
-          <div class="cinema-play-hover"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          <div class="metric-divider" *ngIf="!last"></div>
+        </ng-container>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 2. SPOTLIGHT FLAGSHIP MASTERPIECE BANNER -->
+  <section class="spotlight-section" *ngIf="spotlightProject && selectedCategory === 'all' && !searchQuery">
+    <div class="wrap">
+      <div class="spotlight-container card-interactive">
+        <div class="spotlight-ambient"></div>
+        
+        <div class="spotlight-widescreen">
+          <img 
+            [src]="spotlightProject.image || spotlightProject.main_image" 
+            [alt]="getProjectTitle(spotlightProject)"
+            class="spotlight-cover-img"
+          />
+          <div class="spotlight-gradient-mask"></div>
+
+          <!-- Top HUD Specs -->
+          <div class="spotlight-top-hud">
+            <div class="hud-rec-tag">
+              <span class="rec-dot-pulse"></span>
+              <span>REC • 8K RAW • ANAMORPHIC MASTER</span>
+            </div>
+            <div class="spotlight-award-tag">
+              <i class="fa-solid fa-trophy"></i>
+              <span>{{ getProjectAward(spotlightProject) }}</span>
+            </div>
+          </div>
+
+          <!-- Center Hover Action Button -->
+          <div class="spotlight-hover-trigger" (click)="openQuickPreview(spotlightProject, $event)">
+            <div class="trigger-circle">
+              <i class="fa-solid fa-expand"></i>
+            </div>
+            <span class="trigger-label">{{ translationService.currentLang() === 'ar' ? 'معاينة سريعة' : 'Quick Preview' }}</span>
+          </div>
+
+          <!-- Bottom Content Overlay -->
+          <div class="spotlight-bottom-info">
+            <div class="spotlight-meta-row">
+              <span class="spotlight-cat-badge">
+                <i class="fa-solid fa-clapperboard"></i>
+                {{ getCategoryName(spotlightProject.category) }}
+              </span>
+              <span class="spotlight-client-tag">
+                <i class="fa-solid fa-building-shield"></i>
+                {{ getProjectClient(spotlightProject) }}
+              </span>
+              <span class="spotlight-time-tag">
+                <i class="fa-solid fa-clock"></i>
+                {{ getProjectTimeline(spotlightProject) }}
+              </span>
+            </div>
+
+            <h2 class="spotlight-title">{{ getProjectTitle(spotlightProject) }}</h2>
+            <p class="spotlight-desc">{{ getProjectDesc(spotlightProject) }}</p>
+
+            <div class="spotlight-actions-row">
+              <a [routerLink]="['/project', spotlightProject.id]" class="btn btn-solid spotlight-btn-primary">
+                <span>{{ translationService.currentLang() === 'ar' ? 'استعراض دراسة الحالة الكاملة' : 'Explore Case Study' }}</span>
+                <i class="fa-solid fa-arrow-left arrow-dir"></i>
+              </a>
+              <button type="button" (click)="openQuickPreview(spotlightProject, $event)" class="btn btn-line spotlight-btn-secondary">
+                <i class="fa-regular fa-eye"></i>
+                <span>{{ translationService.currentLang() === 'ar' ? 'معاينة المواصفات' : 'Inspect Specs' }}</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CURATED CONTROL DECK & FILTERS -->
+  <section class="portfolio-controls-section">
+    <div class="wrap">
+      <div class="control-deck-card">
+        
+        <!-- Search & Filter Row -->
+        <div class="deck-top-row">
+          
+          <!-- Live Search Input -->
+          <div class="search-input-box">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input 
+              type="text" 
+              [(ngModel)]="searchQuery" 
+              (ngModelChange)="onSearchChange()"
+              [placeholder]="translationService.currentLang() === 'ar' ? 'ابحث باسم المشروع، العميل، أو الكلمات المفتاحية...' : 'Search by project, client, or specs...'"
+              class="search-text-field"
+            />
+            <button 
+              *ngIf="searchQuery" 
+              type="button" 
+              (click)="searchQuery = ''; onSearchChange()" 
+              class="search-clear-btn"
+              aria-label="Clear search"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <!-- Right Controls: Sort & View Modes -->
+          <div class="deck-tools-group">
+            
+            <!-- Sort Selector -->
+            <div class="sort-dropdown-wrap">
+              <label class="tool-label">
+                <i class="fa-solid fa-arrow-down-short-wide"></i>
+                <span>{{ translationService.currentLang() === 'ar' ? 'الترتيب:' : 'Sort:' }}</span>
+              </label>
+              <select [(ngModel)]="sortBy" (ngModelChange)="setSortBy(sortBy)" class="sort-select-input">
+                <option value="featured">{{ translationService.currentLang() === 'ar' ? 'المشاريع المميزة' : 'Featured Works' }}</option>
+                <option value="newest">{{ translationService.currentLang() === 'ar' ? 'الأحدث إنتاجاً' : 'Latest Released' }}</option>
+                <option value="client">{{ translationService.currentLang() === 'ar' ? 'حسب اسم العميل' : 'By Client' }}</option>
+              </select>
+            </div>
+
+            <!-- View Switcher (Grid vs Showcase) -->
+            <div class="view-mode-toggle">
+              <button 
+                type="button" 
+                class="view-mode-btn" 
+                [class.active]="viewMode === 'grid'"
+                (click)="setViewMode('grid')"
+                [title]="translationService.currentLang() === 'ar' ? 'عرض شبكي' : 'Grid View'"
+                aria-label="Grid View"
+              >
+                <i class="fa-solid fa-grip"></i>
+              </button>
+              <button 
+                type="button" 
+                class="view-mode-btn" 
+                [class.active]="viewMode === 'showcase'"
+                (click)="setViewMode('showcase')"
+                [title]="translationService.currentLang() === 'ar' ? 'عرض شاشات عريضة' : 'Showcase View'"
+                aria-label="Showcase View"
+              >
+                <i class="fa-solid fa-bars-staggered"></i>
+              </button>
+            </div>
+
+          </div>
         </div>
 
-        <div class="cinema-info">
-          <div class="cinema-tag">
-            {{ getCategoryName(p.category) || (translationService.currentLang() === 'ar' ? 'إنتاج سينمائي' : 'Film Production') }}
+        <!-- Category Pills Row -->
+        <div class="category-pills-row">
+          <button 
+            type="button"
+            class="cat-pill"
+            [class.active]="selectedCategory === 'all'"
+            (click)="filterCategory('all')"
+          >
+            <span>{{ translationService.currentLang() === 'ar' ? 'كافة الإنتاجات' : 'All Productions' }}</span>
+            <span class="cat-pill-count num">{{ getCategoryCount('all') }}</span>
+          </button>
+
+          <button 
+            *ngFor="let cat of categories"
+            type="button"
+            class="cat-pill"
+            [class.active]="selectedCategory === (cat.id || cat.slug || cat.name)"
+            (click)="filterCategory(cat.id || cat.slug || cat.name)"
+          >
+            <span>{{ getCategoryName(cat) }}</span>
+            <span class="cat-pill-count num">{{ getCategoryCount(cat.id || cat.slug || cat.name) }}</span>
+          </button>
+        </div>
+
+        <!-- Active Filter Indicator Bar -->
+        <div class="active-query-status" *ngIf="searchQuery || selectedCategory !== 'all'">
+          <span class="status-count">
+            {{ translationService.currentLang() === 'ar' 
+               ? ('تم العثور على ' + filteredProjects.length + ' من أصل ' + projects.length + ' مشروع')
+               : ('Showing ' + filteredProjects.length + ' of ' + projects.length + ' productions') }}
+          </span>
+          <button type="button" class="reset-filter-link" (click)="selectedCategory = 'all'; searchQuery = ''; applyFilterAndSort()">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span>{{ translationService.currentLang() === 'ar' ? 'إعادة ضبط الفلاتر' : 'Reset Filters' }}</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MAIN PRODUCTION ARCHIVE SHOWCASE -->
+  <section class="portfolio-showcase-section">
+    <div class="wrap">
+
+      <!-- Loading State -->
+      <div *ngIf="loading" class="loading-state-box">
+        <div class="cinema-pulse-spinner"></div>
+        <p>{{ translationService.currentLang() === 'ar' ? 'جاري تحميل الأعمال ودراسات الحالة...' : 'Loading Case Studies & Results...' }}</p>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="!loading && !filteredProjects.length" class="empty-state-box card-interactive">
+        <div class="empty-icon-wrap">
+          <i class="fa-regular fa-folder-open"></i>
+        </div>
+        <h3>{{ translationService.currentLang() === 'ar' ? 'لم يتم العثور على نتائج مطابقة' : 'No matching productions found' }}</h3>
+        <p>{{ translationService.currentLang() === 'ar' ? 'جرّب البحث بكلمات أخرى أو اختر تصنيفاً مختلفاً من شريط الفلاتر أعلاه.' : 'Try adjusting your search query or selecting a different category from above.' }}</p>
+        <button type="button" class="btn btn-solid" (click)="selectedCategory = 'all'; searchQuery = ''; applyFilterAndSort()">
+          <span>{{ translationService.currentLang() === 'ar' ? 'عرض جميع الأعمال' : 'View All Works' }}</span>
+        </button>
+      </div>
+
+      <!-- VIEW MODE A: CINEMATIC GRID (3-Columns) -->
+      <div *ngIf="!loading && filteredProjects.length && viewMode === 'grid'" class="master-cinema-grid">
+        <div 
+          *ngFor="let p of filteredProjects; let i = index" 
+          class="cinema-master-card card-interactive"
+        >
+          <!-- Media Viewport -->
+          <div class="cinema-media-frame">
+            <img 
+              [src]="p.image || p.main_image || '/assets/media-glow-card.jpg'" 
+              [alt]="getProjectTitle(p)" 
+              class="card-poster-img"
+              loading="lazy"
+            />
+            <div class="card-vignette-overlay"></div>
+
+            <!-- Top Overlaid Badges -->
+            <div class="card-top-hud">
+              <span class="hud-client-pill">
+                <i class="fa-solid fa-building"></i>
+                <span>{{ getProjectClient(p) }}</span>
+              </span>
+              <span class="hud-award-pill" *ngIf="p.award">
+                <i class="fa-solid fa-award"></i>
+                <span>{{ getProjectAward(p) }}</span>
+              </span>
+            </div>
+
+            <!-- Center Hover Triggers Cluster -->
+            <div class="card-hover-actions">
+              <a [routerLink]="['/project', p.id]" class="hover-btn primary-action" [title]="translationService.currentLang() === 'ar' ? 'دراسة الحالة الكاملة' : 'View Full Case Study'">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+              <button type="button" class="hover-btn secondary-action" (click)="openQuickPreview(p, $event)" [title]="translationService.currentLang() === 'ar' ? 'معاينة سريعة' : 'Quick Preview'">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+
+            <!-- Bottom Spec Overlay -->
+            <div class="card-bottom-spec">
+              <span class="rec-bullet"></span>
+              <span>{{ (getProjectTags(p)[0]) || 'GROWTH CASE' }}</span>
+              <span class="timeline-meta">&bull; {{ getProjectTimeline(p) }}</span>
+            </div>
           </div>
 
-          <h3>{{ getProjectTitle(p) }}</h3>
-          <p class="cinema-desc">{{ getProjectDesc(p) }}</p>
+          <!-- Card Content Body -->
+          <div class="cinema-card-dossier">
+            
+            <!-- Category & Index -->
+            <div class="dossier-meta-row">
+              <span class="dossier-cat-name">
+                {{ getCategoryName(p.category) }}
+              </span>
+              <span class="dossier-index-num num">#0{{ i + 1 }}</span>
+            </div>
+
+            <!-- Title & Description -->
+            <h3 class="dossier-title">
+              <a [routerLink]="['/project', p.id]">{{ getProjectTitle(p) }}</a>
+            </h3>
+            
+            <p class="dossier-summary">
+              {{ getProjectDesc(p) }}
+            </p>
+
+            <!-- Tags Strip -->
+            <div class="dossier-tags-list">
+              <span *ngFor="let tag of getProjectTags(p)" class="dossier-spec-tag">
+                {{ tag }}
+              </span>
+            </div>
+
+            <!-- Card Bottom Action Link -->
+            <div class="dossier-footer-bar">
+              <a [routerLink]="['/project', p.id]" class="dossier-link-btn">
+                <span>{{ translationService.currentLang() === 'ar' ? 'استعراض دراسة الحالة' : 'Explore Case Study' }}</span>
+                <i class="fa-solid fa-arrow-left arrow-dir"></i>
+              </a>
+
+              <button type="button" class="dossier-quick-btn" (click)="openQuickPreview(p, $event)">
+                <i class="fa-solid fa-sliders"></i>
+                <span>{{ translationService.currentLang() === 'ar' ? 'المواصفات' : 'Specs' }}</span>
+              </button>
+            </div>
+
+          </div>
         </div>
-      </a>
-    </div>
-
-    <!-- Empty State -->
-    <div *ngIf="!loading && !filteredProjects.length" class="empty-state">
-      <i class="fa-regular fa-folder-open"></i>
-      <h3>{{ translationService.currentLang() === 'ar' ? 'لا توجد إنتاجات في هذا التصنيف' : 'No productions found in this category' }}</h3>
-    </div>
-
-  </div>
-</section>
-
-<!-- Masterpiece CTA -->
-<section class="cta" id="contact">
-  <div class="wrap">
-    <div class="cta-inner-card">
-      <div class="cta-ambient-glow"></div>
-      <div class="eyebrow" style="justify-content:center;">
-        <span class="dash"></span> 
-        <span>{{ translationService.translate('cta.eyebrow') }}</span>
       </div>
-      <h2>{{ translationService.translate('cta.title') }}</h2>
-      <p class="sub">{{ translationService.translate('cta.sub') }}</p>
-      <div class="cta-actions">
-        <a routerLink="/contact" class="btn btn-solid cta-main-btn">
-          <span>{{ translationService.translate('cta.btn') }}</span>
-          <i class="fa-solid fa-arrow-left arrow-dir"></i>
-        </a>
+
+      <!-- VIEW MODE B: SHOWCASE VIEW (Wide Editorial Spreads) -->
+      <div *ngIf="!loading && filteredProjects.length && viewMode === 'showcase'" class="master-showcase-stack">
+        <div 
+          *ngFor="let p of filteredProjects; let i = index" 
+          class="showcase-editorial-card card-interactive"
+          [class.card-reverse]="i % 2 === 1"
+        >
+          <!-- Left / Primary Media Frame -->
+          <div class="showcase-media-column">
+            <div class="showcase-media-box">
+              <img 
+                [src]="p.image || p.main_image || '/assets/media-glow-card.jpg'" 
+                [alt]="getProjectTitle(p)" 
+                class="showcase-img"
+                loading="lazy"
+              />
+              <div class="showcase-vignette"></div>
+
+              <div class="showcase-media-top">
+                <span class="showcase-rec-badge">
+                  <span class="rec-dot-pulse"></span>
+                  <span>HIGH ROAS &bull; PROVEN CONVERSION</span>
+                </span>
+                <span class="showcase-award-badge" *ngIf="p.award">
+                  <i class="fa-solid fa-trophy"></i>
+                  <span>{{ getProjectAward(p) }}</span>
+                </span>
+              </div>
+
+              <button type="button" class="showcase-play-trigger" (click)="openQuickPreview(p, $event)">
+                <i class="fa-solid fa-expand"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right / Executive Dossier Column -->
+          <div class="showcase-info-column">
+            <div class="showcase-eyebrow">
+              <span class="cat-label">{{ getCategoryName(p.category) }}</span>
+              <span class="showcase-num num">ARCHIVE NO. 0{{ i + 1 }}</span>
+            </div>
+
+            <h3 class="showcase-main-title">
+              <a [routerLink]="['/project', p.id]">{{ getProjectTitle(p) }}</a>
+            </h3>
+
+            <!-- Client & Timeline Key-Value Table -->
+            <div class="showcase-kv-grid">
+              <div class="kv-box">
+                <span class="kv-k">
+                  <i class="fa-solid fa-building-shield"></i>
+                  {{ translationService.currentLang() === 'ar' ? 'العميل الشريك' : 'Client Partner' }}
+                </span>
+                <span class="kv-v">{{ getProjectClient(p) }}</span>
+              </div>
+              <div class="kv-box">
+                <span class="kv-k">
+                  <i class="fa-solid fa-calendar-check"></i>
+                  {{ translationService.currentLang() === 'ar' ? 'المدة الإجمالية' : 'Timeline' }}
+                </span>
+                <span class="kv-v">{{ getProjectTimeline(p) }}</span>
+              </div>
+            </div>
+
+            <p class="showcase-body-desc">
+              {{ getProjectDesc(p) }}
+            </p>
+
+            <!-- Deliverables Snippet -->
+            <div class="showcase-deliverables-box" *ngIf="getProjectDeliverables(p).length">
+              <div class="deliv-head">
+                <i class="fa-solid fa-box-archive"></i>
+                <span>{{ translationService.currentLang() === 'ar' ? 'المخرجات المنفذة:' : 'Key Deliverables:' }}</span>
+              </div>
+              <div class="deliv-pills-list">
+                <span *ngFor="let del of getProjectDeliverables(p)" class="deliv-pill">
+                  <i class="fa-solid fa-check"></i>
+                  <span>{{ del }}</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Action Buttons Row -->
+            <div class="showcase-buttons-row">
+              <a [routerLink]="['/project', p.id]" class="btn btn-solid">
+                <span>{{ translationService.currentLang() === 'ar' ? 'استعراض دراسة الحالة كاملة' : 'View Full Case Study' }}</span>
+                <i class="fa-solid fa-arrow-left arrow-dir"></i>
+              </a>
+
+              <button type="button" (click)="openQuickPreview(p, $event)" class="btn btn-line">
+                <i class="fa-regular fa-eye"></i>
+                <span>{{ translationService.currentLang() === 'ar' ? 'معاينة سريعة' : 'Quick Preview' }}</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. VERIFIED CLIENT CONFIDENCE RUNWAY -->
+  <section class="portfolio-clients-section">
+    <div class="wrap">
+      <div class="clients-confidence-card card-interactive">
+        <div class="confidence-header">
+          <div class="eyebrow" style="justify-content: center;">
+            <span class="dash"></span>
+            <span>{{ translationService.currentLang() === 'ar' ? 'شركاء وثقوا برؤيتنا' : 'TRUSTED BY INDUSTRY TITANS' }}</span>
+          </div>
+          <h3 class="confidence-title">
+            {{ translationService.currentLang() === 'ar' ? 'فخورون بإنتاج أعمال ومحتوى عالمي لأكبر الكيانات' : 'Proudly Producing for Sovereign Entities & Global Brands' }}
+          </h3>
+        </div>
+
+        <div class="confidence-logos-grid">
+          <div class="client-brand-chip">
+            <i class="fa-solid fa-landmark"></i>
+            <span>{{ translationService.currentLang() === 'ar' ? 'الهيئة السعودية للسياحة' : 'Saudi Tourism Authority' }}</span>
+          </div>
+          <div class="client-brand-chip">
+            <i class="fa-solid fa-car-side"></i>
+            <span>{{ translationService.currentLang() === 'ar' ? 'بورشه الشرق الأوسط' : 'Porsche Middle East' }}</span>
+          </div>
+          <div class="client-brand-chip">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>{{ translationService.currentLang() === 'ar' ? 'صندوق الاستثمارات العامة' : 'Public Investment Fund' }}</span>
+          </div>
+          <div class="client-brand-chip">
+            <i class="fa-solid fa-gem"></i>
+            <span>{{ translationService.currentLang() === 'ar' ? 'دار رويال عود باريس' : 'Royal Oud Paris' }}</span>
+          </div>
+          <div class="client-brand-chip">
+            <i class="fa-solid fa-building-columns"></i>
+            <span>{{ translationService.currentLang() === 'ar' ? 'بنك المستقبل الرقمي' : 'NextGen Digital Bank' }}</span>
+          </div>
+          <div class="client-brand-chip">
+            <i class="fa-solid fa-bolt"></i>
+            <span>{{ translationService.currentLang() === 'ar' ? 'مجلس الطاقة العالمي' : 'Global Energy Council' }}</span>
+          </div>
+        </div>
       </div>
     </div>
+  </section>
+
+  <!-- 6. MASTERPIECE FINALE CTA -->
+  <section class="cta" id="contact">
+    <div class="wrap">
+      <div class="cta-inner-card card-interactive">
+        <div class="cta-ambient-glow"></div>
+        <div class="eyebrow" style="justify-content:center;">
+          <span class="dash"></span> 
+          <span>{{ translationService.translate('cta.eyebrow') }}</span>
+        </div>
+        <h2>{{ translationService.translate('cta.title') }}</h2>
+        <p class="sub">{{ translationService.translate('cta.sub') }}</p>
+        <div class="cta-actions">
+          <a routerLink="/contact" class="btn btn-solid cta-main-btn">
+            <span>{{ translationService.translate('cta.btn') }}</span>
+            <i class="fa-solid fa-arrow-left arrow-dir"></i>
+          </a>
+          <a href="https://wa.me/201011111111" target="_blank" rel="noopener noreferrer" class="btn btn-line">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>{{ translationService.currentLang() === 'ar' ? 'استشارة إنتاجية فورية' : 'Executive WhatsApp Consultation' }}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. INTERACTIVE QUICK PREVIEW LIGHTBOX (MODAL) -->
+  <div class="quick-modal-backdrop" *ngIf="previewProject" (click)="closeQuickPreview()">
+    <div class="quick-modal-container" (click)="$event.stopPropagation()">
+      
+      <!-- Modal Close Button -->
+      <button type="button" class="modal-close-trigger" (click)="closeQuickPreview()" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Modal Content Body -->
+      <div class="modal-scroll-body">
+        
+        <!-- Media Showcase Banner -->
+        <div class="modal-media-banner">
+          <img 
+            [src]="previewProject.image || previewProject.main_image || '/assets/media-glow-card.jpg'" 
+            [alt]="getProjectTitle(previewProject)"
+            class="modal-master-img"
+          />
+          <div class="modal-vignette-overlay"></div>
+          
+          <div class="modal-media-hud">
+            <div class="hud-tag">
+              <span class="rec-dot-pulse"></span>
+              <span>8K RAW MASTER REEL</span>
+            </div>
+            <div class="hud-tag" *ngIf="previewProject.award">
+              <i class="fa-solid fa-trophy"></i>
+              <span>{{ getProjectAward(previewProject) }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Meta & Description -->
+        <div class="modal-inner-pad">
+          
+          <div class="modal-eyebrow-row">
+            <span class="modal-cat-tag">
+              <i class="fa-solid fa-clapperboard"></i>
+              {{ getCategoryName(previewProject.category) }}
+            </span>
+            <span class="modal-client-tag">
+              <i class="fa-solid fa-building-shield"></i>
+              {{ getProjectClient(previewProject) }}
+            </span>
+            <span class="modal-time-tag">
+              <i class="fa-solid fa-stopwatch"></i>
+              {{ getProjectTimeline(previewProject) }}
+            </span>
+          </div>
+
+          <h2 class="modal-project-title">{{ getProjectTitle(previewProject) }}</h2>
+          <p class="modal-project-desc">{{ getProjectDesc(previewProject) }}</p>
+
+          <!-- Key Deliverables List -->
+          <div class="modal-deliverables-section" *ngIf="getProjectDeliverables(previewProject).length">
+            <h4 class="section-label">
+              <i class="fa-solid fa-box-open"></i>
+              <span>{{ translationService.currentLang() === 'ar' ? 'المخرجات والمواد المسلمة للعميل:' : 'Delivered Assets & Masters:' }}</span>
+            </h4>
+            <div class="modal-deliv-grid">
+              <div class="modal-deliv-item" *ngFor="let del of getProjectDeliverables(previewProject)">
+                <i class="fa-solid fa-check-circle deliv-icon"></i>
+                <span>{{ del }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tags Strip -->
+          <div class="modal-tags-section" *ngIf="getProjectTags(previewProject).length">
+            <h4 class="section-label">
+              <i class="fa-solid fa-microchip"></i>
+              <span>{{ translationService.currentLang() === 'ar' ? 'مواصفات وتجهيزات الإنتاج:' : 'Hardware & Production Specs:' }}</span>
+            </h4>
+            <div class="modal-tags-row">
+              <span class="modal-spec-badge" *ngFor="let tag of getProjectTags(previewProject)">
+                <i class="fa-solid fa-camera"></i>
+                <span>{{ tag }}</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Testimonial Quote if available -->
+          <div class="modal-quote-box" *ngIf="previewProject.testimonial && previewProject.testimonial.text">
+            <i class="fa-solid fa-quote-right quote-mark"></i>
+            <p class="quote-text">"{{ previewProject.testimonial.text }}"</p>
+            <div class="quote-author">
+              <strong class="author-name">{{ previewProject.testimonial.name }}</strong>
+              <span class="author-role">{{ previewProject.testimonial.role }}</span>
+            </div>
+          </div>
+
+          <!-- Modal Action Bar -->
+          <div class="modal-actions-bar">
+            <a [routerLink]="['/project', previewProject.id]" (click)="closeQuickPreview()" class="btn btn-solid">
+              <span>{{ translationService.currentLang() === 'ar' ? 'الانتقال لصفحة دراسة الحالة كاملة' : 'View Full Case Study' }}</span>
+              <i class="fa-solid fa-arrow-left arrow-dir"></i>
+            </a>
+
+            <a [href]="getWhatsAppProjectUrl(previewProject)" target="_blank" rel="noopener noreferrer" class="btn btn-line whatsapp-btn">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>{{ translationService.currentLang() === 'ar' ? 'طلب استشارة لعمل مماثل' : 'Inquire Similar Work' }}</span>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
   </div>
-</section>
+
+</div>

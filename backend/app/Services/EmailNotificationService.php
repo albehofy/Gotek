@@ -32,15 +32,15 @@ class EmailNotificationService
                 return false;
             }
 
-            $systemUrl = env('APP_URL', 'https://api.mediaglowegypt.com');
-            $dashboardUrl = env('FRONTEND_URL', 'http://localhost:4200');
+            $systemUrl = config('app.url', 'https://api.mediaglowegypt.com');
+            $dashboardUrl = config('app.frontend_url', env('FRONTEND_URL', 'https://mediaglowegypt.com'));
             $fullActionUrl = $actionUrl ?: $dashboardUrl;
 
             $htmlContent = self::renderHtmlTemplate($user->name, $title, $messageBody, $fullActionUrl, $actionLabel);
 
             Mail::html($htmlContent, function ($message) use ($userEmail, $user, $subject) {
-                $fromAddress = env('MAIL_FROM_ADDRESS', 'noreply@mediaglowegypt.com');
-                $fromName = env('MAIL_FROM_NAME', 'Media Glow System');
+                $fromAddress = config('mail.from.address') ?: 'info@mediaglowegypt.com';
+                $fromName = config('mail.from.name') ?: 'Media Glow Agency';
 
                 $message->from($fromAddress, $fromName)
                         ->to($userEmail, $user->name)

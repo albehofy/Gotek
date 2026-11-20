@@ -16,11 +16,69 @@ import { TranslationService } from '../../services/translation.service';
 export class BlogsComponent implements OnInit {
   apiService = inject(ApiService);
   translationService = inject(TranslationService);
+  
   blogs: any[] = [];
   filteredBlogs: any[] = [];
-  searchQuery = '';
+  featuredBlog: any = null;
+  selectedCategory: string = 'all';
+  searchQuery: string = '';
   loading = true;
   blogsPageData: any = {};
+
+  private readonly fallbackBlogs = [
+    {
+      id: 1,
+      title: { ar: 'كيف تحقق عائد 5x على إعلاناتك الممولة؟ دليل أصحاب المشاريع في مصر', en: 'How to Achieve 5x ROAS on Paid Ads: A Guide for Egyptian Businesses' },
+      description: {
+        ar: 'خطوات عملية لتقسيم الجمهور، اختبار الإعلانات، وقياس التحويلات على فيسبوك وتيك توك بما يناسب سوق البحيرة والدلتا.',
+        en: 'Practical steps for audience segmentation, creative testing and conversion tracking on Meta and TikTok for the Egyptian market.'
+      },
+      category: { ar: 'الإعلانات الممولة', en: 'Paid Ads', slug: 'ads' },
+      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85',
+      author: { ar: 'فريق ميديا جلو للإعلانات', en: 'Media Glow Ads Team' },
+      created_at: '2026-10-18',
+      read_time: '6 دقائق'
+    },
+    {
+      id: 2,
+      title: { ar: 'لماذا تفشل الهويات البصرية المستنسخة؟ قواعد بناء علامة تجارية قوية', en: 'Why Generic Identities Fail: Building a Strong Brand' },
+      description: {
+        ar: 'كيف تصمم شعاراً وهوية تميزك عن المنافسين وتبني ثقة العملاء بدلاً من القوالب الجاهزة.',
+        en: 'How a bespoke logo and visual system differentiates you from competitors and builds customer trust.'
+      },
+      category: { ar: 'الهوية والسوشيال ميديا', en: 'Branding & Social', slug: 'branding' },
+      image: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=1200&q=85',
+      author: { ar: 'فريق التصميم', en: 'Creative Design Team' },
+      created_at: '2026-09-24',
+      read_time: '8 دقائق'
+    },
+    {
+      id: 3,
+      title: { ar: 'تصوير المنتجات للمتاجر الإلكترونية: 7 أسرار لمضاعفة المبيعات', en: 'Product Photography for E-Commerce: 7 Secrets to Double Sales' },
+      description: {
+        ar: 'الإضاءة والخلفيات وزوايا التصوير التي تزيد ثقة المشتري ونسبة إتمام الطلب في متجرك.',
+        en: 'Lighting, backdrops and angles that raise buyer trust and checkout conversion in your online store.'
+      },
+      category: { ar: 'المتاجر وتصوير المنتجات', en: 'E-Commerce & Photo', slug: 'ecommerce' },
+      image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=85',
+      author: { ar: 'فريق التصوير', en: 'Photography Team' },
+      created_at: '2026-09-02',
+      read_time: '5 دقائق'
+    },
+    {
+      id: 4,
+      title: { ar: 'التسويق المحلي في البحيرة والدلتا: كيف تصل لعملائك القريبين منك؟', en: 'Local Marketing in Beheira & the Delta: Reaching Nearby Customers' },
+      description: {
+        ar: 'استراتيجيات الاستهداف الجغرافي وإعلانات الرسائل التي تجلب زبائن حقيقيين لمشروعك في مدينتك.',
+        en: 'Geo-targeting and click-to-message ad strategies that bring real local customers to your business.'
+      },
+      category: { ar: 'الإعلانات الممولة', en: 'Paid Ads', slug: 'ads' },
+      image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=85',
+      author: { ar: 'فريق ميديا جلو', en: 'Media Glow Team' },
+      created_at: '2026-08-15',
+      read_time: '7 دقائق'
+    }
+  ];
 
   ngOnInit() {
     this.apiService.getPageContent('blogs').subscribe((res: any) => {
@@ -29,61 +87,64 @@ export class BlogsComponent implements OnInit {
       }
     });
 
-    const fallbackBlogs = [
-      {
-        id: 1,
-        title: { ar: 'أفضل استراتيجيات التسويق الرقمي وتنمية المبيعات 2026', en: 'Top Digital Marketing & Growth Strategies for 2026' },
-        description: {
-          ar: 'دليل شامل لأبرز توجهات التسويق الرقمي وكيفية بناء حملات موجهة تحقق أعلى عائد استثماري.',
-          en: 'A comprehensive playbook on modern performance marketing, scaling customer acquisition, and maximizing ROI.'
-        },
-        category: { ar: 'تسويق رقمي', en: 'Digital Marketing' },
-        created_at: '2026-08-01',
-        read_time: '5 دقائق'
+    this.apiService.getBlogs().subscribe({
+      next: (res: any) => {
+        const data = res?.data || res;
+        const list = Array.isArray(data) && data.length ? data : this.fallbackBlogs;
+        this.blogs = list.map((b: any, idx: number) => {
+          const fallback = this.fallbackBlogs[idx % this.fallbackBlogs.length];
+          return {
+            ...fallback,
+            ...b,
+            image: b.media_path || b.image || fallback.image,
+            title: b.title || fallback.title,
+            description: b.description || b.desc || fallback.description,
+            category: b.category || fallback.category,
+            author: b.author || fallback.author,
+            read_time: b.read_time || fallback.read_time
+          };
+        });
+        this.featuredBlog = this.blogs[0];
+        this.applyFilter();
+        this.loading = false;
       },
-      {
-        id: 2,
-        title: { ar: 'كيف تبني هوية بصرية تدوم وتترك أثراً؟', en: 'Building an Iconic Visual Identity that Resonates' },
-        description: {
-          ar: 'كيف تؤثر الألوان والخطوط على قرار الشراء لدى المستهلك وتزيد من ولاء الجمهور لعلامتك.',
-          en: 'How typography, color psychology, and cinematic art direction forge emotional bonds with your audience.'
-        },
-        category: { ar: 'هوية بصرية', en: 'Brand Identity' },
-        created_at: '2026-07-28',
-        read_time: '7 دقائق'
-      },
-      {
-        id: 3,
-        title: { ar: 'مواقع الويب الحديثة: معايير السرعة وتجربة المستخدم', en: 'Modern Web Engineering: Performance & User Experience' },
-        description: {
-          ar: 'أهمية بناء المواقع بتقنيات متقدمة تضمن تجربة تصفح فائقة السرعة على كل الأجهزة.',
-          en: 'Why sub-second page loads and seamless micro-interactions are non-negotiable for enterprise conversion.'
-        },
-        category: { ar: 'تطوير مواقع', en: 'Web Development' },
-        created_at: '2026-07-15',
-        read_time: '4 دقائق'
+      error: () => {
+        this.blogs = [...this.fallbackBlogs];
+        this.featuredBlog = this.blogs[0];
+        this.applyFilter();
+        this.loading = false;
       }
-    ];
-
-    this.apiService.getBlogs().subscribe(res => {
-      const data = res?.data || res;
-      this.blogs = Array.isArray(data) && data.length ? data : fallbackBlogs;
-      this.filteredBlogs = this.blogs;
-      this.loading = false;
     });
   }
 
+  setCategory(cat: string) {
+    this.selectedCategory = cat;
+    this.applyFilter();
+  }
+
   filterBlogs() {
-    if (!this.searchQuery) {
-      this.filteredBlogs = this.blogs;
-      return;
+    this.applyFilter();
+  }
+
+  applyFilter() {
+    let list = [...this.blogs];
+    if (this.selectedCategory !== 'all') {
+      list = list.filter(b => {
+        const catSlug = b.category?.slug || '';
+        const catName = this.getBlogCategory(b).toLowerCase();
+        return catSlug === this.selectedCategory || catName.includes(this.selectedCategory.toLowerCase());
+      });
     }
-    const q = this.searchQuery.toLowerCase();
-    this.filteredBlogs = this.blogs.filter(b => {
-      const title = this.getBlogTitle(b).toLowerCase();
-      const desc = this.getBlogDesc(b).toLowerCase();
-      return title.includes(q) || desc.includes(q);
-    });
+    if (this.searchQuery && this.searchQuery.trim()) {
+      const q = this.searchQuery.trim().toLowerCase();
+      list = list.filter(b => {
+        const title = this.getBlogTitle(b).toLowerCase();
+        const desc = this.getBlogDesc(b).toLowerCase();
+        const cat = this.getBlogCategory(b).toLowerCase();
+        return title.includes(q) || desc.includes(q) || cat.includes(q);
+      });
+    }
+    this.filteredBlogs = list;
   }
 
   getBlogTitle(b: any): string {
@@ -112,12 +173,21 @@ export class BlogsComponent implements OnInit {
   }
 
   getBlogCategory(b: any): string {
-    if (!b) return this.translationService.currentLang() === 'ar' ? 'مقال' : 'Article';
+    if (!b) return this.translationService.currentLang() === 'ar' ? 'مقال تسويقي' : 'Industry Paper';
     const lang = this.translationService.currentLang();
     if (typeof b.category === 'object' && b.category !== null) {
       return b.category[lang] || b.category[lang === 'ar' ? 'en' : 'ar'] || '';
     }
-    return typeof b.category === 'string' ? b.category : (lang === 'ar' ? 'مقال' : 'Article');
+    return typeof b.category === 'string' ? b.category : (lang === 'ar' ? 'مقال تسويقي' : 'Industry Paper');
+  }
+
+  getBlogAuthor(b: any): string {
+    if (!b || !b.author) return 'Media Glow Editorial';
+    const lang = this.translationService.currentLang();
+    if (typeof b.author === 'object') {
+      return b.author[lang] || b.author.ar || b.author.en || '';
+    }
+    return typeof b.author === 'string' ? b.author : '';
   }
 
   getHeroTag(): string {
@@ -125,7 +195,11 @@ export class BlogsComponent implements OnInit {
     return this.blogsPageData?.hero?.tag?.[lang]
       || this.blogsPageData?.hero?.tag?.ar
       || this.blogsPageData?.hero?.tag?.en
-      || this.translationService.translate('nav.blogs');
+      || (lang === 'ar' ? 'مقالات وأبحاث التسويق والنمو' : 'MARKETING & GROWTH INSIGHTS');
+  }
+
+  getHeroHudPill(): string {
+    return this.blogsPageData?.hero?.hud_pill || 'EDITORIAL DISPATCH';
   }
 
   getHeroTitle(): string {
@@ -133,7 +207,7 @@ export class BlogsComponent implements OnInit {
     return this.blogsPageData?.hero?.title?.[lang]
       || this.blogsPageData?.hero?.title?.ar
       || this.blogsPageData?.hero?.title?.en
-      || (lang === 'ar' ? 'أفكار ومقالات في التسويق والتصميم' : 'Insights & Thoughts');
+      || (lang === 'ar' ? 'استراتيجيات وأسرار التسويق الرقمي الحديث' : 'Proven Marketing Strategies & Growth Insights');
   }
 
   getHeroDesc(): string {
@@ -142,7 +216,7 @@ export class BlogsComponent implements OnInit {
       || this.blogsPageData?.hero?.desc?.ar
       || this.blogsPageData?.hero?.desc?.en
       || (lang === 'ar'
-         ? 'نشارك خبراتنا وتحليلاتنا لمساعدتك على اتخاذ قرارات تسويقية وتقنية مبنية على أرقام وتجارب حقيقية.'
-         : 'Insights, industry analysis, and guides to help you make smarter marketing and tech decisions.');
+         ? 'نشاركك عصارة خبراتنا في إطلاق الإعلانات الممولة عالية العائد، إدارة السوشيال ميديا، تصوير المنتجات، وأسرار مضاعفة مبيعات نشاطك التجاري.'
+         : 'Actionable blueprints, paid ad case studies, and branding frameworks straight from Media Glow senior marketing strategists.');
   }
 }

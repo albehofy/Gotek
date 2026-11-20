@@ -228,14 +228,20 @@ import { DropdownModule } from 'primeng/dropdown';
             </div>
             <div class="mc-body">
               <div class="kpi-amount" [ngClass]="remainingBalance > 0 ? 'text-rose' : 'text-emerald'">
-                {{ remainingBalance | number:'1.2-2' }} <small>ج.م</small>
+                {{ (remainingBalance < 0 ? remainingBalance * -1 : remainingBalance) | number:'1.2-2' }} <small>ج.م</small>
               </div>
               <div class="kpi-sub">
                 <span *ngIf="remainingBalance > 0" class="text-rose font-bold">
-                  <i class="fa-solid fa-circle-dot"></i> مستحق للتحصيل
+                  <i class="fa-solid fa-circle-dot"></i> عليه للشركة (مستحق للتحصيل)
                 </span>
-                <span *ngIf="remainingBalance <= 0" class="text-emerald font-bold">
+                <span *ngIf="remainingBalance < 0" class="text-emerald font-bold">
+                  <i class="fa-solid fa-wallet"></i> له عند الشركة (رصيد دائن)
+                </span>
+                <span *ngIf="remainingBalance === 0" class="text-emerald font-bold">
                   <i class="fa-solid fa-badge-check"></i> خالص بالكامل 100%
+                </span>
+                <span *ngIf="client?.opening_balance && client.opening_balance != 0" style="display:block; font-size:0.74rem; color:var(--text-3); margin-top:2px;">
+                  رصيد البداية: {{ client.opening_balance | number:'1.2-2' }} ج.م
                 </span>
               </div>
             </div>
@@ -972,6 +978,12 @@ import { DropdownModule } from 'primeng/dropdown';
             </div>
 
             <div class="form-group">
+              <label>رصيد البداية (ج.م)</label>
+              <input type="number" step="0.01" pInputText formControlName="opening_balance" placeholder="موجب (+) عليه للشركة / سالب (-) له عند الشركة" />
+              <span class="field-hint">موجب (+) إذا كان عليه مديونية سابقة، سالب (-) إذا كان له رصيد دائن عند الشركة.</span>
+            </div>
+
+            <div class="form-group">
               <label>تصنيف العميل (Classification) <span class="required">*</span></label>
               <select formControlName="client_category" class="custom-select-input">
                 <option value="normal">عميل عادي (Standard / Normal)</option>
@@ -1014,8 +1026,8 @@ import { DropdownModule } from 'primeng/dropdown';
     .client-detail-container {
       padding: 32px;
       min-height: 100vh;
-      background: var(--bg, #070714);
-      background-image: radial-gradient(ellipse 100% 60% at 100% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 60%),
+      background: var(--bg, #090e12);
+      background-image: radial-gradient(ellipse 100% 60% at 100% 0%, rgba(44, 170, 160, 0.08) 0%, transparent 60%),
                         radial-gradient(ellipse 80% 50% at 0% 100%, rgba(6, 182, 212, 0.06) 0%, transparent 50%);
       background-attachment: fixed;
       color: var(--text, #f8fafc);
@@ -1034,8 +1046,8 @@ import { DropdownModule } from 'primeng/dropdown';
     .cosmic-spinner {
       width: 48px;
       height: 48px;
-      border: 3px solid rgba(99, 102, 241, 0.2);
-      border-top-color: #6366f1;
+      border: 3px solid rgba(44, 170, 160, 0.2);
+      border-top-color: #2caaa0;
       border-right-color: #06b6d4;
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
@@ -1091,7 +1103,7 @@ import { DropdownModule } from 'primeng/dropdown';
       gap: 6px;
       transition: color 0.2s;
     }
-    .bc-link:hover { color: #818cf8; }
+    .bc-link:hover { color: #5eead4; }
     .bc-sep { color: rgba(255, 255, 255, 0.2); }
     .bc-cur { color: #f8fafc; font-weight: 700; }
 
@@ -1104,7 +1116,7 @@ import { DropdownModule } from 'primeng/dropdown';
 
     /* Buttons System */
     .btn-primary-gradient {
-      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      background: linear-gradient(135deg, #2caaa0 0%, #1a756e 100%);
       border: none;
       color: #fff;
       padding: 9px 20px;
@@ -1116,13 +1128,13 @@ import { DropdownModule } from 'primeng/dropdown';
       align-items: center;
       gap: 8px;
       transition: all 0.25s ease;
-      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+      box-shadow: 0 4px 16px rgba(44, 170, 160, 0.35);
       font-family: inherit;
       white-space: nowrap;
     }
     .btn-primary-gradient:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 24px rgba(99, 102, 241, 0.55);
+      box-shadow: 0 6px 24px rgba(44, 170, 160, 0.55);
     }
     .btn-primary-gradient.sm {
       padding: 7px 15px;
@@ -1130,9 +1142,9 @@ import { DropdownModule } from 'primeng/dropdown';
     }
 
     .btn-glass-primary {
-      background: rgba(99, 102, 241, 0.12);
-      border: 1px solid rgba(99, 102, 241, 0.3);
-      color: #a5b4fc;
+      background: rgba(44, 170, 160, 0.12);
+      border: 1px solid rgba(44, 170, 160, 0.3);
+      color: #5eead4;
       padding: 9px 16px;
       border-radius: 8px;
       font-weight: 700;
@@ -1145,9 +1157,9 @@ import { DropdownModule } from 'primeng/dropdown';
       font-family: inherit;
     }
     .btn-glass-primary:hover {
-      background: rgba(99, 102, 241, 0.25);
+      background: rgba(44, 170, 160, 0.25);
       color: #fff;
-      border-color: #6366f1;
+      border-color: #2caaa0;
     }
 
     .btn-glass-warning {
@@ -1184,9 +1196,9 @@ import { DropdownModule } from 'primeng/dropdown';
       transition: all 0.2s;
     }
     .btn-glass-action:hover {
-      background: rgba(99, 102, 241, 0.15);
-      border-color: rgba(99, 102, 241, 0.3);
-      color: #a5b4fc;
+      background: rgba(44, 170, 160, 0.15);
+      border-color: rgba(44, 170, 160, 0.3);
+      color: #5eead4;
     }
 
     .btn-glass-danger {
@@ -1209,13 +1221,13 @@ import { DropdownModule } from 'primeng/dropdown';
 
     /* Executive 360 Client Hero Card */
     .client-hero-card {
-      background: linear-gradient(135deg, rgba(16, 18, 44, 0.95) 0%, rgba(9, 10, 26, 0.98) 100%);
-      border: 1px solid rgba(99, 102, 241, 0.25);
+      background: linear-gradient(135deg, rgba(18, 28, 34, 0.95) 0%, rgba(11, 17, 22, 0.98) 100%);
+      border: 1px solid rgba(44, 170, 160, 0.25);
       border-radius: 16px;
       padding: 28px 32px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(99, 102, 241, 0.1);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(44, 170, 160, 0.1);
       backdrop-filter: blur(16px);
     }
     .client-hero-card::before {
@@ -1225,7 +1237,7 @@ import { DropdownModule } from 'primeng/dropdown';
       left: 0;
       right: 0;
       height: 3px;
-      background: linear-gradient(90deg, #6366f1, #06b6d4, #10b981);
+      background: linear-gradient(90deg, #2caaa0, #06b6d4, #10b981);
     }
     .client-hero-card.user-on-hold {
       border-color: rgba(245, 158, 11, 0.4);
@@ -1258,14 +1270,14 @@ import { DropdownModule } from 'primeng/dropdown';
       width: 68px;
       height: 68px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      background: linear-gradient(135deg, #2caaa0, #8b5cf6);
       color: #fff;
       font-size: 1.8rem;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 25px rgba(99, 102, 241, 0.4);
+      box-shadow: 0 0 25px rgba(44, 170, 160, 0.4);
       border: 2px solid rgba(255, 255, 255, 0.15);
     }
     .online-indicator {
@@ -1276,7 +1288,7 @@ import { DropdownModule } from 'primeng/dropdown';
       height: 14px;
       border-radius: 50%;
       background: #10b981;
-      border: 3px solid #070714;
+      border: 3px solid #090e12;
       box-shadow: 0 0 10px #10b981;
     }
     .online-indicator.is-hold {
@@ -1310,9 +1322,9 @@ import { DropdownModule } from 'primeng/dropdown';
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(99, 102, 241, 0.15);
-      border: 1px solid rgba(99, 102, 241, 0.3);
-      color: #a5b4fc;
+      background: rgba(44, 170, 160, 0.15);
+      border: 1px solid rgba(44, 170, 160, 0.3);
+      color: #5eead4;
       font-size: 0.74rem;
       font-weight: 700;
       padding: 3px 10px;
@@ -1363,8 +1375,8 @@ import { DropdownModule } from 'primeng/dropdown';
       transition: all 0.2s;
     }
     .cat-quick-select:hover, .cat-quick-select:focus {
-      border-color: #6366f1;
-      background: rgba(99, 102, 241, 0.15);
+      border-color: #2caaa0;
+      background: rgba(44, 170, 160, 0.15);
     }
     .btn-vip-toggle {
       display: inline-flex; align-items: center; gap: 5px;
@@ -1437,8 +1449,8 @@ import { DropdownModule } from 'primeng/dropdown';
       transition: all 0.2s;
     }
     .contact-chip:hover {
-      background: rgba(99, 102, 241, 0.12);
-      border-color: rgba(99, 102, 241, 0.3);
+      background: rgba(44, 170, 160, 0.12);
+      border-color: rgba(44, 170, 160, 0.3);
       color: #fff;
     }
     .phone-chip-group {
@@ -1517,8 +1529,8 @@ import { DropdownModule } from 'primeng/dropdown';
       gap: 18px;
     }
     .metric-card {
-      background: linear-gradient(145deg, rgba(16, 18, 44, 0.85) 0%, rgba(9, 10, 26, 0.92) 100%);
-      border: 1px solid rgba(99, 102, 241, 0.2);
+      background: linear-gradient(145deg, rgba(18, 28, 34, 0.85) 0%, rgba(11, 17, 22, 0.92) 100%);
+      border: 1px solid rgba(44, 170, 160, 0.2);
       border-radius: 12px;
       padding: 22px;
       display: flex;
@@ -1530,8 +1542,8 @@ import { DropdownModule } from 'primeng/dropdown';
       transition: all 0.25s ease;
     }
     .metric-card:hover {
-      border-color: rgba(99, 102, 241, 0.45);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(99, 102, 241, 0.15);
+      border-color: rgba(44, 170, 160, 0.45);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(44, 170, 160, 0.15);
       transform: translateY(-2px);
     }
 
@@ -1549,7 +1561,7 @@ import { DropdownModule } from 'primeng/dropdown';
       justify-content: center;
       font-size: 1.2rem;
     }
-    .kpi-icon-box.indigo { background: rgba(99, 102, 241, 0.14); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.3); }
+    .kpi-icon-box.indigo { background: rgba(44, 170, 160, 0.14); color: #5eead4; border: 1px solid rgba(44, 170, 160, 0.3); }
     .kpi-icon-box.emerald { background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
     .kpi-icon-box.rose { background: rgba(244, 63, 94, 0.14); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.3); }
     .kpi-icon-box.cyan { background: rgba(6, 182, 212, 0.14); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.3); }
@@ -1560,7 +1572,7 @@ import { DropdownModule } from 'primeng/dropdown';
       padding: 3px 9px;
       border-radius: 6px;
     }
-    .kpi-tag.indigo { background: rgba(99, 102, 241, 0.1); color: #a5b4fc; }
+    .kpi-tag.indigo { background: rgba(44, 170, 160, 0.1); color: #5eead4; }
     .kpi-tag.emerald { background: rgba(16, 185, 129, 0.1); color: #6ee7b7; }
     .kpi-tag.rose { background: rgba(244, 63, 94, 0.1); color: #fda4af; }
     .kpi-tag.cyan { background: rgba(6, 182, 212, 0.1); color: #a5f3fc; }
@@ -1616,8 +1628,8 @@ import { DropdownModule } from 'primeng/dropdown';
 
     /* Section Cards */
     .section-card {
-      background: linear-gradient(145deg, rgba(16, 18, 44, 0.85) 0%, rgba(9, 10, 26, 0.92) 100%);
-      border: 1px solid rgba(99, 102, 241, 0.2);
+      background: linear-gradient(145deg, rgba(18, 28, 34, 0.85) 0%, rgba(11, 17, 22, 0.92) 100%);
+      border: 1px solid rgba(44, 170, 160, 0.2);
       border-radius: 14px;
       padding: 26px;
       display: flex;
@@ -1649,7 +1661,7 @@ import { DropdownModule } from 'primeng/dropdown';
       justify-content: center;
       font-size: 1.15rem;
     }
-    .sh-icon.indigo { background: rgba(99, 102, 241, 0.15); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.3); }
+    .sh-icon.indigo { background: rgba(44, 170, 160, 0.15); color: #5eead4; border: 1px solid rgba(44, 170, 160, 0.3); }
     .sh-icon.emerald { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
     .sh-icon.cyan { background: rgba(6, 182, 212, 0.15); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.3); }
 
@@ -1710,7 +1722,7 @@ import { DropdownModule } from 'primeng/dropdown';
     .vmode-btn.active {
       background: var(--violet);
       color: #fff;
-      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+      box-shadow: 0 2px 8px rgba(44, 170, 160, 0.35);
     }
 
     /* Deals Month Navigation Pills */
@@ -1736,15 +1748,15 @@ import { DropdownModule } from 'primeng/dropdown';
       gap: 6px;
     }
     .month-pill-btn:hover {
-      background: rgba(99, 102, 241, 0.12);
+      background: rgba(44, 170, 160, 0.12);
       color: var(--violet-light);
-      border-color: rgba(99, 102, 241, 0.3);
+      border-color: rgba(44, 170, 160, 0.3);
     }
     .month-pill-btn.active {
-      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      background: linear-gradient(135deg, #2caaa0, #1a756e);
       color: #ffffff;
-      border-color: #6366f1;
-      box-shadow: 0 3px 12px rgba(99, 102, 241, 0.35);
+      border-color: #2caaa0;
+      box-shadow: 0 3px 12px rgba(44, 170, 160, 0.35);
     }
 
     /* Month Deals Group & Banner */
@@ -1757,8 +1769,8 @@ import { DropdownModule } from 'primeng/dropdown';
       align-items: center;
       gap: 14px;
       padding: 14px 18px;
-      background: rgba(99, 102, 241, 0.08);
-      border: 1px solid rgba(99, 102, 241, 0.24);
+      background: rgba(44, 170, 160, 0.08);
+      border: 1px solid rgba(44, 170, 160, 0.24);
       border-radius: 8px;
       margin-bottom: 12px;
       flex-wrap: wrap;
@@ -1772,7 +1784,7 @@ import { DropdownModule } from 'primeng/dropdown';
       width: 42px;
       height: 42px;
       border-radius: 8px;
-      background: rgba(99, 102, 241, 0.18);
+      background: rgba(44, 170, 160, 0.18);
       color: var(--violet-light);
       display: flex;
       align-items: center;
@@ -1860,10 +1872,10 @@ import { DropdownModule } from 'primeng/dropdown';
       color: #fff;
     }
     .stage-tab-btn.active {
-      background: rgba(99, 102, 241, 0.25);
-      border-color: #6366f1;
+      background: rgba(44, 170, 160, 0.25);
+      border-color: #2caaa0;
       color: #fff;
-      box-shadow: 0 0 14px rgba(99, 102, 241, 0.3);
+      box-shadow: 0 0 14px rgba(44, 170, 160, 0.3);
     }
     .stage-tab-btn.stage-required.active {
       background: rgba(245, 158, 11, 0.22);
@@ -1938,22 +1950,22 @@ import { DropdownModule } from 'primeng/dropdown';
       transition: color 0.2s;
     }
     .deal-link-title:hover {
-      color: #818cf8;
+      color: #5eead4;
       text-decoration: underline;
     }
     .deal-link-title.sm {
       font-size: 0.82rem;
-      color: #a5b4fc;
+      color: #5eead4;
     }
     .deal-link-title i {
       font-size: 0.76rem;
-      color: #818cf8;
+      color: #5eead4;
     }
 
     .dept-badge {
-      background: rgba(99, 102, 241, 0.12);
-      color: #a5b4fc;
-      border: 1px solid rgba(99, 102, 241, 0.25);
+      background: rgba(44, 170, 160, 0.12);
+      color: #5eead4;
+      border: 1px solid rgba(44, 170, 160, 0.25);
       padding: 3px 9px;
       border-radius: 6px;
       font-size: 0.74rem;
@@ -1986,9 +1998,9 @@ import { DropdownModule } from 'primeng/dropdown';
 
     /* Action Buttons in Table */
     .btn-action-view {
-      background: rgba(99, 102, 241, 0.12);
-      border: 1px solid rgba(99, 102, 241, 0.28);
-      color: #a5b4fc;
+      background: rgba(44, 170, 160, 0.12);
+      border: 1px solid rgba(44, 170, 160, 0.28);
+      color: #5eead4;
       padding: 5px 12px;
       border-radius: 8px;
       font-size: 0.78rem;
@@ -2001,7 +2013,7 @@ import { DropdownModule } from 'primeng/dropdown';
       font-family: inherit;
     }
     .btn-action-view:hover {
-      background: #6366f1;
+      background: #2caaa0;
       color: #fff;
     }
 
@@ -2022,9 +2034,9 @@ import { DropdownModule } from 'primeng/dropdown';
       border: 1px solid rgba(245, 158, 11, 0.3);
     }
     .status-active, .status-in_progress, .status-contract_sent {
-      background: rgba(99, 102, 241, 0.15);
-      color: #a5b4fc;
-      border: 1px solid rgba(99, 102, 241, 0.3);
+      background: rgba(44, 170, 160, 0.15);
+      color: #5eead4;
+      border: 1px solid rgba(44, 170, 160, 0.3);
     }
     .status-completed, .status-closed_won {
       background: rgba(16, 185, 129, 0.15);
@@ -2095,7 +2107,7 @@ import { DropdownModule } from 'primeng/dropdown';
     .tstatus-done { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
     .tstatus-progress { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
     .tstatus-review { background: rgba(6, 182, 212, 0.15); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.3); }
-    .tstatus-pending { background: rgba(99, 102, 241, 0.15); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.3); }
+    .tstatus-pending { background: rgba(44, 170, 160, 0.15); color: #5eead4; border: 1px solid rgba(44, 170, 160, 0.3); }
     .tstatus-cancelled { background: rgba(244, 63, 94, 0.15); color: #f87171; border: 1px solid rgba(244, 63, 94, 0.3); }
 
     /* Empty States */
@@ -2115,8 +2127,8 @@ import { DropdownModule } from 'primeng/dropdown';
       width: 54px;
       height: 54px;
       border-radius: 50%;
-      background: rgba(99, 102, 241, 0.1);
-      color: #818cf8;
+      background: rgba(44, 170, 160, 0.1);
+      color: #5eead4;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -2168,8 +2180,8 @@ import { DropdownModule } from 'primeng/dropdown';
       transition: border-color 0.2s;
     }
     .form-group input:focus, .custom-select-input:focus {
-      border-color: #6366f1;
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+      border-color: #2caaa0;
+      box-shadow: 0 0 0 3px rgba(44, 170, 160, 0.18);
     }
     .custom-select-input option {
       background: #111827;
@@ -2207,7 +2219,7 @@ import { DropdownModule } from 'primeng/dropdown';
       color: #fff;
     }
     .btn-dialog-submit {
-      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      background: linear-gradient(135deg, #2caaa0 0%, #1a756e 100%);
       border: none;
       color: #ffffff;
       padding: 9px 24px;
@@ -2215,7 +2227,7 @@ import { DropdownModule } from 'primeng/dropdown';
       font-weight: 700;
       font-size: 0.86rem;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+      box-shadow: 0 4px 14px rgba(44, 170, 160, 0.35);
       transition: all 0.2s;
       font-family: inherit;
       display: inline-flex;
@@ -2223,7 +2235,7 @@ import { DropdownModule } from 'primeng/dropdown';
       gap: 8px;
     }
     .btn-dialog-submit:hover:not(:disabled) {
-      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.55);
+      box-shadow: 0 6px 20px rgba(44, 170, 160, 0.55);
       transform: translateY(-1px);
     }
     .btn-dialog-submit:disabled {
@@ -2233,7 +2245,7 @@ import { DropdownModule } from 'primeng/dropdown';
     }
 
     /* Text Colors Utility */
-    .text-violet { color: #818cf8; }
+    .text-violet { color: #5eead4; }
     .text-emerald { color: #34d399; }
     .text-rose { color: #f43f5e; }
     .text-cyan { color: #67e8f9; }
@@ -2251,25 +2263,25 @@ import { DropdownModule } from 'primeng/dropdown';
        ══════════════════════════════════════════════════════════════ */
     :host-context(body.light-theme) .client-detail-container {
       background: #f8fafc !important;
-      background-image: radial-gradient(ellipse 100% 60% at 100% 0%, rgba(99, 102, 241, 0.05) 0%, transparent 60%),
+      background-image: radial-gradient(ellipse 100% 60% at 100% 0%, rgba(44, 170, 160, 0.05) 0%, transparent 60%),
                         radial-gradient(ellipse 80% 50% at 0% 100%, rgba(6, 182, 212, 0.04) 0%, transparent 50%) !important;
       color: #0f172a !important;
     }
 
     /* Top Breadcrumbs */
     :host-context(body.light-theme) .bc-link { color: #475569 !important; }
-    :host-context(body.light-theme) .bc-link:hover { color: #4f46e5 !important; }
+    :host-context(body.light-theme) .bc-link:hover { color: #1a756e !important; }
     :host-context(body.light-theme) .bc-sep { color: #cbd5e1 !important; }
     :host-context(body.light-theme) .bc-cur { color: #0f172a !important; }
 
     /* Top Nav Buttons */
     :host-context(body.light-theme) .btn-glass-primary {
-      background: #eef2ff !important;
-      border-color: #c7d2fe !important;
-      color: #4338ca !important;
+      background: #f0fdfa !important;
+      border-color: #99f6e4 !important;
+      color: #15655e !important;
     }
     :host-context(body.light-theme) .btn-glass-primary:hover {
-      background: #4f46e5 !important;
+      background: #1a756e !important;
       color: #ffffff !important;
     }
     :host-context(body.light-theme) .btn-glass-warning {
@@ -2287,9 +2299,9 @@ import { DropdownModule } from 'primeng/dropdown';
       color: #475569 !important;
     }
     :host-context(body.light-theme) .btn-glass-action:hover {
-      background: #eef2ff !important;
-      border-color: #c7d2fe !important;
-      color: #4f46e5 !important;
+      background: #f0fdfa !important;
+      border-color: #99f6e4 !important;
+      color: #1a756e !important;
     }
     :host-context(body.light-theme) .btn-glass-danger {
       background: #fff1f2 !important;
@@ -2320,9 +2332,9 @@ import { DropdownModule } from 'primeng/dropdown';
       color: #334155 !important;
     }
     :host-context(body.light-theme) .verified-badge {
-      background: #eef2ff !important;
-      border-color: #c7d2fe !important;
-      color: #4338ca !important;
+      background: #f0fdfa !important;
+      border-color: #99f6e4 !important;
+      color: #15655e !important;
     }
     :host-context(body.light-theme) .contact-chip {
       background: #f8fafc !important;
@@ -2330,9 +2342,9 @@ import { DropdownModule } from 'primeng/dropdown';
       color: #334155 !important;
     }
     :host-context(body.light-theme) .contact-chip:hover {
-      background: #eef2ff !important;
-      border-color: #c7d2fe !important;
-      color: #4338ca !important;
+      background: #f0fdfa !important;
+      border-color: #99f6e4 !important;
+      color: #15655e !important;
     }
     :host-context(body.light-theme) .wa-chip {
       background: #ecfdf5 !important;
@@ -2361,7 +2373,7 @@ import { DropdownModule } from 'primeng/dropdown';
       color: #0f172a !important;
     }
     :host-context(body.light-theme) .hrm-val.text-violet {
-      color: #4338ca !important;
+      color: #15655e !important;
     }
     :host-context(body.light-theme) .hrm-val.text-emerald {
       color: #047857 !important;
@@ -2378,8 +2390,8 @@ import { DropdownModule } from 'primeng/dropdown';
       color: #0f172a !important;
     }
     :host-context(body.light-theme) .metric-card:hover {
-      border-color: #c7d2fe !important;
-      box-shadow: 0 10px 28px rgba(99, 102, 241, 0.08) !important;
+      border-color: #99f6e4 !important;
+      box-shadow: 0 10px 28px rgba(44, 170, 160, 0.08) !important;
     }
     :host-context(body.light-theme) .kpi-amount {
       color: #0f172a !important;
@@ -2406,8 +2418,8 @@ import { DropdownModule } from 'primeng/dropdown';
       color: #0e7490 !important;
     }
     :host-context(body.light-theme) .kpi-tag.indigo {
-      background: #eef2ff !important;
-      color: #4338ca !important;
+      background: #f0fdfa !important;
+      color: #15655e !important;
     }
     :host-context(body.light-theme) .kpi-tag.emerald {
       background: #ecfdf5 !important;
@@ -2451,10 +2463,10 @@ import { DropdownModule } from 'primeng/dropdown';
       color: #0f172a !important;
     }
     :host-context(body.light-theme) .stage-tab-btn.active {
-      background: #eef2ff !important;
-      border-color: #6366f1 !important;
-      color: #4338ca !important;
-      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.15) !important;
+      background: #f0fdfa !important;
+      border-color: #2caaa0 !important;
+      color: #15655e !important;
+      box-shadow: 0 2px 8px rgba(44, 170, 160, 0.15) !important;
     }
     :host-context(body.light-theme) .stage-tab-btn.stage-required.active {
       background: #fffbeb !important;
@@ -2483,7 +2495,7 @@ import { DropdownModule } from 'primeng/dropdown';
       color: #0f172a !important;
     }
     :host-context(body.light-theme) .crm-table tr:hover td {
-      background: rgba(99, 102, 241, 0.04) !important;
+      background: rgba(44, 170, 160, 0.04) !important;
     }
     :host-context(body.light-theme) .td-title {
       color: #0f172a !important;
@@ -2492,15 +2504,15 @@ import { DropdownModule } from 'primeng/dropdown';
       color: #64748b !important;
     }
     :host-context(body.light-theme) .deal-link-title {
-      color: #4338ca !important;
+      color: #15655e !important;
     }
     :host-context(body.light-theme) .deal-link-title:hover {
       color: #312e81 !important;
     }
     :host-context(body.light-theme) .dept-badge {
-      background: #eef2ff !important;
-      color: #4338ca !important;
-      border-color: #c7d2fe !important;
+      background: #f0fdfa !important;
+      color: #15655e !important;
+      border-color: #99f6e4 !important;
     }
     :host-context(body.light-theme) .row-progress-bar {
       background: #e2e8f0 !important;
@@ -2514,7 +2526,7 @@ import { DropdownModule } from 'primeng/dropdown';
       color: #334155 !important;
     }
     :host-context(body.light-theme) .btn-action-view:hover {
-      background: #4f46e5 !important;
+      background: #1a756e !important;
       color: #ffffff !important;
     }
 
@@ -2530,9 +2542,9 @@ import { DropdownModule } from 'primeng/dropdown';
     :host-context(body.light-theme) .status-active,
     :host-context(body.light-theme) .status-in_progress,
     :host-context(body.light-theme) .status-contract_sent {
-      background: #eef2ff !important;
-      color: #4338ca !important;
-      border: 1px solid #c7d2fe !important;
+      background: #f0fdfa !important;
+      color: #15655e !important;
+      border: 1px solid #99f6e4 !important;
     }
     :host-context(body.light-theme) .status-completed {
       background: #ecfdf5 !important;
@@ -2575,8 +2587,8 @@ import { DropdownModule } from 'primeng/dropdown';
     }
     :host-context(body.light-theme) .form-group input:focus,
     :host-context(body.light-theme) .custom-select-input:focus {
-      border-color: #4f46e5 !important;
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12) !important;
+      border-color: #1a756e !important;
+      box-shadow: 0 0 0 3px rgba(26, 117, 110, 0.12) !important;
     }
     :host-context(body.light-theme) .custom-select-input option {
       background: #ffffff !important;
@@ -2610,8 +2622,8 @@ import { DropdownModule } from 'primeng/dropdown';
 
     /* Period Financial Filter Toolbar & Statement */
     .period-filter-toolbar {
-      background: linear-gradient(145deg, rgba(16, 18, 44, 0.75) 0%, rgba(9, 10, 26, 0.9) 100%);
-      border: 1px solid rgba(99, 102, 241, 0.25);
+      background: linear-gradient(145deg, rgba(18, 28, 34, 0.75) 0%, rgba(11, 17, 22, 0.9) 100%);
+      border: 1px solid rgba(44, 170, 160, 0.25);
       border-radius: 12px;
       padding: 18px 20px;
       margin-bottom: 22px;
@@ -2636,9 +2648,9 @@ import { DropdownModule } from 'primeng/dropdown';
       width: 42px;
       height: 42px;
       border-radius: 10px;
-      background: rgba(99, 102, 241, 0.16);
-      color: #818cf8;
-      border: 1px solid rgba(99, 102, 241, 0.3);
+      background: rgba(44, 170, 160, 0.16);
+      color: #5eead4;
+      border: 1px solid rgba(44, 170, 160, 0.3);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -2677,7 +2689,7 @@ import { DropdownModule } from 'primeng/dropdown';
     }
     .pft-select {
       background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(99, 102, 241, 0.3);
+      border: 1px solid rgba(44, 170, 160, 0.3);
       color: #ffffff;
       padding: 7px 14px;
       border-radius: 8px;
@@ -2689,8 +2701,8 @@ import { DropdownModule } from 'primeng/dropdown';
       transition: all 0.2s;
     }
     .pft-select:focus {
-      border-color: #6366f1;
-      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25);
+      border-color: #2caaa0;
+      box-shadow: 0 0 0 2px rgba(44, 170, 160, 0.25);
     }
     .btn-reset-filters {
       background: rgba(244, 63, 94, 0.12);
@@ -2739,13 +2751,13 @@ import { DropdownModule } from 'primeng/dropdown';
       gap: 8px;
     }
     .pfc-active-label strong {
-      color: #818cf8;
+      color: #5eead4;
       font-weight: 800;
     }
     .pfc-count-pill {
-      background: rgba(99, 102, 241, 0.14);
-      color: #a5b4fc;
-      border: 1px solid rgba(99, 102, 241, 0.28);
+      background: rgba(44, 170, 160, 0.14);
+      color: #5eead4;
+      border: 1px solid rgba(44, 170, 160, 0.28);
       font-size: 0.72rem;
       font-weight: 700;
       padding: 2px 10px;
@@ -2765,7 +2777,7 @@ import { DropdownModule } from 'primeng/dropdown';
       flex-direction: column;
       gap: 4px;
     }
-    .pfc-stat-box.violet { border-color: rgba(99, 102, 241, 0.25); background: rgba(99, 102, 241, 0.06); }
+    .pfc-stat-box.violet { border-color: rgba(44, 170, 160, 0.25); background: rgba(44, 170, 160, 0.06); }
     .pfc-stat-box.emerald { border-color: rgba(16, 185, 129, 0.25); background: rgba(16, 185, 129, 0.06); }
     .pfc-stat-box.rose { border-color: rgba(244, 63, 94, 0.25); background: rgba(244, 63, 94, 0.06); }
     .pfc-stat-box.cyan { border-color: rgba(6, 182, 212, 0.25); background: rgba(6, 182, 212, 0.06); }
@@ -2842,9 +2854,9 @@ import { DropdownModule } from 'primeng/dropdown';
       text-overflow: ellipsis;
     }
     .deal-file-chip:hover {
-      background: rgba(99, 102, 241, 0.18);
-      border-color: rgba(99, 102, 241, 0.35);
-      color: #818cf8;
+      background: rgba(44, 170, 160, 0.18);
+      border-color: rgba(44, 170, 160, 0.35);
+      color: #5eead4;
     }
     .deal-file-chip span {
       overflow: hidden;
@@ -2877,9 +2889,9 @@ import { DropdownModule } from 'primeng/dropdown';
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 6px;
-      background: rgba(99, 102, 241, 0.12);
-      color: #818cf8;
-      border: 1px solid rgba(99, 102, 241, 0.2);
+      background: rgba(44, 170, 160, 0.12);
+      color: #5eead4;
+      border: 1px solid rgba(44, 170, 160, 0.2);
     }
 
     /* Light Theme Overrides for New Elements */
@@ -2913,6 +2925,41 @@ import { DropdownModule } from 'primeng/dropdown';
       background: #f8fafc !important;
       border-color: #e2e8f0 !important;
     }
+    :host-context(body.light-theme) .client-hero-card,
+    :host-context(body.light-theme) .metric-card,
+    :host-context(body.light-theme) .section-card {
+      background: #ffffff !important;
+      border-color: #e2e8f0 !important;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04) !important;
+    }
+    :host-context(body.light-theme) .month-breakdown-banner,
+    :host-context(body.light-theme) .deal-month-divider,
+    :host-context(body.light-theme) .deal-header-card {
+      background: #f8fafc !important;
+      border-color: #e2e8f0 !important;
+    }
+    :host-context(body.light-theme) .mbb-title,
+    :host-context(body.light-theme) .dmd-title,
+    :host-context(body.light-theme) .dhc-title,
+    :host-context(body.light-theme) .dhc-amount {
+      color: #0f172a !important;
+    }
+    :host-context(body.light-theme) .month-pill-btn,
+    :host-context(body.light-theme) .vmode-btn {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #334155 !important;
+    }
+    :host-context(body.light-theme) .month-pill-btn.active,
+    :host-context(body.light-theme) .vmode-btn.active {
+      background: linear-gradient(135deg, #2caaa0 0%, #1a756e 100%) !important;
+      border-color: transparent !important;
+      color: #ffffff !important;
+    }
+    :host-context(body.light-theme) .mpb-label { color: #0f172a !important; }
+    :host-context(body.light-theme) .mpb-sub { color: #475569 !important; }
+    :host-context(body.light-theme) .month-pill-btn.active .mpb-label,
+    :host-context(body.light-theme) .month-pill-btn.active .mpb-sub { color: #ffffff !important; }
   `]
 })
 export class ClientDetailComponent implements OnInit {
@@ -2987,6 +3034,7 @@ export class ClientDetailComponent implements OnInit {
       email: ['', [Validators.required, Validators.email]],
       phone: [''],
       client_code: [''],
+      opening_balance: [0],
       client_category: ['normal'],
       password: ['']
     });
@@ -3682,6 +3730,7 @@ export class ClientDetailComponent implements OnInit {
       email: this.client.email || this.client.client_email || '',
       phone: this.client.phone || '',
       client_code: this.client.client_code || '',
+      opening_balance: Number(this.client.opening_balance ?? 0),
       client_category: this.getClientCategory(),
       password: ''
     });
@@ -3699,6 +3748,7 @@ export class ClientDetailComponent implements OnInit {
       email: val.email,
       phone: val.phone,
       client_code: val.client_code,
+      opening_balance: Number(val.opening_balance ?? 0),
       client_category: cat,
       is_vip: cat === 'vip',
       role: 'client'
