@@ -24,9 +24,7 @@
     </div>
   </div>
 
-  <div class="loading-state" *ngIf="loading">
-    <div class="skeleton-card" *ngFor="let i of [1,2,3]"></div>
-  </div>
+  <app-page-skeleton *ngIf="loading" type="cards" [showHeader]="false" [showStats]="false" [showFilters]="false" [showMedia]="true" [count]="6" [columns]="3"></app-page-skeleton>
 
   <div class="empty-state" *ngIf="!loading && filteredProjects.length === 0">
     <i class="fa-regular fa-folder-open empty-icon"></i>

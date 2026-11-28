@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../../services/api.service';
 import { ConfirmService } from '../../../services/confirm.service';
+import { PageSkeletonComponent } from '../../shared/page-skeleton/page-skeleton.component';
 
 @Component({
   selector: 'app-portfolio-about',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, PageSkeletonComponent],
   templateUrl: './portfolio-about.component.html',
   styleUrls: ['./portfolio-about.component.css']
 })

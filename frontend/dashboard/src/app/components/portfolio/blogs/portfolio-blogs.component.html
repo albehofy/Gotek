@@ -17,10 +17,7 @@
     </div>
   </div>
 
-  <div class="loading-state" *ngIf="isLoading">
-    <i class="fa-solid fa-spinner fa-spin"></i>
-    <p>جاري التحميل...</p>
-  </div>
+  <app-page-skeleton *ngIf="isLoading" type="list" [showHeader]="false" [showFilters]="false" [count]="5"></app-page-skeleton>
 
   <div class="empty-state" *ngIf="!isLoading && filteredBlogs.length === 0">
     <i class="fa-regular fa-folder-open"></i>

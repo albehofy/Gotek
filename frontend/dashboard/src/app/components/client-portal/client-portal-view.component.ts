@@ -4,17 +4,15 @@ import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../services/api.service';
 import { DialogModule } from 'primeng/dialog';
 import { TextareaModule } from 'primeng/textarea';
+import { PageSkeletonComponent } from '../shared/page-skeleton/page-skeleton.component';
 
 @Component({
   selector: 'app-client-portal-view',
   standalone: true,
-  imports: [CommonModule, FormsModule, DialogModule, TextareaModule],
+  imports: [CommonModule, FormsModule, DialogModule, TextareaModule, PageSkeletonComponent],
   template: `
-    <!-- Loading Spinner -->
-    <div class="loading-shell" *ngIf="loading">
-      <div class="spinner"></div>
-      <p>جاري تحميل بوابة العملاء ومؤشرات الأداء...</p>
-    </div>
+    <!-- Skeleton Loader -->
+    <app-page-skeleton *ngIf="loading" type="portal" [showHeader]="false"></app-page-skeleton>
 
     <div class="client-portal-container" *ngIf="!loading && portalData">
       

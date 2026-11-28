@@ -2,7 +2,8 @@
      CRM OVERVIEW — مركز إدارة الوكالة الرئيسي
      ═══════════════════════════════════════════════════ -->
 <div class="view" [class.active]="activeTab === 'crm-overview' || activeTab === 'overview'">
-  <div class="dash-root">
+  <app-page-skeleton *ngIf="loadingOverview" type="dashboard" [showHeader]="true"></app-page-skeleton>
+  <div class="dash-root" *ngIf="!loadingOverview">
 
     <!-- Header Hero Banner -->
     <div class="dash-head glass-panel">

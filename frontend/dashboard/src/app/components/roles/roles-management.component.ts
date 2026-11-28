@@ -91,6 +91,33 @@ import { InputTextModule } from 'primeng/inputtext';
               </tr>
             </thead>
             <tbody>
+              <ng-container *ngIf="tableLoading">
+                <tr class="sk-table-row" *ngFor="let i of [1,2,3,4,5,6]">
+                  <td *ngIf="activeTab === 'clients'"><div class="sk-pill" style="width: 90px; height: 24px;"></div></td>
+                  <td>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                      <div class="sk-circle" style="width: 34px; height: 34px;"></div>
+                      <div>
+                        <div class="sk-line" style="width: 120px; height: 13px;"></div>
+                        <div class="sk-line" style="width: 80px; height: 10px; margin-top: 6px;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><div class="sk-line" style="width: 155px; height: 12px;"></div></td>
+                  <td><div class="sk-pill" style="width: 90px; height: 24px;"></div></td>
+                  <td *ngIf="activeTab === 'staff'"><div class="sk-line" style="width: 96px; height: 12px;"></div></td>
+                  <td *ngIf="activeTab === 'staff'"><div class="sk-line" style="width: 88px; height: 12px;"></div></td>
+                  <td><div class="sk-pill" style="width: 66px; height: 24px;"></div></td>
+                  <td>
+                    <div style="display:flex; justify-content:center; gap:6px;">
+                      <div class="sk-box" style="width: 30px; height: 30px;"></div>
+                      <div class="sk-box" style="width: 30px; height: 30px;"></div>
+                      <div class="sk-box" style="width: 30px; height: 30px;"></div>
+                    </div>
+                  </td>
+                </tr>
+              </ng-container>
+              <ng-container *ngIf="!tableLoading">
               <tr *ngFor="let u of users" [class.user-on-hold]="u.is_hold">
                 <td *ngIf="activeTab === 'clients'">
                   <span class="client-code-badge">#CLIENT-{{ u.client_code || u.id }}</span>
@@ -165,7 +192,7 @@ import { InputTextModule } from 'primeng/inputtext';
                   </div>
                 </td>
               </tr>
-              <tr *ngIf="users.length === 0">
+              <tr *ngIf="!tableLoading && users.length === 0">
                 <td [attr.colspan]="activeTab === 'clients' ? 6 : 7">
                   <div class="empty-state">
                     <div class="empty-state-icon"><i class="fa-solid fa-user-slash"></i></div>
@@ -174,12 +201,13 @@ import { InputTextModule } from 'primeng/inputtext';
                   </div>
                 </td>
               </tr>
+              </ng-container>
             </tbody>
           </table>
         </div>
 
         <!-- Table Pagination Bar -->
-        <div class="table-pagination-bar" *ngIf="totalRecords > 0">
+        <div class="table-pagination-bar" *ngIf="!tableLoading && totalRecords > 0">
           <div class="pagination-info-group">
             <div class="pagination-info">
               عرض {{ (currentPage - 1) * pageSize + 1 }} إلى {{ currentPage * pageSize > totalRecords ? totalRecords : currentPage * pageSize }} من أصل {{ totalRecords }}
@@ -572,6 +600,7 @@ export class RolesManagementComponent implements OnInit {
       .filter(grp => grp.permissions.length > 0);
   }
 
+  tableLoading = true;
   loading = false;
   userForm!: FormGroup;
   roleForm!: FormGroup;
@@ -647,6 +676,7 @@ export class RolesManagementComponent implements OnInit {
   }
 
   loadUsers(): void {
+    this.tableLoading = true;
     const params: any = {
       page: this.currentPage,
       per_page: this.pageSize,
@@ -659,24 +689,30 @@ export class RolesManagementComponent implements OnInit {
       params.type = 'client';
     }
 
-    this.apiService.getUsers(params).subscribe(res => {
-      let raw: any[] = [];
-      if (res && res.data) {
-        if (Array.isArray(res.data)) {
-          raw = res.data;
-          this.totalRecords = res.total || raw.length;
-        } else if (res.data.data && Array.isArray(res.data.data)) {
-          raw = res.data.data;
-          this.totalRecords = res.data.total || raw.length;
-        } else {
-          raw = [res.data];
+    this.apiService.getUsers(params).subscribe({
+      next: res => {
+        let raw: any[] = [];
+        if (res && res.data) {
+          if (Array.isArray(res.data)) {
+            raw = res.data;
+            this.totalRecords = res.total || raw.length;
+          } else if (res.data.data && Array.isArray(res.data.data)) {
+            raw = res.data.data;
+            this.totalRecords = res.data.total || raw.length;
+          } else {
+            raw = [res.data];
+            this.totalRecords = raw.length;
+          }
+        } else if (Array.isArray(res)) {
+          raw = res;
           this.totalRecords = raw.length;
         }
-      } else if (Array.isArray(res)) {
-        raw = res;
-        this.totalRecords = raw.length;
+        this.users = raw;
+        this.tableLoading = false;
+      },
+      error: () => {
+        this.tableLoading = false;
       }
-      this.users = raw;
     });
   }
 

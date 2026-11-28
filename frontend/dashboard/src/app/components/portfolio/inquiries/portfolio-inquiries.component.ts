@@ -4,11 +4,12 @@ import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } 
 import { ApiService } from '../../../services/api.service';
 import { ToastService } from '../../../services/toast.service';
 import { ConfirmService } from '../../../services/confirm.service';
+import { PageSkeletonComponent } from '../../shared/page-skeleton/page-skeleton.component';
 
 @Component({
   selector: 'app-portfolio-inquiries',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, PageSkeletonComponent],
   templateUrl: './portfolio-inquiries.component.html',
   styleUrls: ['./portfolio-inquiries.component.css']
 })

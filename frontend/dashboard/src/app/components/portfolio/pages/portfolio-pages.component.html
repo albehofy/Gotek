@@ -31,11 +31,8 @@
     </button>
   </div>
 
-  <!-- Loading State -->
-  <div class="loading-box" *ngIf="loading">
-    <i class="fa-solid fa-spinner fa-spin fa-2x"></i>
-    <span>جاري تحميل بيانات القسم من السيرفر...</span>
-  </div>
+  <!-- Skeleton Loader -->
+  <app-page-skeleton *ngIf="loading" type="form" [showHeader]="false"></app-page-skeleton>
 
   <!-- ══════════════════════════════════════════════════════════════════════
        SECTION 0: BRANDING & WHATSAPP FAB

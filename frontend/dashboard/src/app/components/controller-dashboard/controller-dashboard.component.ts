@@ -4,11 +4,13 @@ import { RouterModule, Router, ActivatedRoute } from '@angular/router';
 import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ApiService } from '../../services/api.service';
 import { ConfirmService } from '../../services/confirm.service';
+import { PageSkeletonComponent } from '../shared/page-skeleton/page-skeleton.component';
+import { finalize } from 'rxjs/operators';
 
 @Component({
   selector: 'app-controller-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, RouterModule, FormsModule, ReactiveFormsModule, PageSkeletonComponent],
   templateUrl: './controller-dashboard.component.html',
   styleUrl: './controller-dashboard.component.css'
 })
@@ -162,6 +164,7 @@ export class ControllerDashboardComponent implements OnInit {
   currentTestimonialId: string | null = null;
 
   // Loading states
+  loadingOverview = true;
   loadingProject = false;
   loadingService = false;
   loadingBlog = false;
@@ -473,97 +476,121 @@ export class ControllerDashboardComponent implements OnInit {
     });
 
     // CRM Overview Data Fetching
-    this.apiService.getUsers({ type: 'client' }).subscribe((res: any) => {
-      const arr = Array.isArray(res) ? res : (res?.data || []);
-      const clientUsers = arr.filter((u: any) => u.role === 'client');
-      this.crmStats.clients = clientUsers.length;
+    this.loadingOverview = true;
+    let pendingOverviewCalls = this.isEmployee() ? 5 : 4;
+    const markOverviewCallDone = () => {
+      pendingOverviewCalls--;
+      if (pendingOverviewCalls <= 0) {
+        this.loadingOverview = false;
+      }
+    };
+
+    this.apiService.getUsers({ type: 'client' }).pipe(finalize(markOverviewCallDone)).subscribe({
+      next: (res: any) => {
+        const arr = Array.isArray(res) ? res : (res?.data || []);
+        const clientUsers = arr.filter((u: any) => u.role === 'client');
+        this.crmStats.clients = clientUsers.length;
+      },
+      error: () => {}
     });
 
-    this.apiService.getDeals().subscribe(res => {
-      const arr = Array.isArray(res) ? res : (res?.data || []);
-      this.crmStats.deals = arr.length || 0;
-      this.recentDeals = arr.slice(0, 6);
-      let totalVal = 0;
-      let totalPaid = 0;
-      let newCount = 0;
-      let wonCount = 0;
-      let progressCount = 0;
+    this.apiService.getDeals().pipe(finalize(markOverviewCallDone)).subscribe({
+      next: res => {
+        const arr = Array.isArray(res) ? res : (res?.data || []);
+        this.crmStats.deals = arr.length || 0;
+        this.recentDeals = arr.slice(0, 6);
+        let totalVal = 0;
+        let totalPaid = 0;
+        let newCount = 0;
+        let wonCount = 0;
+        let progressCount = 0;
 
-      arr.forEach((d: any) => {
-        const val = Number(d.calculated_total || d.value || d.amount || 0);
-        const paid = Number(d.calculated_paid || d.paid || 0);
-        totalVal += val;
-        totalPaid += paid;
+        arr.forEach((d: any) => {
+          const val = Number(d.calculated_total || d.value || d.amount || 0);
+          const paid = Number(d.calculated_paid || d.paid || 0);
+          totalVal += val;
+          totalPaid += paid;
 
-        const st = d.stage || d.status || '';
-        if (st === 'new') newCount++;
-        else if (st === 'won' || st === 'closed' || st === 'completed') wonCount++;
-        else progressCount++;
-      });
+          const st = d.stage || d.status || '';
+          if (st === 'new') newCount++;
+          else if (st === 'won' || st === 'closed' || st === 'completed') wonCount++;
+          else progressCount++;
+        });
 
-      this.crmStats.totalRevenue = totalVal;
-      this.crmStats.totalPaid = totalPaid;
-      this.crmStats.totalRemaining = Math.max(0, totalVal - totalPaid);
-      this.crmStats.newDealsCount = newCount;
-      this.crmStats.wonDealsCount = wonCount;
-      this.crmStats.inProgressDealsCount = progressCount;
+        this.crmStats.totalRevenue = totalVal;
+        this.crmStats.totalPaid = totalPaid;
+        this.crmStats.totalRemaining = Math.max(0, totalVal - totalPaid);
+        this.crmStats.newDealsCount = newCount;
+        this.crmStats.wonDealsCount = wonCount;
+        this.crmStats.inProgressDealsCount = progressCount;
+      },
+      error: () => {}
     });
 
-    this.apiService.getTasks().subscribe(res => {
-      const arr = Array.isArray(res) ? res : (res?.data || []);
-      const mainTasks = arr.filter((t: any) => !t.parent_id && !t.parent);
-      this.crmStats.tasks = mainTasks.length > 0 ? mainTasks.length : (arr.length || 0);
-      this.recentTasks = (mainTasks.length > 0 ? mainTasks : arr).slice(0, 6);
+    this.apiService.getTasks().pipe(finalize(markOverviewCallDone)).subscribe({
+      next: res => {
+        const arr = Array.isArray(res) ? res : (res?.data || []);
+        const mainTasks = arr.filter((t: any) => !t.parent_id && !t.parent);
+        this.crmStats.tasks = mainTasks.length > 0 ? mainTasks.length : (arr.length || 0);
+        this.recentTasks = (mainTasks.length > 0 ? mainTasks : arr).slice(0, 6);
 
-      let marginSum = 0;
-      let pendingCount = 0;
-      let inProgressCount = 0;
-      let doneCount = 0;
+        let marginSum = 0;
+        let pendingCount = 0;
+        let inProgressCount = 0;
+        let doneCount = 0;
 
-      arr.forEach((t: any) => {
-        const cp = Number(t.client_price || 0);
-        const ep = Number(t.employee_price || 0);
-        const margin = Number(t.company_margin || (cp > 0 ? cp - ep : 0));
-        marginSum += margin;
+        arr.forEach((t: any) => {
+          const cp = Number(t.client_price || 0);
+          const ep = Number(t.employee_price || 0);
+          const margin = Number(t.company_margin || (cp > 0 ? cp - ep : 0));
+          marginSum += margin;
 
-        const st = t.status || '';
-        if (st === 'client_review' || st === 'in_review') {
-          pendingCount++;
-        } else if (st === 'done' || st === 'approved') {
-          doneCount++;
-        } else {
-          inProgressCount++;
-        }
-      });
+          const st = t.status || '';
+          if (st === 'client_review' || st === 'in_review') {
+            pendingCount++;
+          } else if (st === 'done' || st === 'approved') {
+            doneCount++;
+          } else {
+            inProgressCount++;
+          }
+        });
 
-      this.crmStats.totalMargin = marginSum;
-      this.crmStats.pendingTasksCount = pendingCount;
-      this.crmStats.inProgressTasksCount = inProgressCount;
-      this.crmStats.doneTasksCount = doneCount;
+        this.crmStats.totalMargin = marginSum;
+        this.crmStats.pendingTasksCount = pendingCount;
+        this.crmStats.inProgressTasksCount = inProgressCount;
+        this.crmStats.doneTasksCount = doneCount;
+      },
+      error: () => {}
     });
 
-    this.apiService.getDepartments().subscribe(res => {
-      const arr = Array.isArray(res) ? res : (res?.data || []);
-      this.crmStats.departments = arr.length || 0;
+    this.apiService.getDepartments().pipe(finalize(markOverviewCallDone)).subscribe({
+      next: res => {
+        const arr = Array.isArray(res) ? res : (res?.data || []);
+        this.crmStats.departments = arr.length || 0;
+      },
+      error: () => {}
     });
 
     if (this.isEmployee()) {
-      this.apiService.getEmployeeDashboard().subscribe((res: any) => {
-        if (res) {
-          this.employeeStats = {
-            tasks_count: res.tasks_count || 0,
-            completed_tasks_count: res.completed_tasks_count || 0,
-            in_progress_tasks_count: res.in_progress_tasks_count || 0,
-            completion_percentage: res.completion_percentage || 0,
-            deals_count: res.deals_count || 0
-          };
-          if (res.recent_tasks && Array.isArray(res.recent_tasks)) {
-            this.recentTasks = res.recent_tasks;
+      this.apiService.getEmployeeDashboard().pipe(finalize(markOverviewCallDone)).subscribe({
+        next: (res: any) => {
+          if (res) {
+            this.employeeStats = {
+              tasks_count: res.tasks_count || 0,
+              completed_tasks_count: res.completed_tasks_count || 0,
+              in_progress_tasks_count: res.in_progress_tasks_count || 0,
+              completion_percentage: res.completion_percentage || 0,
+              deals_count: res.deals_count || 0
+            };
+            if (res.recent_tasks && Array.isArray(res.recent_tasks)) {
+              this.recentTasks = res.recent_tasks;
+            }
+            if (res.active_deals && Array.isArray(res.active_deals)) {
+              this.recentDeals = res.active_deals;
+            }
           }
-          if (res.active_deals && Array.isArray(res.active_deals)) {
-            this.recentDeals = res.active_deals;
-          }
-        }
+        },
+        error: () => {}
       });
     }
   }

@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ApiService } from '../../../services/api.service';
 import { ConfirmService } from '../../../services/confirm.service';
+import { PageSkeletonComponent } from '../../shared/page-skeleton/page-skeleton.component';
 
 @Component({
   selector: 'app-portfolio-faqs',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, PageSkeletonComponent],
   templateUrl: './portfolio-faqs.component.html',
   styleUrls: ['./portfolio-faqs.component.css']
 })

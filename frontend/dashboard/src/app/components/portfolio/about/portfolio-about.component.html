@@ -14,10 +14,7 @@
     </div>
   </div>
 
-  <div class="loading-state" *ngIf="isLoading">
-    <i class="fa-solid fa-spinner fa-spin"></i>
-    <p>جاري التحميل...</p>
-  </div>
+  <app-page-skeleton *ngIf="isLoading" type="form" [showHeader]="false"></app-page-skeleton>
 
   <div class="editor-content" *ngIf="!isLoading">
     <!-- Accordions -->

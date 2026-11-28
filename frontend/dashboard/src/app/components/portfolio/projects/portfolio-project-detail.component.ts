@@ -2,11 +2,12 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../../services/api.service';
+import { PageSkeletonComponent } from '../../shared/page-skeleton/page-skeleton.component';
 
 @Component({
   selector: 'app-portfolio-project-detail',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, PageSkeletonComponent],
   templateUrl: './portfolio-project-detail.component.html',
   styleUrls: ['./portfolio-project-detail.component.css']
 })

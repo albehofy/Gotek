@@ -9,6 +9,7 @@ import { DialogModule } from 'primeng/dialog';
 import { InputTextModule } from 'primeng/inputtext';
 import { DropdownModule } from 'primeng/dropdown';
 import { DatePickerModule } from 'primeng/datepicker';
+import { PageSkeletonComponent } from '../shared/page-skeleton/page-skeleton.component';
 
 @Component({
   selector: 'app-deal-detail',
@@ -21,15 +22,13 @@ import { DatePickerModule } from 'primeng/datepicker';
     DialogModule,
     InputTextModule,
     DropdownModule,
-    DatePickerModule
+    DatePickerModule,
+    PageSkeletonComponent
   ],
   template: `
     <div class="crm-module-container">
-      <!-- Loading Shell -->
-      <div class="loading-shell" *ngIf="loading && !deal">
-        <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 2.2rem; color: var(--violet-light);"></i>
-        <span>جاري تحميل كافة تفاصيل العقد والصفقة...</span>
-      </div>
+      <!-- Skeleton Loader -->
+      <app-page-skeleton *ngIf="loading && !deal" type="detail" [showHeader]="false"></app-page-skeleton>
 
       <div *ngIf="deal">
         <!-- Top Back Bar & Actions -->

@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../../services/api.service';
 import { ConfirmService } from '../../../services/confirm.service';
+import { PageSkeletonComponent } from '../../shared/page-skeleton/page-skeleton.component';
 
 const ICON_OPTIONS = [
   { icon: 'fa-solid fa-palette', label: 'Design / Branding' },
@@ -30,7 +31,7 @@ const ICON_OPTIONS = [
 @Component({
   selector: 'app-portfolio-services',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, PageSkeletonComponent],
   templateUrl: './portfolio-services.component.html',
   styleUrls: ['./portfolio-services.component.css']
 })

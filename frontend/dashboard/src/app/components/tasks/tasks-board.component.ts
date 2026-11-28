@@ -11,6 +11,7 @@ import { DropdownModule } from 'primeng/dropdown';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { ToastService } from '../../services/toast.service';
 import { ConfirmService } from '../../services/confirm.service';
+import { PageSkeletonComponent } from '../shared/page-skeleton/page-skeleton.component';
 
 @Component({
   selector: 'app-tasks-board',
@@ -24,7 +25,8 @@ import { ConfirmService } from '../../services/confirm.service';
     InputTextModule,
     TextareaModule,
     DropdownModule,
-    MultiSelectModule
+    MultiSelectModule,
+    PageSkeletonComponent
   ],
   template: `
     <div class="tb-shell">
@@ -263,8 +265,12 @@ import { ConfirmService } from '../../services/confirm.service';
         </div>
       </div>
 
+      <!-- ── BOARD SKELETON LOADER ──────────────── -->
+      <app-page-skeleton *ngIf="boardLoading && isClient()" type="cards" [showHeader]="false" [showStats]="false" [showFilters]="false" [showMedia]="false" [count]="6" [columns]="3"></app-page-skeleton>
+      <app-page-skeleton *ngIf="boardLoading && !isClient()" type="kanban" [showHeader]="false" [showStats]="false" [showFilters]="false"></app-page-skeleton>
+
       <!-- ── CLIENT DEDICATED CARDS GRID VIEW (للعميل فقط) ──────────────── -->
-      <div class="client-cards-grid-shell" *ngIf="isClient()">
+      <div class="client-cards-grid-shell" *ngIf="isClient() && !boardLoading">
         <div 
           class="client-card-item" 
           *ngFor="let task of getFilteredClientTasks()"
@@ -404,7 +410,7 @@ import { ConfirmService } from '../../services/confirm.service';
       </div>
 
       <!-- ── KANBAN BOARD FOR STAFF / ADMIN ───────────────────────── -->
-      <div class="kanban-board" *ngIf="!isClient()" #kanbanBoard (wheel)="onBoardWheel($event, kanbanBoard)">
+      <div class="kanban-board" *ngIf="!isClient() && !boardLoading" #kanbanBoard (wheel)="onBoardWheel($event, kanbanBoard)">
         <div
           class="kanban-col"
           *ngFor="let col of columns"
@@ -4810,6 +4816,7 @@ export class TasksBoardComponent implements OnInit {
   expandedImageUrl: string | null = null;
   newNoteText = '';
   computedMarginVal = 0;
+  boardLoading = true;
   loading = false;
   taskForm!: FormGroup;
 
@@ -5421,9 +5428,18 @@ export class TasksBoardComponent implements OnInit {
   }
 
   loadData(): void {
-    this.apiService.getTasks().subscribe(res => {
-      this.tasks = Array.isArray(res) ? res : (res?.data || []);
-      this.checkAndOpenTaskFromUrl();
+    if (!this.tasks.length) {
+      this.boardLoading = true;
+    }
+    this.apiService.getTasks().subscribe({
+      next: res => {
+        this.tasks = Array.isArray(res) ? res : (res?.data || []);
+        this.boardLoading = false;
+        this.checkAndOpenTaskFromUrl();
+      },
+      error: () => {
+        this.boardLoading = false;
+      }
     });
     this.apiService.getDeals().subscribe(res => {
       this.deals = Array.isArray(res) ? res : (res?.data || []);

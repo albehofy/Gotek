@@ -76,6 +76,29 @@ import { ConfirmService } from '../../services/confirm.service';
               </tr>
             </thead>
             <tbody>
+              <ng-container *ngIf="tableLoading">
+                <tr class="sk-table-row" *ngFor="let i of [1,2,3,4,5,6]">
+                  <td><div class="sk-line" style="width: 155px; height: 14px;"></div></td>
+                  <td><div class="sk-line" style="width: 110px; height: 12px;"></div></td>
+                  <td><div class="sk-pill" style="width: 82px; height: 24px;"></div></td>
+                  <td>
+                    <div class="sk-line" style="width: 100px; height: 12px;"></div>
+                    <div class="sk-line" style="width: 72px; height: 10px; margin-top: 6px;"></div>
+                  </td>
+                  <td><div class="sk-line" style="width: 90px; height: 13px;"></div></td>
+                  <td><div class="sk-line" style="width: 84px; height: 13px;"></div></td>
+                  <td><div class="sk-line" style="width: 84px; height: 13px;"></div></td>
+                  <td><div class="sk-pill" style="width: 76px; height: 24px;"></div></td>
+                  <td>
+                    <div style="display:flex; gap:6px;">
+                      <div class="sk-box" style="width: 30px; height: 30px;"></div>
+                      <div class="sk-box" style="width: 30px; height: 30px;"></div>
+                      <div class="sk-box" style="width: 30px; height: 30px;"></div>
+                    </div>
+                  </td>
+                </tr>
+              </ng-container>
+              <ng-container *ngIf="!tableLoading">
               <tr *ngFor="let deal of deals">
                 <td style="font-weight:700; color:var(--text);">
                   <div class="deal-title-clickable" (click)="openDealDetails(deal)" title="انقر لفتح صفحة التفاصيل الشاملة للصفقة">
@@ -129,7 +152,7 @@ import { ConfirmService } from '../../services/confirm.service';
                   </div>
                 </td>
               </tr>
-              <tr *ngIf="deals.length === 0">
+              <tr *ngIf="!tableLoading && deals.length === 0">
                 <td colspan="9">
                   <div class="empty-state">
                     <div class="empty-state-icon"><i class="fa-solid fa-handshake-slash"></i></div>
@@ -138,12 +161,13 @@ import { ConfirmService } from '../../services/confirm.service';
                   </div>
                 </td>
               </tr>
+              </ng-container>
             </tbody>
           </table>
         </div>
 
         <!-- Table Pagination Bar -->
-        <div class="table-pagination-bar" *ngIf="deals.length > 0">
+        <div class="table-pagination-bar" *ngIf="!tableLoading && deals.length > 0">
           <div class="pagination-info-group">
             <div class="pagination-info">
               عرض {{ (currentPage - 1) * pageSize + 1 }} إلى {{ currentPage * pageSize > totalRecords ? totalRecords : currentPage * pageSize }} من أصل {{ totalRecords }} صفقة
@@ -867,6 +891,7 @@ export class DealsManagementComponent implements OnInit {
   dealHistory: any[] = [];
   loadingHistory = false;
   selectedDeal: any = null;
+  tableLoading = true;
   loading = false;
 
   dealForm!: FormGroup;
@@ -1212,6 +1237,7 @@ export class DealsManagementComponent implements OnInit {
   }
 
   loadData(): void {
+    this.tableLoading = true;
     const params = {
       page: this.currentPage,
       per_page: this.pageSize,
@@ -1219,35 +1245,41 @@ export class DealsManagementComponent implements OnInit {
       status: this.selectedStatus
     };
 
-    this.apiService.getDeals(params).subscribe(res => {
-      let raw: any[] = [];
-      if (res && res.data) {
-        if (Array.isArray(res.data)) {
-          raw = res.data;
-          this.totalRecords = res.total || raw.length;
-        } else if (res.data.data && Array.isArray(res.data.data)) {
-          raw = res.data.data;
-          this.totalRecords = res.data.total || raw.length;
-        } else {
-          raw = [res.data];
+    this.apiService.getDeals(params).subscribe({
+      next: res => {
+        let raw: any[] = [];
+        if (res && res.data) {
+          if (Array.isArray(res.data)) {
+            raw = res.data;
+            this.totalRecords = res.total || raw.length;
+          } else if (res.data.data && Array.isArray(res.data.data)) {
+            raw = res.data.data;
+            this.totalRecords = res.data.total || raw.length;
+          } else {
+            raw = [res.data];
+            this.totalRecords = raw.length;
+          }
+        } else if (Array.isArray(res)) {
+          raw = res;
           this.totalRecords = raw.length;
         }
-      } else if (Array.isArray(res)) {
-        raw = res;
-        this.totalRecords = raw.length;
-      }
 
-      if (this.currentUser?.role === 'client') {
-        const u = this.currentUser;
-        raw = raw.filter((d: any) =>
-          d.client_id === u.id ||
-          d.client?.id === u.id ||
-          d.client?.email === u.email ||
-          d.client_name === u.name ||
-          d.client === u.name
-        );
+        if (this.currentUser?.role === 'client') {
+          const u = this.currentUser;
+          raw = raw.filter((d: any) =>
+            d.client_id === u.id ||
+            d.client?.id === u.id ||
+            d.client?.email === u.email ||
+            d.client_name === u.name ||
+            d.client === u.name
+          );
+        }
+        this.deals = raw;
+        this.tableLoading = false;
+      },
+      error: () => {
+        this.tableLoading = false;
       }
-      this.deals = raw;
     });
   }
 

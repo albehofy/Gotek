@@ -146,12 +146,31 @@ import { catchError } from 'rxjs/operators';
                   </div>
                 </td>
               </tr>
-              <tr *ngIf="tableLoading">
-                <td colspan="10" style="text-align:center; padding: 40px 16px;">
-                  <i class="fa-solid fa-circle-notch fa-spin" style="color:var(--violet-light); font-size:1.8rem;"></i>
-                  <div style="margin-top:10px; color:var(--text-2); font-weight:600; font-size:0.9rem;">جاري تحميل بيانات العملاء...</div>
-                </td>
-              </tr>
+              <ng-container *ngIf="tableLoading">
+                <tr class="sk-table-row" *ngFor="let i of [1,2,3,4,5,6]">
+                  <td><div class="sk-pill" style="width: 96px; height: 24px;"></div></td>
+                  <td>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                      <div class="sk-circle" style="width: 34px; height: 34px;"></div>
+                      <div class="sk-line" style="width: 120px; height: 13px;"></div>
+                    </div>
+                  </td>
+                  <td><div class="sk-pill" style="width: 82px; height: 24px;"></div></td>
+                  <td><div class="sk-line" style="width: 145px; height: 12px;"></div></td>
+                  <td><div class="sk-line" style="width: 105px; height: 12px;"></div></td>
+                  <td><div class="sk-pill" style="width: 68px; height: 24px;"></div></td>
+                  <td><div class="sk-line" style="width: 86px; height: 13px;"></div></td>
+                  <td><div class="sk-line" style="width: 86px; height: 13px;"></div></td>
+                  <td><div class="sk-pill" style="width: 64px; height: 24px;"></div></td>
+                  <td>
+                    <div style="display:flex; justify-content:center; gap:6px;">
+                      <div class="sk-box" style="width: 30px; height: 30px;"></div>
+                      <div class="sk-box" style="width: 30px; height: 30px;"></div>
+                      <div class="sk-box" style="width: 30px; height: 30px;"></div>
+                    </div>
+                  </td>
+                </tr>
+              </ng-container>
               <tr *ngIf="!tableLoading && clients.length === 0">
                 <td colspan="10">
                   <div class="empty-state">

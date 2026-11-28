@@ -50,11 +50,8 @@
       </div>
     </div>
 
-    <!-- Loading State -->
-    <div class="loading-state" *ngIf="loading">
-      <i class="fa-solid fa-spinner fa-spin fa-2x"></i>
-      <span>جاري تحميل الرسائل والطلبات...</span>
-    </div>
+    <!-- Skeleton Loader -->
+    <app-page-skeleton *ngIf="loading" type="list" [showHeader]="false" [showFilters]="false" [count]="5"></app-page-skeleton>
 
     <!-- Empty State -->
     <div class="empty-state" *ngIf="!loading && filteredInquiries.length === 0">

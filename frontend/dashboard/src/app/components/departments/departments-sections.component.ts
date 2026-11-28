@@ -8,6 +8,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { TextareaModule } from 'primeng/textarea';
 import { ToastService } from '../../services/toast.service';
 import { ConfirmService } from '../../services/confirm.service';
+import { PageSkeletonComponent } from '../shared/page-skeleton/page-skeleton.component';
 
 @Component({
   selector: 'app-departments-sections',
@@ -19,7 +20,8 @@ import { ConfirmService } from '../../services/confirm.service';
     PrimePickerSelectComponent,
     DialogModule,
     InputTextModule,
-    TextareaModule
+    TextareaModule,
+    PageSkeletonComponent
   ],
   template: `
     <div class="crm-module-container">
@@ -44,8 +46,11 @@ import { ConfirmService } from '../../services/confirm.service';
         </div>
       </div>
 
+      <!-- Skeleton Loader -->
+      <app-page-skeleton *ngIf="pageLoading" type="cards" [showHeader]="false" [showStats]="false" [showFilters]="false" [showMedia]="false" [count]="6" [columns]="3"></app-page-skeleton>
+
       <!-- Departments Cards Grid -->
-      <div class="depts-grid">
+      <div class="depts-grid" *ngIf="!pageLoading">
         <div class="dept-card" *ngFor="let dept of departments; let i = index">
           <!-- Card Top Accent Bar -->
           <div class="card-accent-bar" [ngClass]="'accent-' + (i % 4)"></div>
@@ -732,6 +737,7 @@ export class DepartmentsSectionsComponent implements OnInit {
   editingDeptId: number | null = null;
   editingSubCategory: any = null;
   selectedDept: any = null;
+  pageLoading = true;
   loading = false;
 
   employeeAddMode: 'existing' | 'new' = 'existing';
@@ -807,7 +813,16 @@ export class DepartmentsSectionsComponent implements OnInit {
   }
 
   loadData(): void {
-    this.apiService.getDepartments().subscribe(res => this.departments = res || []);
+    this.pageLoading = true;
+    this.apiService.getDepartments().subscribe({
+      next: res => {
+        this.departments = res || [];
+        this.pageLoading = false;
+      },
+      error: () => {
+        this.pageLoading = false;
+      }
+    });
     this.apiService.getUsers().subscribe(res => {
       const arr = Array.isArray(res) ? res : (res.data || []);
       this.employees = arr.filter((u: any) => u.role !== 'client' && u.role !== 'Client' && !u.is_hold);

@@ -22,11 +22,10 @@
     </div>
   </div>
 
-  <!-- Loading Indicator -->
-  <div class="loading-bar" *ngIf="loading">
-    <div class="loading-progress"></div>
-  </div>
+  <!-- Skeleton Loader -->
+  <app-page-skeleton *ngIf="loading" type="overview" [showHeader]="false"></app-page-skeleton>
 
+  <ng-container *ngIf="!loading">
   <!-- Metrics Grid (6 KPI Cards) -->
   <div class="kpi-grid">
     
@@ -227,5 +226,6 @@
     </div>
 
   </div>
+  </ng-container>
 
 </div>

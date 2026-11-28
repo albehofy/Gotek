@@ -16,11 +16,8 @@
     </button>
   </div>
 
-  <!-- Loading State -->
-  <div class="loading-state" *ngIf="isLoading">
-    <i class="fa-solid fa-spinner fa-spin fa-3x"></i>
-    <p>جاري التحميل...</p>
-  </div>
+  <!-- Skeleton Loader -->
+  <app-page-skeleton *ngIf="isLoading" type="cards" [showHeader]="false" [showStats]="false" [showFilters]="false" [showMedia]="true" [count]="6" [columns]="3"></app-page-skeleton>
 
   <!-- Empty State -->
   <div class="empty-state" *ngIf="!isLoading && categories.length === 0">

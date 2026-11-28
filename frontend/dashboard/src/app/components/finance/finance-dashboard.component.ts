@@ -11,6 +11,7 @@ import { DropdownModule } from 'primeng/dropdown';
 import { DatePickerModule } from 'primeng/datepicker';
 import { ToastService } from '../../services/toast.service';
 import { ConfirmService } from '../../services/confirm.service';
+import { PageSkeletonComponent } from '../shared/page-skeleton/page-skeleton.component';
 
 @Component({
   selector: 'app-finance-dashboard',
@@ -25,7 +26,8 @@ import { ConfirmService } from '../../services/confirm.service';
     InputTextModule,
     TextareaModule,
     DropdownModule,
-    DatePickerModule
+    DatePickerModule,
+    PageSkeletonComponent
   ],
   template: `
     <!-- Access Denied for Client Role -->
@@ -93,8 +95,11 @@ import { ConfirmService } from '../../services/confirm.service';
 
 
 
+      <!-- Skeleton Loader -->
+      <app-page-skeleton *ngIf="pageLoading" type="finance" [showHeader]="false"></app-page-skeleton>
+
       <!-- TAB 1: SUMMARY -->
-      <div class="tab-content" *ngIf="activeTab === 'summary'">
+      <div class="tab-content" *ngIf="!pageLoading && activeTab === 'summary'">
         <div class="metrics-grid">
           <!-- Card 1: Revenue -->
           <div class="kpi-card kpi-emerald kpi-clickable" (click)="openKpiDrilldown('income')" title="اضغط لعرض تفاصيل وسجل الإيرادات والتحصيلات">
@@ -267,7 +272,7 @@ import { ConfirmService } from '../../services/confirm.service';
       </div>
 
       <!-- TAB 2: LEDGER (المصروفات والإيرادات) -->
-      <div class="tab-content" *ngIf="activeTab === 'ledger'">
+      <div class="tab-content" *ngIf="!pageLoading && activeTab === 'ledger'">
         <!-- Quick Ledger Type Filter Bar & Summary Strip -->
         <div class="ledger-quick-bar glass-panel" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:14px 20px; margin-bottom:16px; border-radius:12px; border:1px solid var(--border);">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -424,7 +429,7 @@ import { ConfirmService } from '../../services/confirm.service';
       </div>
 
       <!-- TAB 3: CUSTODY (بند العهدة) -->
-      <div class="tab-content" *ngIf="activeTab === 'custody'">
+      <div class="tab-content" *ngIf="!pageLoading && activeTab === 'custody'">
         <div class="tab-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:20px;">
           <div>
             <h3 style="font-size:1.05rem; color:var(--text); font-weight:800; margin:0; display:flex; align-items:center; gap:8px;">
@@ -491,7 +496,7 @@ import { ConfirmService } from '../../services/confirm.service';
       </div>
 
       <!-- TAB 4: PARTNER SPLITS -->
-      <div class="tab-content" *ngIf="activeTab === 'partners'">
+      <div class="tab-content" *ngIf="!pageLoading && activeTab === 'partners'">
         <div class="section-card glass-panel">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <div>
@@ -546,7 +551,7 @@ import { ConfirmService } from '../../services/confirm.service';
       </div>
 
       <!-- TAB 5: PAYROLL DUE & EMPLOYEE STATEMENT -->
-      <div class="tab-content" *ngIf="activeTab === 'payroll'">
+      <div class="tab-content" *ngIf="!pageLoading && activeTab === 'payroll'">
         <div class="section-card glass-panel">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
             <div>
@@ -624,7 +629,7 @@ import { ConfirmService } from '../../services/confirm.service';
       </div>
 
       <!-- TAB 6: FIXED ASSETS & CAPITAL -->
-      <div class="tab-content" *ngIf="activeTab === 'assets'">
+      <div class="tab-content" *ngIf="!pageLoading && activeTab === 'assets'">
         <!-- Capital & Assets KPI Strip -->
         <div class="kpi-grid" style="margin-bottom:16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
           <div class="kpi-card glass-panel">
@@ -3789,6 +3794,7 @@ export class FinanceDashboardComponent implements OnInit {
   departments: any[] = [];
 
   showLedgerModal = false;
+  pageLoading = true;
   loading = false;
   ledgerForm!: FormGroup;
   assetForm!: FormGroup;
@@ -3910,7 +3916,15 @@ export class FinanceDashboardComponent implements OnInit {
   }
 
   loadAllData(): void {
-    this.apiService.getFinanceSummary().subscribe(res => this.summary = res.summary || {});
+    this.apiService.getFinanceSummary().subscribe({
+      next: res => {
+        this.summary = res.summary || {};
+        this.pageLoading = false;
+      },
+      error: () => {
+        this.pageLoading = false;
+      }
+    });
     this.loadLedger();
     this.apiService.getLedger({ per_page: 200, sort_by: 'date', sort_dir: 'desc' }).subscribe(res => {
       if (res && res.data) {

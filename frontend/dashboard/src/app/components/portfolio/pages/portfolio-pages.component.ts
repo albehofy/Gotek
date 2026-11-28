@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../../services/api.service';
 import { ToastService } from '../../../services/toast.service';
+import { PageSkeletonComponent } from '../../shared/page-skeleton/page-skeleton.component';
 
 const PRESET_ICONS = [
   'fa-solid fa-bullhorn',
@@ -24,7 +25,7 @@ const PRESET_ICONS = [
 @Component({
   selector: 'app-portfolio-pages',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, PageSkeletonComponent],
   templateUrl: './portfolio-pages.component.html',
   styleUrls: ['./portfolio-pages.component.css']
 })

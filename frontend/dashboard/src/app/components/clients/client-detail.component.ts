@@ -8,6 +8,7 @@ import { ConfirmService } from '../../services/confirm.service';
 import { DialogModule } from 'primeng/dialog';
 import { InputTextModule } from 'primeng/inputtext';
 import { DropdownModule } from 'primeng/dropdown';
+import { PageSkeletonComponent } from '../shared/page-skeleton/page-skeleton.component';
 
 @Component({
   selector: 'app-client-detail',
@@ -19,15 +20,13 @@ import { DropdownModule } from 'primeng/dropdown';
     ReactiveFormsModule,
     DialogModule,
     InputTextModule,
-    DropdownModule
+    DropdownModule,
+    PageSkeletonComponent
   ],
   template: `
     <div class="client-detail-container">
-      <!-- Loading Shell -->
-      <div class="loading-shell" *ngIf="loading && !client">
-        <div class="cosmic-spinner"></div>
-        <p>جاري تحميل ملف العميل 360 والأرصدة المالية والصفقات...</p>
-      </div>
+      <!-- Skeleton Loader -->
+      <app-page-skeleton *ngIf="loading && !client" type="detail" [showHeader]="false"></app-page-skeleton>
 
       <!-- Error Shell -->
       <div class="error-shell" *ngIf="!loading && !client">
