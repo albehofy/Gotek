@@ -1,10 +1,12 @@
-import { Component, OnInit, inject, HostListener } from '@angular/core';
+import { Component, OnInit, inject, HostListener, DestroyRef } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router, ActivatedRoute, NavigationEnd } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { LoadingService } from '../../services/loading.service';
 import { NotificationCenterComponent } from '../shared/notification-center/notification-center.component';
 import { filter } from 'rxjs/operators';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-main-layout',
@@ -18,6 +20,9 @@ export class MainLayoutComponent implements OnInit {
   route = inject(ActivatedRoute);
   apiService = inject(ApiService);
   loadingService = inject(LoadingService);
+  private destroyRef = inject(DestroyRef);
+
+  websiteUrl = environment.websiteUrl;
 
   sidebarOpen = false;
   sidebarCollapsed = false;
@@ -51,12 +56,13 @@ export class MainLayoutComponent implements OnInit {
 
   ngOnInit() {
     try {
-      const uStr = localStorage.getItem('mediaglow_user');
+      const uStr = localStorage.getItem('mediaglow_user') || sessionStorage.getItem('mediaglow_user');
       if (uStr) this.currentUser = JSON.parse(uStr);
-    } catch(e){}
+    } catch {}
 
     if (!this.currentUser) {
-      this.currentUser = { name: 'مدير النظام', role: 'super_admin', email: 'admin@mediaglow.com' };
+      this.logout();
+      return;
     }
 
     const savedTheme = localStorage.getItem('mediaglow_theme');
@@ -73,13 +79,16 @@ export class MainLayoutComponent implements OnInit {
     this.redirectRestrictedRolesIfNeeded();
 
     this.router.events.pipe(
-      filter(event => event instanceof NavigationEnd)
+      filter(event => event instanceof NavigationEnd),
+      takeUntilDestroyed(this.destroyRef)
     ).subscribe(() => {
       this.updateActiveTabAndPath();
       this.redirectRestrictedRolesIfNeeded();
     });
 
-    this.loadStats();
+    if (this.isAdmin()) {
+      this.loadStats();
+    }
   }
 
   redirectRestrictedRolesIfNeeded() {
@@ -144,8 +153,13 @@ export class MainLayoutComponent implements OnInit {
   }
 
   logout() {
+    this.apiService.logout().subscribe({ next: () => {}, error: () => {} });
     localStorage.removeItem('mediaglow_client_token');
+    localStorage.removeItem('mediaglow_token');
     localStorage.removeItem('mediaglow_user');
+    sessionStorage.removeItem('mediaglow_client_token');
+    sessionStorage.removeItem('mediaglow_token');
+    sessionStorage.removeItem('mediaglow_user');
     this.router.navigate(['/login']);
   }
 
@@ -168,7 +182,7 @@ export class MainLayoutComponent implements OnInit {
   canAccessFinance(): boolean {
     const role = this.currentUser?.role;
     const roles = Array.isArray(this.currentUser?.roles) ? this.currentUser.roles.map((r: any) => r.slug) : [];
-    return ['super_admin', 'account_manager'].includes(role) || roles.some((r: string) => ['super_admin', 'account_manager'].includes(r));
+    return ['super_admin', 'admin', 'account_manager'].includes(role) || roles.some((r: string) => ['super_admin', 'admin', 'account_manager'].includes(r));
   }
 
   getRoleBadgeLabel(): string {

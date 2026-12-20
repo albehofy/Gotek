@@ -3,8 +3,9 @@ import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable, catchError, of, map } from 'rxjs';
 import { TranslationService } from './translation.service';
 
-const isLocal = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-const API_BASE_URL = isLocal ? 'http://localhost:8000/api' : 'https://api.mediaglowegypt.com/api';
+import { environment } from '../../environments/environment';
+
+const API_BASE_URL = environment.apiUrl;
 
 @Injectable({
   providedIn: 'root'
@@ -21,7 +22,11 @@ export class ApiService {
       'lang': this.translationService.currentLang()
     });
     
-    const token = localStorage.getItem('mediaglow_client_token') || localStorage.getItem('mediaglow_token') || sessionStorage.getItem('mediaglow_token');
+    const token =
+      localStorage.getItem('mediaglow_client_token') ||
+      localStorage.getItem('mediaglow_token') ||
+      sessionStorage.getItem('mediaglow_client_token') ||
+      sessionStorage.getItem('mediaglow_token');
     if (token) {
       headers = headers.set('Authorization', `Bearer ${token}`);
     }
@@ -38,6 +43,10 @@ export class ApiService {
 
   login(email: string, password: string): Observable<any> {
     return this.http.post<any>(`${API_BASE_URL}/login`, { email, password }, { headers: this.getHeaders() });
+  }
+
+  logout(): Observable<any> {
+    return this.http.post<any>(`${API_BASE_URL}/logout`, {}, { headers: this.getHeaders() });
   }
 
   getProjects(params: any = {}): Observable<any> {
@@ -220,9 +229,9 @@ export class ApiService {
   }
 
   getHomeData(): Observable<any> {
-    return this.http.get(`${API_BASE_URL}/stats`, {
+    return this.http.get(`${API_BASE_URL}/home-data`, {
       headers: this.getHeaders()
-    }).pipe(catchError(this.handleError('getStats', {})));
+    }).pipe(catchError(this.handleError('getHomeData', {})));
   }
 
   getStats(): Observable<any> {
@@ -263,7 +272,7 @@ export class ApiService {
   submitContact(formData: any): Observable<any> {
     const payload = {
       full_name: formData.name || formData.full_name,
-      phone: formData.phone,
+      phone: formData.phone || 'N/A',
       email: formData.email,
       company_name: formData.company || formData.company_name || "",
       service_needed: formData.service || formData.service_needed || "استشارة عامة",
@@ -272,7 +281,7 @@ export class ApiService {
     };
     return this.http.post(`${API_BASE_URL}/contact`, payload, {
       headers: this.getHeaders()
-    }).pipe(catchError(this.handleError('submitContact', { success: false, message: 'Failed to submit' })));
+    });
   }
 
   getBlogs(): Observable<any> {

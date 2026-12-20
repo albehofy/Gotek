@@ -8,7 +8,7 @@ import { TranslationService } from '../../services/translation.service';
 @Component({
   selector: 'app-project-details',
   standalone: true,
-  imports: [CommonModule, RouterModule, TranslatePipe],
+  imports: [CommonModule, RouterModule],
   templateUrl: './project-details.component.html',
   styleUrl: './project-details.component.css'
 })
@@ -298,6 +298,8 @@ export class ProjectDetailsComponent implements OnInit {
     const text = isAr 
       ? `مرحباً ميديا جلو، أود الاستفسار وحجز إنتاج مشروع مماثل لمشروع: "${title}"`
       : `Hello Media Glow, I would like to inquire about producing a cinema project similar to: "${title}"`;
-    return `https://wa.me/201000123456?text=${encodeURIComponent(text)}`;
+    const rawPhone = this.translationService.siteContent()?.contact?.whatsapp || '201022679250';
+    const cleanPhone = String(rawPhone).replace(/[^0-9]/g, '') || '201022679250';
+    return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`;
   }
 }

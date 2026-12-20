@@ -19,12 +19,21 @@ class ClientPlanController extends Controller
     public function index(Request $request, $clientId)
     {
         $user = Auth::user();
-
-        if ($user->role === 'client' && $user->id != $clientId) {
-            return response()->json(['message' => 'غير مسموح'], 403);
+        if (!$user) {
+            return response()->json(['message' => 'غير مصرح'], 401);
         }
 
-        if (in_array($user->role, ['department_manager', 'employee'])) {
+        $role = strtolower(preg_replace('/[\s\-]+/', '_', trim($user->role ?? '')));
+        $isAllowedStaff = in_array($role, ['super_admin', 'admin', 'account_manager'], true)
+            || $user->hasRole('super_admin')
+            || $user->hasRole('admin')
+            || $user->hasRole('account_manager');
+
+        if ($role === 'client') {
+            if ((int) $user->id !== (int) $clientId) {
+                return response()->json(['message' => 'غير مسموح'], 403);
+            }
+        } elseif (!$isAllowedStaff) {
             return response()->json(['message' => 'غير مسموح'], 403);
         }
 
@@ -58,11 +67,18 @@ class ClientPlanController extends Controller
         ]);
 
         $dealId = $request->input('deal_id') ? (int) $request->input('deal_id') : null;
+        if ($dealId) {
+            $dealOwnsClient = \App\Models\Deal::where('id', $dealId)->where('client_id', $clientId)->exists();
+            if (!$dealOwnsClient) {
+                return response()->json(['message' => 'الصفقة المحددة لا تتبع هذا العميل'], 422);
+            }
+        }
         $created = [];
 
         foreach ($request->file('files', []) as $file) {
-            $originalName = $file->getClientOriginalName();
-            $fileName = Str::uuid() . '_' . $originalName;
+            $originalName = basename($file->getClientOriginalName());
+            $safeExt = strtolower($file->getClientOriginalExtension() ?: 'pdf');
+            $fileName = Str::uuid() . '.' . $safeExt;
             $path = $file->storeAs("client_plans/{$clientId}", $fileName, 'public');
 
             $plan = ClientPlan::create([
@@ -104,7 +120,9 @@ class ClientPlanController extends Controller
                         'file_size'       => $file->getSize(),
                         'uploaded_by'     => $user->id,
                     ]);
-                } catch (\Throwable $e) {}
+                } catch (\Throwable $e) {
+                    \Illuminate\Support\Facades\Log::warning('Failed to mirror client plan to deal attachment: ' . $e->getMessage());
+                }
             }
 
             $created[] = $plan->load('deal');

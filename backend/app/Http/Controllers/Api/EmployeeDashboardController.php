@@ -59,6 +59,13 @@ class EmployeeDashboardController extends Controller
             'deals_count' => $myDeals->count()
         ];
 
+        // Mask financial fields for employee dashboard
+        $tasks->each(function ($task) {
+            $task->client_price = 0;
+            $task->employee_price = 0;
+            $task->company_margin = 0;
+        });
+
         return response()->json([
             'status' => 'success',
             'user_info' => [

@@ -73,7 +73,7 @@ class AuthController extends Controller
             'email' => $data['email'],
             'phone' => $data['phone'] ?? null,
             'password' => Hash::make($data['password']),
-            'role' => $data['role'] ?? 'client'
+            'role' => 'client',
         ]);
 
         $token = $user->createToken('auth_token')->plainTextToken;
@@ -86,5 +86,18 @@ class AuthController extends Controller
             'role' => $user->role,
             'user' => $user
         ], 201);
+    }
+
+    public function logout(Request $request)
+    {
+        $user = $request->user();
+        if ($user && $user->currentAccessToken()) {
+            $user->currentAccessToken()->delete();
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'تم تسجيل الخروج بنجاح',
+        ]);
     }
 }

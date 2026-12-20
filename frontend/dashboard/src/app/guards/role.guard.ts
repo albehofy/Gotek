@@ -4,7 +4,7 @@ import { Router, CanActivateFn } from '@angular/router';
 export const roleGuard = (allowedRoles: string[]): CanActivateFn => {
   return (route, state) => {
     const router = inject(Router);
-    const userStr = localStorage.getItem('mediaglow_user');
+    const userStr = localStorage.getItem('mediaglow_user') || sessionStorage.getItem('mediaglow_user');
 
     if (!userStr) {
       router.navigate(['/login']);
@@ -28,8 +28,8 @@ export const roleGuard = (allowedRoles: string[]): CanActivateFn => {
         return false;
       }
 
-      // If user is employee attempting forbidden admin routes
-      if (role === 'employee') {
+      // If user is employee or department_manager attempting forbidden admin routes
+      if (role === 'employee' || role === 'department_manager') {
         if (!state.url.startsWith('/tasks')) {
           router.navigate(['/tasks']);
         }
@@ -44,9 +44,11 @@ export const roleGuard = (allowedRoles: string[]): CanActivateFn => {
         return false;
       }
 
-      // Safe fallback: never redirect to the current route to prevent infinite loops
-      if (!state.url.startsWith('/dashboard')) {
-        router.navigate(['/dashboard']);
+      // Safe fallback for custom roles or restricted routes: send to /tasks instead of looping on /dashboard
+      if (!state.url.startsWith('/tasks')) {
+        router.navigate(['/tasks']);
+      } else {
+        router.navigate(['/login']);
       }
       return false;
 

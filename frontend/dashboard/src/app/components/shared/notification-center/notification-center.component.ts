@@ -445,7 +445,12 @@ export class NotificationCenterComponent implements OnInit, OnDestroy {
     if (!notif.is_read) {
       notif.is_read = true;
       if (this.unreadCount > 0) this.unreadCount--;
-      this.apiService.markNotificationAsRead(notif.id).subscribe();
+      this.apiService.markNotificationAsRead(notif.id).subscribe({
+        error: () => {
+          notif.is_read = false;
+          this.unreadCount++;
+        }
+      });
     }
 
     this.isOpen = false;
@@ -459,16 +464,30 @@ export class NotificationCenterComponent implements OnInit, OnDestroy {
   }
 
   markAllRead(): void {
+    const prevStates = this.notifications.map(n => ({ n, wasRead: n.is_read }));
+    const prevUnread = this.unreadCount;
     this.notifications.forEach(n => n.is_read = true);
     this.unreadCount = 0;
-    this.apiService.markAllNotificationsAsRead().subscribe();
+    this.apiService.markAllNotificationsAsRead().subscribe({
+      error: () => {
+        prevStates.forEach(({ n, wasRead }) => n.is_read = wasRead);
+        this.unreadCount = prevUnread;
+      }
+    });
   }
 
   deleteNotif(notif: any, event: Event): void {
     event.stopPropagation();
+    const prevNotifications = [...this.notifications];
+    const prevUnread = this.unreadCount;
     this.notifications = this.notifications.filter(n => n.id !== notif.id);
     if (!notif.is_read && this.unreadCount > 0) this.unreadCount--;
-    this.apiService.deleteNotification(notif.id).subscribe();
+    this.apiService.deleteNotification(notif.id).subscribe({
+      error: () => {
+        this.notifications = prevNotifications;
+        this.unreadCount = prevUnread;
+      }
+    });
   }
 
   getNotifIcon(type: string): string {

@@ -1,6 +1,7 @@
 {
   "name": "view",
   "version": "0.0.0",
+  "private": true,
   "scripts": {
     "ng": "ng",
     "start": "ng serve --port 4200",

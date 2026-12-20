@@ -67,10 +67,10 @@ export const routes: Routes = [
         canActivate: [roleGuard(['super_admin', 'admin'])],
         loadComponent: () => import('./components/roles/roles-management.component').then(m => m.RolesManagementComponent) 
       },
-      // ── Portfolio Management (Strictly super_admin only) ──────────────────────────────────
+      // ── Portfolio Management (super_admin and admin) ──────────────────────────────────
       {
         path: 'portfolio',
-        canActivate: [roleGuard(['super_admin'])],
+        canActivate: [roleGuard(['super_admin', 'admin'])],
         loadComponent: () => import('./components/portfolio/portfolio-management.component').then(m => m.PortfolioManagementComponent),
         children: [
           { path: '', redirectTo: 'overview', pathMatch: 'full' },

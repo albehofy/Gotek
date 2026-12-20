@@ -612,7 +612,7 @@ export class RolesManagementComponent implements OnInit {
 
   ngOnInit(): void {
     try {
-      const uStr = localStorage.getItem('mediaglow_user');
+      const uStr = localStorage.getItem('mediaglow_user') || sessionStorage.getItem('mediaglow_user');
       if (uStr) this.currentUser = JSON.parse(uStr);
     } catch(e){}
     this.initForms();

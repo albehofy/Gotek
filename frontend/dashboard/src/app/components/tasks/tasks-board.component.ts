@@ -4827,9 +4827,9 @@ export class TasksBoardComponent implements OnInit {
 
   ngOnInit(): void {
     try {
-      const uStr = localStorage.getItem('mediaglow_user');
+      const uStr = localStorage.getItem('mediaglow_user') || sessionStorage.getItem('mediaglow_user');
       if (uStr) this.currentUser = JSON.parse(uStr);
-    } catch(e){}
+    } catch {}
 
     this.route.queryParams.subscribe(params => {
       const tid = params['taskId'] ? Number(params['taskId']) : null;
@@ -4849,7 +4849,7 @@ export class TasksBoardComponent implements OnInit {
   isSuperAdmin(): boolean { return this.currentUser?.role === 'super_admin'; }
   isAdmin(): boolean { return ['super_admin', 'admin'].includes(this.currentUser?.role); }
   isAdminOrManager(): boolean {
-    if (!this.currentUser) return true;
+    if (!this.currentUser) return false;
     const role = this.currentUser.role || '';
     return ['super_admin', 'admin', 'department_manager', 'manager'].includes(role);
   }
@@ -5023,9 +5023,14 @@ export class TasksBoardComponent implements OnInit {
       type: 'danger',
       icon: 'fa-solid fa-paperclip',
       accept: () => {
-        this.apiService.deleteTaskAttachment(subtask.id, att.id).subscribe(() => {
-          subtask.attachments = (subtask.attachments || []).filter((a: any) => a.id !== att.id);
-          this.toastService.success('تم حذف المرفق بنجاح');
+        this.apiService.deleteTaskAttachment(subtask.id, att.id).subscribe({
+          next: () => {
+            subtask.attachments = (subtask.attachments || []).filter((a: any) => a.id !== att.id);
+            this.toastService.success('تم حذف المرفق بنجاح');
+          },
+          error: (err) => {
+            this.toastService.error(err?.error?.message || 'تعذر حذف المرفق');
+          }
         });
       }
     });
@@ -5034,10 +5039,18 @@ export class TasksBoardComponent implements OnInit {
   onSubtaskDetailFileSelected(event: any): void {
     const file = event.target.files && event.target.files[0];
     if (file && this.selectedSubtask) {
-      this.apiService.addTaskAttachment(this.selectedSubtask.id, file).subscribe(res => {
-        if (res && res.data) {
-          if (!this.selectedSubtask.attachments) this.selectedSubtask.attachments = [];
-          this.selectedSubtask.attachments.push(res.data);
+      const fd = new FormData();
+      fd.append('file', file);
+      this.apiService.addTaskAttachment(this.selectedSubtask.id, fd).subscribe({
+        next: (res) => {
+          if (res && res.data) {
+            if (!this.selectedSubtask.attachments) this.selectedSubtask.attachments = [];
+            this.selectedSubtask.attachments.push(res.data);
+            this.toastService.success('تم رفع المرفق بنجاح');
+          }
+        },
+        error: (err) => {
+          this.toastService.error(err?.error?.message || 'تعذر رفع المرفق');
         }
       });
     }
@@ -6509,7 +6522,17 @@ export class TasksBoardComponent implements OnInit {
   }
 
   toggleNoteVisibility(task: any, note: any): void {
-    note.visible_to_client = !(note.visible_to_client !== false);
+    const previous = note.visible_to_client !== false;
+    const nextVis = !previous;
+    note.visible_to_client = nextVis;
+    if (task?.id && note?.id) {
+      this.apiService.updateTaskNoteVisibility(task.id, note.id, nextVis).subscribe({
+        error: (err) => {
+          note.visible_to_client = previous;
+          this.toastService.error(err?.error?.message || 'تعذر تحديث خصوصية الملاحظة');
+        }
+      });
+    }
   }
 
   getNoteAuthorName(note: any): string {
@@ -6612,14 +6635,19 @@ export class TasksBoardComponent implements OnInit {
     this.showMentionDropdown = false;
     const isVis = this.newNoteVisibleToClient;
     const noteText = this.newNoteText.trim();
-    this.apiService.addTaskNote(this.selectedTask.id, noteText).subscribe(res => {
-      const noteData = res?.data || { id: Date.now(), note: noteText, user: this.currentUser, created_at: new Date().toISOString() };
-      noteData.visible_to_client = isVis;
-      if (!this.selectedTask.notes) this.selectedTask.notes = [];
-      this.selectedTask.notes.push(noteData);
-      this.newNoteText = '';
-      this.newNoteVisibleToClient = true;
-      this.loadTaskActivities(this.selectedTask.id);
+    this.apiService.addTaskNote(this.selectedTask.id, noteText, isVis).subscribe({
+      next: (res) => {
+        const noteData = res?.data || { id: Date.now(), note: noteText, user: this.currentUser, created_at: new Date().toISOString(), visible_to_client: isVis };
+        noteData.visible_to_client = res?.data?.visible_to_client ?? isVis;
+        if (!this.selectedTask.notes) this.selectedTask.notes = [];
+        this.selectedTask.notes.push(noteData);
+        this.newNoteText = '';
+        this.newNoteVisibleToClient = true;
+        this.loadTaskActivities(this.selectedTask.id);
+      },
+      error: (err) => {
+        this.toastService.error(err?.error?.message || 'تعذر إضافة التعليق');
+      }
     });
   }
 

@@ -34,13 +34,25 @@ class RoleController extends Controller
 
     public function storeRole(Request $request)
     {
+        $authUser = Auth::user();
+        if (!$authUser || !in_array($authUser->role, ['super_admin', 'admin'], true)) {
+            return response()->json(['message' => 'غير مصرح لك بإنشاء أدوار جديدة'], 403);
+        }
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'slug' => 'required|string|max:255|unique:roles,slug',
             'description' => 'nullable|string',
             'permission_ids' => 'nullable|array',
-            'permissions' => 'nullable|array'
+            'permission_ids.*' => 'integer|exists:permissions,id',
+            'permissions' => 'nullable|array',
+            'permissions.*' => 'integer|exists:permissions,id',
         ]);
+
+        $normalizedSlug = strtolower(preg_replace('/[\s\-]+/', '_', trim($validated['slug'])));
+        if ($normalizedSlug === 'super_admin' && !$authUser->isSuperAdmin()) {
+            return response()->json(['message' => 'غير مصرح لك بإنشاء دور سوبر أدمن'], 403);
+        }
 
         $role = Role::create([
             'name' => $validated['name'],
@@ -61,7 +73,11 @@ class RoleController extends Controller
         $role = Role::findOrFail($id);
         $authUser = Auth::user();
 
-        if (strtolower($role->slug) === 'super_admin' && (!$authUser || !$authUser->isSuperAdmin())) {
+        if (!$authUser || !in_array($authUser->role, ['super_admin', 'admin'], true)) {
+            return response()->json(['message' => 'غير مصرح لك بتعديل الأدوار'], 403);
+        }
+
+        if (strtolower($role->slug) === 'super_admin' && !$authUser->isSuperAdmin()) {
             return response()->json(['message' => 'غير مصرح لك بتعديل دور السوبر أدمن (Super Admin)'], 403);
         }
 
@@ -70,8 +86,14 @@ class RoleController extends Controller
             'slug' => 'sometimes|nullable|string|max:255|unique:roles,slug,' . $id,
             'description' => 'nullable|string',
             'permission_ids' => 'nullable|array',
-            'permissions' => 'nullable|array'
+            'permission_ids.*' => 'integer|exists:permissions,id',
+            'permissions' => 'nullable|array',
+            'permissions.*' => 'integer|exists:permissions,id',
         ]);
+
+        if (!empty($validated['slug']) && strtolower(preg_replace('/[\s\-]+/', '_', trim($validated['slug']))) === 'super_admin' && !$authUser->isSuperAdmin()) {
+            return response()->json(['message' => 'غير مصرح لك بتغيير slug الدور إلى super_admin'], 403);
+        }
 
         $role->update([
             'name' => $validated['name'],
@@ -125,12 +147,17 @@ class RoleController extends Controller
         $role = Role::findOrFail($id);
         $authUser = Auth::user();
 
-        if (strtolower($role->slug) === 'super_admin' && (!$authUser || !$authUser->isSuperAdmin())) {
+        if (!$authUser || !in_array($authUser->role, ['super_admin', 'admin'], true)) {
+            return response()->json(['message' => 'غير مصرح لك بتعديل صلاحيات الأدوار'], 403);
+        }
+
+        if (strtolower($role->slug) === 'super_admin' && !$authUser->isSuperAdmin()) {
             return response()->json(['message' => 'غير مصرح لك بتعديل صلاحيات دور السوبر أدمن (Super Admin)'], 403);
         }
 
         $validated = $request->validate([
-            'permission_ids' => 'present|array'
+            'permission_ids' => 'present|array',
+            'permission_ids.*' => 'integer|exists:permissions,id',
         ]);
 
         $role->permissions()->sync($validated['permission_ids']);
@@ -140,14 +167,15 @@ class RoleController extends Controller
 
     private function getRoleRank(?string $role): int
     {
-        return match (strtolower(trim($role ?? ''))) {
+        $normalized = strtolower(preg_replace('/[\s\-]+/', '_', trim($role ?? '')));
+        return match ($normalized) {
             'super_admin' => 100,
             'admin' => 80,
             'department_manager' => 60,
             'account_manager' => 50,
             'employee' => 30,
             'client' => 10,
-            default => 20,
+            default => 70,
         };
     }
 
@@ -155,7 +183,12 @@ class RoleController extends Controller
     {
         $user = User::findOrFail($userId);
         $authUser = Auth::user();
-        $authRank = $this->getRoleRank($authUser?->role);
+
+        if (!$authUser || !in_array($authUser->role, ['super_admin', 'admin'], true)) {
+            return response()->json(['message' => 'غير مصرح لك بتعيين أو تعديل أدوار المستخدمين'], 403);
+        }
+
+        $authRank = $this->getRoleRank($authUser->role);
         $targetRank = $this->getRoleRank($user->role);
 
         if ($user->isSuperAdmin() && (!$authUser || !$authUser->isSuperAdmin())) {
@@ -169,7 +202,8 @@ class RoleController extends Controller
         $validated = $request->validate([
             'role' => 'required|string',
             'role_id' => 'nullable|exists:roles,id',
-            'role_ids' => 'nullable|array'
+            'role_ids' => 'nullable|array',
+            'role_ids.*' => 'integer|exists:roles,id',
         ]);
 
         $roleModel = null;

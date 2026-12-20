@@ -125,6 +125,9 @@ export class PortfolioBlogsComponent implements OnInit {
         next: () => {
           this.closeDrawer();
           this.loadBlogs();
+        },
+        error: (err) => {
+          alert(err?.error?.message || 'تعذر تحديث المقالة');
         }
       });
     } else {
@@ -132,6 +135,9 @@ export class PortfolioBlogsComponent implements OnInit {
         next: () => {
           this.closeDrawer();
           this.loadBlogs();
+        },
+        error: (err) => {
+          alert(err?.error?.message || 'تعذر إضافة المقالة');
         }
       });
     }
@@ -145,7 +151,10 @@ export class PortfolioBlogsComponent implements OnInit {
       cancelText: 'إلغاء',
       type: 'danger',
       accept: () => {
-        this.apiService.deleteBlog(String(blog.id)).subscribe(() => this.loadBlogs());
+        this.apiService.deleteBlog(String(blog.id)).subscribe({
+          next: () => this.loadBlogs(),
+          error: (err) => alert(err?.error?.message || 'تعذر حذف المقالة')
+        });
       }
     });
   }

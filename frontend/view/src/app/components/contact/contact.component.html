@@ -176,6 +176,12 @@
               <textarea formControlName="details" rows="5" [placeholder]="translationService.currentLang() === 'ar' ? 'احكيلنا عن الرؤية، الفئة المستهدفة، والموعد المأمول للإطلاق...' : 'Outline your vision, target audience, and ideal delivery deadline...'" class="textarea-input"></textarea>
             </div>
 
+            <!-- Error Banner -->
+            <div *ngIf="submitError" class="submit-error-banner" style="margin-bottom:14px;padding:12px 16px;border-radius:10px;background:rgba(244,63,94,0.14);border:1px solid rgba(244,63,94,0.4);color:#fda4af;font-size:0.9rem;display:flex;align-items:center;gap:8px;">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span>{{ translationService.currentLang() === 'ar' ? 'تعذر إرسال الرسالة حالياً. يرجى المحاولة مرة أخرى أو التواصل عبر واتساب.' : 'Could not send your message right now. Please try again or contact us via WhatsApp.' }}</span>
+            </div>
+
             <!-- Submit Button -->
             <button type="submit" class="btn btn-solid submit-brief-btn" [disabled]="submitting">
               <span *ngIf="!submitting">

@@ -133,12 +133,14 @@ class TaskController extends Controller
                     }
                 }
                 if ($t->notes) {
-                    foreach ($t->notes as $n) {
+                    $visibleNotes = $t->notes->filter(fn ($n) => $n->visible_to_client !== false)->values();
+                    foreach ($visibleNotes as $n) {
                         if ($n->user) {
                             $n->user->name = ($n->user->role === 'client') ? 'العميل' : 'مسؤول';
                             $n->user->email = '';
                         }
                     }
+                    $t->setRelation('notes', $visibleNotes);
                 }
                 return $t;
             });
@@ -147,8 +149,46 @@ class TaskController extends Controller
         return response()->json($tasks);
     }
 
+    private function canAccessTask($user, Task $task): bool
+    {
+        if (!$user) {
+            return false;
+        }
+        $role = strtolower($user->role ?? '');
+        if (in_array($role, ['super_admin', 'admin', 'account_manager'], true) || $user->hasRole('super_admin') || $user->hasRole('admin')) {
+            return true;
+        }
+        if ($role === 'client') {
+            return ((int) $task->client_id === (int) $user->id)
+                || ($task->deal && (int) $task->deal->client_id === (int) $user->id);
+        }
+        if ($role === 'department_manager') {
+            if ($user->department_id && (int) $task->department_id === (int) $user->department_id) {
+                return true;
+            }
+            return $task->users()->where('users.id', $user->id)->exists();
+        }
+        if ($role === 'employee') {
+            if ($task->users()->where('users.id', $user->id)->exists()) {
+                return true;
+            }
+            if ($task->parent_id) {
+                return Task::where('id', $task->parent_id)
+                    ->whereHas('users', fn ($q) => $q->where('users.id', $user->id))
+                    ->exists();
+            }
+            return false;
+        }
+        return false;
+    }
+
     public function store(Request $request)
     {
+        $authUser = Auth::user();
+        if (!$authUser || strtolower($authUser->role ?? '') === 'client') {
+            return response()->json(['message' => 'غير مصرح للعميل بإنشاء مهام مباشرة'], 403);
+        }
+
         if ($request->has('dates_not_specified')) {
             $val = $request->input('dates_not_specified');
             $request->merge([
@@ -210,9 +250,9 @@ class TaskController extends Controller
             'assigned_user_ids' => 'nullable|array',
             'assigned_user_ids.*' => 'integer|exists:users,id',
             'attachments' => 'nullable|array',
-            'attachments.*' => 'file|max:20480',
+            'attachments.*' => 'file|max:20480|mimes:jpg,jpeg,png,webp,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar,mp4,mov,avi,webm,mp3,wav,psd,ai,eps',
             'files' => 'nullable|array',
-            'files.*' => 'file|max:20480',
+            'files.*' => 'file|max:20480|mimes:jpg,jpeg,png,webp,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar,mp4,mov,avi,webm,mp3,wav,psd,ai,eps',
             'custom_fields' => 'nullable|array'
         ]);
 
@@ -344,6 +384,9 @@ class TaskController extends Controller
     {
         $task = Task::with(['deal.attachments.uploader', 'department', 'subCategory', 'parent', 'subtasks.users', 'users', 'attachments', 'notes.user', 'customFieldValues.field'])->findOrFail($id);
         $user = Auth::user();
+        if (!$this->canAccessTask($user, $task)) {
+            return response()->json(['message' => 'غير مصرح لك بعرض هذه المهمة'], 403);
+        }
         $isRestricted = $user && in_array(strtolower($user->role), ['employee', 'department_manager', 'department manager']) && !$user->hasRole('super_admin') && !$user->hasRole('admin');
         if ($isRestricted) {
             $task->client_price = 0;
@@ -381,12 +424,14 @@ class TaskController extends Controller
                 }
             }
             if ($task->notes) {
-                foreach ($task->notes as $n) {
+                $visibleNotes = $task->notes->filter(fn ($n) => $n->visible_to_client !== false)->values();
+                foreach ($visibleNotes as $n) {
                     if ($n->user) {
                         $n->user->name = ($n->user->role === 'client') ? 'العميل' : 'مسؤول';
                         $n->user->email = '';
                     }
                 }
+                $task->setRelation('notes', $visibleNotes);
             }
         }
 
@@ -395,7 +440,12 @@ class TaskController extends Controller
 
     public function update(Request $request, $id)
     {
-        $task = Task::findOrFail($id);
+        $task = Task::with('deal')->findOrFail($id);
+        $authUser = Auth::user();
+        if (!$authUser || strtolower($authUser->role ?? '') === 'client' || !$this->canAccessTask($authUser, $task)) {
+            return response()->json(['message' => 'غير مصرح لك بتعديل هذه المهمة'], 403);
+        }
+
         $oldStatus = $task->status;
 
         if ($request->has('user_ids') && is_string($request->input('user_ids'))) {
@@ -458,9 +508,9 @@ class TaskController extends Controller
             'assigned_user_ids' => 'nullable|array',
             'assigned_user_ids.*' => 'integer|exists:users,id',
             'attachments' => 'nullable|array',
-            'attachments.*' => 'file|max:20480',
+            'attachments.*' => 'file|max:20480|mimes:jpg,jpeg,png,webp,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar,mp4,mov,avi,webm,mp3,wav,psd,ai,eps',
             'files' => 'nullable|array',
-            'files.*' => 'file|max:20480',
+            'files.*' => 'file|max:20480|mimes:jpg,jpeg,png,webp,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar,mp4,mov,avi,webm,mp3,wav,psd,ai,eps',
             'custom_fields' => 'nullable|array'
         ]);
 
@@ -471,6 +521,13 @@ class TaskController extends Controller
 
         $user = Auth::user();
         $isManagerOrAdmin = $this->canReopenCompletedTask($user);
+
+        // Non-managers cannot alter financial prices
+        if (!$isManagerOrAdmin) {
+            $clientPrice = (float) $task->client_price;
+            $employeePrice = (float) $task->employee_price;
+            $margin = max(0, $clientPrice - $employeePrice);
+        }
 
         // Employee cannot alter task priority
         $priority = $validated['priority'];
@@ -595,7 +652,16 @@ class TaskController extends Controller
 
     public function updateStatus(Request $request, $id)
     {
-        $task = Task::findOrFail($id);
+        $task = Task::with('deal')->findOrFail($id);
+        $user = Auth::user();
+
+        if (!$user || strtolower(str_replace(' ', '_', trim($user->role ?? ''))) === 'client' || !$this->canAccessTask($user, $task)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'غير مصرح لك بتعديل حالة هذه المهمة'
+            ], 403);
+        }
+
         $oldStatus = $task->status;
 
         $request->validate([
@@ -603,7 +669,6 @@ class TaskController extends Controller
         ]);
 
         $newStatus = $request->status;
-        $user = Auth::user();
 
         // Role-based status transition restrictions
         if ($oldStatus !== $newStatus) {
@@ -638,13 +703,13 @@ class TaskController extends Controller
 
     public function updatePriority(Request $request, $id)
     {
-        $task = Task::findOrFail($id);
+        $task = Task::with('deal')->findOrFail($id);
 
         $user = Auth::user();
-        if (!$this->canReopenCompletedTask($user)) {
+        if (!$this->canReopenCompletedTask($user) || !$this->canAccessTask($user, $task)) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'غير مصرح بتعديل أولوية المهمة، تقتصر الصلاحية على مدير القسم والإدارة.'
+                'message' => 'غير مصرح بتعديل أولوية هذه المهمة، تقتصر الصلاحية على مدير القسم والإدارة.'
             ], 403);
         }
 
@@ -812,11 +877,14 @@ class TaskController extends Controller
         ]);
 
         $currentUser = Auth::user();
-        $isSuperOrAdmin = $currentUser && (in_array($currentUser->role, ['super_admin', 'admin', 'Super Admin']) || $currentUser->hasRole('super_admin') || $currentUser->hasRole('admin'));
-        $isDeptManager = $currentUser && (in_array($currentUser->role, ['department_manager', 'Department Manager']) || $currentUser->hasRole('department_manager') || ($task->department_id && $currentUser->department_id == $task->department_id));
+        $normalizedRole = strtolower(preg_replace('/[\s\-]+/', '_', trim($currentUser->role ?? '')));
+        $isSuperOrAdmin = $currentUser && (in_array($normalizedRole, ['super_admin', 'admin'], true) || $currentUser->hasRole('super_admin') || $currentUser->hasRole('admin'));
+        $isDeptManagerRole = $currentUser && ($normalizedRole === 'department_manager' || $currentUser->hasRole('department_manager'));
+        $ownsTaskDept = $isDeptManagerRole && (!$task->department_id || (int) $currentUser->department_id === (int) $task->department_id);
+        $isDeptManager = $isDeptManagerRole && $ownsTaskDept;
 
         if (!$isSuperOrAdmin && !$isDeptManager) {
-            return response()->json(['message' => 'غير مصرح للموظف بتعديل إسناد المهمة أو إزالة نفسه منها'], 403);
+            return response()->json(['message' => 'غير مصرح لك بتعديل إسناد هذه المهمة'], 403);
         }
 
         $userIds = $request->input('user_ids', []) ?? [];
@@ -876,17 +944,26 @@ class TaskController extends Controller
     public function addNote(Request $request, $id)
     {
         $task = Task::with(['users', 'department', 'deal'])->findOrFail($id);
+        $sender = Auth::user();
+        if (!$this->canAccessTask($sender, $task)) {
+            return response()->json(['message' => 'غير مصرح لك بإضافة ملاحظات على هذه المهمة'], 403);
+        }
+
         $request->validate([
-            'note' => 'required|string'
+            'note' => 'required|string',
+            'visible_to_client' => 'nullable|boolean',
         ]);
 
-        $sender = Auth::user();
         $senderId = $sender ? $sender->id : auth()->id();
+        $visibleToClient = ($sender && strtolower($sender->role ?? '') === 'client')
+            ? true
+            : $request->boolean('visible_to_client', true);
 
         $note = TaskNote::create([
             'task_id' => $task->id,
             'user_id' => $senderId,
-            'note' => $request->note
+            'note' => $request->note,
+            'visible_to_client' => $visibleToClient,
         ]);
 
         // Collect all stakeholders to notify (triggering realtime sound chime & notification):
@@ -961,9 +1038,16 @@ class TaskController extends Controller
         // Exclude the sender themselves
         $recipientIds = array_values(array_diff(array_unique(array_filter($recipientIds)), [(int)$senderId]));
 
+        $targetUsers = User::whereIn('id', $recipientIds)->get()->keyBy('id');
+
         foreach ($recipientIds as $uid) {
-            $targetUser = User::find($uid);
+            $targetUser = $targetUsers->get($uid);
             if (!$targetUser) continue;
+
+            // Never notify/email clients about internal-only notes
+            if (!$visibleToClient && strtolower($targetUser->role ?? '') === 'client') {
+                continue;
+            }
 
             $isMentioned = in_array((int)$uid, $mentionedUserIds);
             $notifType = $isMentioned ? 'mention' : 'comment';
@@ -1002,12 +1086,38 @@ class TaskController extends Controller
         return response()->json(['status' => 'success', 'data' => $note], 201);
     }
 
+    public function updateNoteVisibility(Request $request, $id, $noteId)
+    {
+        $user = Auth::user();
+        if (!$user || strtolower($user->role ?? '') === 'client') {
+            return response()->json(['message' => 'غير مصرح لك بتغيير خصوصية الملاحظة'], 403);
+        }
+
+        $task = Task::with('deal')->findOrFail($id);
+        if (!$this->canAccessTask($user, $task)) {
+            return response()->json(['message' => 'غير مصرح لك بالوصول لهذه المهمة'], 403);
+        }
+
+        $validated = $request->validate([
+            'visible_to_client' => 'required|boolean',
+        ]);
+
+        $note = TaskNote::where('task_id', $task->id)->where('id', $noteId)->firstOrFail();
+        $note->update(['visible_to_client' => (bool) $validated['visible_to_client']]);
+
+        return response()->json(['status' => 'success', 'data' => $note]);
+    }
+
     // --- Task Attachments & Inline Image Upload ---
     public function addAttachment(Request $request, $id)
     {
-        $task = Task::findOrFail($id);
+        $task = Task::with('deal')->findOrFail($id);
+        if (!$this->canAccessTask(Auth::user(), $task)) {
+            return response()->json(['message' => 'غير مصرح لك برفع مرفقات لهذه المهمة'], 403);
+        }
+
         $request->validate([
-            'file' => 'required|file|max:20480', // max 20MB
+            'file' => 'required|file|max:20480|mimes:jpg,jpeg,png,webp,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar,mp4,mov,avi,webm,mp3,wav,psd,ai,eps', // max 20MB
         ]);
 
         $file = $request->file('file');
@@ -1036,6 +1146,12 @@ class TaskController extends Controller
 
     public function deleteAttachment($id, $attachmentId)
     {
+        $user = Auth::user();
+        $task = Task::with('deal')->findOrFail($id);
+        if (!$user || strtolower($user->role ?? '') === 'client' || !$this->canAccessTask($user, $task)) {
+            return response()->json(['message' => 'غير مصرح لك بحذف مرفقات هذه المهمة'], 403);
+        }
+
         $attachment = TaskAttachment::where('task_id', $id)->where('id', $attachmentId)->first();
         if (!$attachment) {
             return response()->json(['message' => 'المرفق غير موجود'], 404);
@@ -1055,9 +1171,13 @@ class TaskController extends Controller
 
     public function getActivity($id)
     {
-        $task = Task::with(['notes.user', 'attachments.uploader', 'users'])->find($id);
+        $task = Task::with(['deal', 'notes.user', 'attachments.uploader', 'users'])->find($id);
         if (!$task) {
             return response()->json(['status' => 'error', 'message' => 'المهمة غير موجودة'], 404);
+        }
+
+        if (!$this->canAccessTask(Auth::user(), $task)) {
+            return response()->json(['status' => 'error', 'message' => 'غير مصرح لك بعرض سجل نشاط هذه المهمة'], 403);
         }
 
         $items = collect([]);
@@ -1127,6 +1247,9 @@ class TaskController extends Controller
 
         // 3. Notes / Comments
         foreach ($task->notes as $note) {
+            if ($isClient && $note->visible_to_client === false) {
+                continue;
+            }
             $author = $isClient ? (($note->user && $note->user->role === 'client') ? 'العميل' : 'مسؤول') : ($note->user ? $note->user->name : 'مستخدم');
             $items->push([
                 'id' => 'note_' . $note->id,
@@ -1187,14 +1310,37 @@ class TaskController extends Controller
     // --- Subtask Management API ---
     public function storeSubtask(Request $request, $parentId)
     {
-        $parent = Task::findOrFail($parentId);
+        $parent = Task::with('deal')->findOrFail($parentId);
+        $currentUser = Auth::user();
+        if (!$currentUser || strtolower($currentUser->role ?? '') === 'client' || !$this->canAccessTask($currentUser, $parent)) {
+            return response()->json(['message' => 'غير مصرح لك بإنشاء مهام فرعية لهذه المهمة'], 403);
+        }
+
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
             'scope' => 'nullable|string',
             'priority' => 'nullable|in:low,medium,high,urgent',
-            'file' => 'nullable|file|max:20480',
+            'file' => 'nullable|file|max:20480|mimes:jpg,jpeg,png,webp,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar,mp4,mov,avi,webm,mp3,wav,psd,ai,eps',
         ]);
+
+        // Process & authorize user_ids BEFORE creating the subtask (atomic)
+        $userIds = $request->user_ids;
+        if (is_string($userIds)) {
+            $userIds = json_decode($userIds, true);
+        }
+        if (is_array($userIds) && count($userIds) > 0) {
+            $isSuperOrAdmin = in_array(strtolower($currentUser->role), ['super_admin', 'super admin', 'admin']);
+            $isDeptManager = in_array(strtolower($currentUser->role), ['department_manager', 'department manager']);
+            if (!$isSuperOrAdmin && $isDeptManager && $currentUser->department_id) {
+                $deptUserIds = User::where('department_id', $currentUser->department_id)->pluck('id')->toArray();
+                foreach ($userIds as $uid) {
+                    if (!in_array((int)$uid, $deptUserIds)) {
+                        return response()->json(['message' => 'يمكن لمدير القسم إسناد المهمة الفرعية فقط لموظفي قسمه'], 403);
+                    }
+                }
+            }
+        }
 
         $subtask = Task::create([
             'title' => $request->title,
@@ -1209,24 +1355,7 @@ class TaskController extends Controller
             'employee_price' => 0,
         ]);
 
-        // Process user_ids from array or JSON string (if sent via FormData)
-        $userIds = $request->user_ids;
-        if (is_string($userIds)) {
-            $userIds = json_decode($userIds, true);
-        }
         if (is_array($userIds) && count($userIds) > 0) {
-            $currentUser = Auth::user();
-            $isSuperOrAdmin = $currentUser && in_array(strtolower($currentUser->role), ['super_admin', 'super admin', 'admin']);
-            $isDeptManager = $currentUser && in_array(strtolower($currentUser->role), ['department_manager', 'department manager']);
-            if (!$isSuperOrAdmin && $isDeptManager && $currentUser->department_id) {
-                $deptUserIds = User::where('department_id', $currentUser->department_id)->pluck('id')->toArray();
-                foreach ($userIds as $uid) {
-                    if (!in_array((int)$uid, $deptUserIds)) {
-                        return response()->json(['message' => 'يمكن لمدير القسم إسناد المهمة الفرعية فقط لموظفي قسمه'], 403);
-                    }
-                }
-            }
-
             $subtask->users()->sync($userIds);
         }
 
@@ -1257,8 +1386,27 @@ class TaskController extends Controller
 
     public function toggleSubtask(Request $request, $id)
     {
-        $subtask = Task::findOrFail($id);
+        $subtask = Task::with('deal')->findOrFail($id);
+        $user = Auth::user();
+
+        if (!$subtask->parent_id) {
+            return response()->json(['message' => 'هذا المسار مخصص للمهام الفرعية فقط'], 422);
+        }
+
+        if (!$user || strtolower($user->role ?? '') === 'client' || !$this->canAccessTask($user, $subtask)) {
+            return response()->json(['message' => 'غير مصرح لك بتحديث حالة هذه المهمة الفرعية'], 403);
+        }
+
+        $allowedStatuses = [
+            'new', 'todo', 'pending', 'in_progress', 'content_creator',
+            'review', 'in_review', 'client_review', 'client_feedback', 'needs_revision',
+            'done', 'completed', 'approved'
+        ];
+
         if ($request->filled('status')) {
+            $request->validate([
+                'status' => 'required|string|in:' . implode(',', $allowedStatuses),
+            ]);
             $newStatus = $request->status;
         } else {
             $isDone = in_array($subtask->status, ['done', 'completed', 'approved']);
@@ -1293,6 +1441,9 @@ class TaskController extends Controller
         }
 
         $subtask = Task::findOrFail($id);
+        if (!$subtask->parent_id) {
+            return response()->json(['status' => 'error', 'message' => 'هذا المسار مخصص لحذف المهام الفرعية فقط'], 422);
+        }
         $parentId = $subtask->parent_id;
         $title = $subtask->title;
         $subtask->delete();
@@ -1314,6 +1465,11 @@ class TaskController extends Controller
 
     public function storeCustomField(Request $request)
     {
+        $authUser = Auth::user();
+        if (!$authUser || !in_array(strtolower($authUser->role ?? ''), ['super_admin', 'admin'], true)) {
+            return response()->json(['message' => 'غير مصرح لك بإنشاء حقول مخصصة للنظام'], 403);
+        }
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'field_type' => 'required|in:text,number,select,date,boolean',
@@ -1342,6 +1498,13 @@ class TaskController extends Controller
 
         DB::beginTransaction();
         try {
+            // Delete physical attachment files for this task
+            foreach ($task->attachments as $att) {
+                if ($att->file_path && Storage::disk('public')->exists($att->file_path)) {
+                    Storage::disk('public')->delete($att->file_path);
+                }
+            }
+
             // Delete notifications related to this task
             NotificationModel::where('notifiable_type', Task::class)
                 ->where('notifiable_id', $task->id)
@@ -1377,7 +1540,7 @@ class TaskController extends Controller
             Log::error('Task deletion failed: ' . $e->getMessage());
             return response()->json([
                 'status' => 'error',
-                'message' => 'تعذر حذف المهمة لوجود ارتباطات في النظام: ' . $e->getMessage()
+                'message' => 'تعذر حذف المهمة لوجود ارتباطات في النظام'
             ], 422);
         }
     }

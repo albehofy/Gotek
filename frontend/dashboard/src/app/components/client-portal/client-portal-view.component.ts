@@ -1145,6 +1145,9 @@ export class ClientPortalViewComponent implements OnInit {
       next: () => {
         task.status = 'approved';
         this.loadPortalData();
+      },
+      error: (err) => {
+        alert(err?.error?.message || 'تعذر اعتماد المهمة، يرجى المحاولة مرة أخرى');
       }
     });
   }
@@ -1168,6 +1171,9 @@ export class ClientPortalViewComponent implements OnInit {
       next: () => {
         this.closeRevisionDialog();
         this.loadPortalData();
+      },
+      error: (err) => {
+        alert(err?.error?.message || 'تعذر إرسال الملاحظة، يرجى المحاولة مرة أخرى');
       }
     });
   }

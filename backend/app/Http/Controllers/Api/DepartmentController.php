@@ -17,6 +17,17 @@ class DepartmentController extends Controller
         }
 
         $departments = Department::with(['manager', 'subCategories', 'employees'])->get();
+        if ($user && strtolower($user->role ?? '') === 'employee') {
+            $hidden = ['base_salary', 'commission_rate', 'payment_type', 'opening_balance'];
+            foreach ($departments as $dept) {
+                if ($dept->manager) {
+                    $dept->manager->makeHidden($hidden);
+                }
+                if ($dept->employees) {
+                    $dept->employees->makeHidden($hidden);
+                }
+            }
+        }
         return response()->json($departments);
     }
 
@@ -71,7 +82,19 @@ class DepartmentController extends Controller
 
     public function show($id)
     {
+        $authUser = Auth::user();
+        if (!$authUser || strtolower($authUser->role ?? '') === 'client') {
+            return response()->json(['message' => 'غير مصرح لك بالاطلاع على تفاصيل الأقسام'], 403);
+        }
+
         $department = Department::with(['manager', 'subCategories', 'employees', 'tasks', 'fixedAssets'])->findOrFail($id);
+        if (strtolower($authUser->role ?? '') === 'employee') {
+            $department->employees->makeHidden(['base_salary', 'commission_rate', 'payment_type', 'opening_balance']);
+            if ($department->manager) {
+                $department->manager->makeHidden(['base_salary', 'commission_rate', 'payment_type', 'opening_balance']);
+            }
+            $department->unsetRelation('fixedAssets');
+        }
         return response()->json($department);
     }
 
@@ -109,6 +132,10 @@ class DepartmentController extends Controller
                     $oldMgr = User::find($oldManagerId);
                     if ($oldMgr && $oldMgr->role === 'department_manager') {
                         $oldMgr->update(['role' => 'employee']);
+                        $deptMgrRole = \App\Models\Role::where('slug', 'department_manager')->first();
+                        if ($deptMgrRole) {
+                            $oldMgr->roles()->detach($deptMgrRole->id);
+                        }
                     }
                 }
             }
@@ -177,7 +204,15 @@ class DepartmentController extends Controller
 
     public function addSubCategory(Request $request, $id)
     {
+        $authUser = Auth::user();
+        if (!$authUser || !in_array(strtolower($authUser->role ?? ''), ['super_admin', 'admin', 'department_manager'], true)) {
+            return response()->json(['message' => 'غير مصرح لك بإضافة تصنيفات فرعية للأقسام'], 403);
+        }
+
         $department = Department::findOrFail($id);
+        if (strtolower($authUser->role ?? '') === 'department_manager' && (int) $authUser->department_id !== (int) $department->id) {
+            return response()->json(['message' => 'يمكن لمدير القسم إضافة تصنيفات فرعية لقسمه فقط'], 403);
+        }
         $validated = $request->validate([
             'name_ar' => 'required|string|max:255',
             'name_en' => 'nullable|string|max:255',
@@ -196,7 +231,15 @@ class DepartmentController extends Controller
 
     public function updateSubCategory(Request $request, $subId)
     {
+        $authUser = Auth::user();
+        if (!$authUser || !in_array(strtolower($authUser->role ?? ''), ['super_admin', 'admin', 'department_manager'], true)) {
+            return response()->json(['message' => 'غير مصرح لك بتعديل التصنيفات الفرعية للأقسام'], 403);
+        }
+
         $sub = SubCategory::findOrFail($subId);
+        if (strtolower($authUser->role ?? '') === 'department_manager' && (int) $authUser->department_id !== (int) $sub->department_id) {
+            return response()->json(['message' => 'يمكن لمدير القسم تعديل تصنيفات قسمه فقط'], 403);
+        }
         $validated = $request->validate([
             'name_ar' => 'required|string|max:255',
             'name_en' => 'nullable|string|max:255',
@@ -276,7 +319,7 @@ class DepartmentController extends Controller
             Log::error('Department destroy failed: ' . $e->getMessage(), ['exception' => $e]);
             return response()->json([
                 'status' => 'error',
-                'message' => 'تعذر حذف القسم: ' . $e->getMessage()
+                'message' => 'تعذر حذف القسم لوجود بيانات مرتبطة به'
             ], 422);
         }
     }

@@ -3800,7 +3800,7 @@ export class FinanceDashboardComponent implements OnInit {
   assetForm!: FormGroup;
 
   isClient(): boolean {
-    const userStr = localStorage.getItem('user');
+    const userStr = localStorage.getItem('mediaglow_user') || sessionStorage.getItem('mediaglow_user');
     if (!userStr) return false;
     try {
       const user = JSON.parse(userStr);
@@ -3811,7 +3811,7 @@ export class FinanceDashboardComponent implements OnInit {
   }
 
   redirectToDashboard(): void {
-    this.router.navigate(['/dashboard']);
+    this.router.navigate(['/client-portal']);
   }
 
   ngOnInit(): void {
@@ -4109,11 +4109,16 @@ export class FinanceDashboardComponent implements OnInit {
 
   saveCategory(): void {
     if (!this.catNameInput || !this.catNameInput.trim()) return;
-    this.apiService.storeFinanceCategory({ name_ar: this.catNameInput.trim(), type: this.ledgerForm.value.type }).subscribe(res => {
-      this.showCatModal = false;
-      if (res.data) {
-        this.categories.push(res.data);
-        this.ledgerForm.patchValue({ category_id: res.data.id });
+    this.apiService.storeFinanceCategory({ name_ar: this.catNameInput.trim(), type: this.ledgerForm.value.type }).subscribe({
+      next: (res) => {
+        this.showCatModal = false;
+        if (res.data) {
+          this.categories.push(res.data);
+          this.ledgerForm.patchValue({ category_id: res.data.id });
+        }
+      },
+      error: (err) => {
+        this.toastService.error(err?.error?.message || 'تعذر حفظ التصنيف المالي');
       }
     });
   }
@@ -4175,9 +4180,14 @@ export class FinanceDashboardComponent implements OnInit {
     if (this.custodyNotes && this.custodyNotes.trim()) {
       payload.notes = this.custodyNotes.trim();
     }
-    this.apiService.issueCustody(payload).subscribe(() => {
-      this.closeCustodyModal();
-      this.loadAllData();
+    this.apiService.issueCustody(payload).subscribe({
+      next: () => {
+        this.closeCustodyModal();
+        this.loadAllData();
+      },
+      error: (err) => {
+        this.toastService.error(err?.error?.message || 'تعذر صرف العهدة، يرجى المحاولة مرة أخرى');
+      }
     });
   }
 

@@ -21,8 +21,8 @@ use App\Http\Controllers\Api\{
 Route::get('/home-data', [HomePageController::class, 'index']);
 Route::get('/home', [HomePageController::class, 'index']);
 Route::get('/stats', [HomePageController::class, 'stats']);
-Route::post('/login', [AuthController::class, 'login']);
-Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
+Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
 
 Route::get('projects', [ProjectController::class, 'index']);
 Route::get('projects/{project}', [ProjectController::class, 'show']);
@@ -38,7 +38,7 @@ Route::get('services', [ServiceController::class, 'index']);
 Route::get('services/{service}', [ServiceController::class, 'show']);
 Route::get('/faqs', [FAQController::class, 'index']);
 Route::get('/contact-info', ContactInfoController::class);
-Route::post('/contact', [ContactMessageController::class, 'store']);
+Route::post('/contact', [ContactMessageController::class, 'store'])->middleware('throttle:10,1');
 
 /*
 |--------------------------------------------------------------------------
@@ -46,6 +46,8 @@ Route::post('/contact', [ContactMessageController::class, 'store']);
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth:sanctum')->group(function () {
+
+    Route::post('/logout', [AuthController::class, 'logout']);
 
     // Notification Center Routes
     Route::prefix('notifications')->group(function () {
@@ -88,6 +90,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/{id}/priority', [TaskController::class, 'updatePriority']);
         Route::post('/{id}/assign', [TaskController::class, 'assignMembers']);
         Route::post('/{id}/notes', [TaskController::class, 'addNote']);
+        Route::patch('/{id}/notes/{noteId}/visibility', [TaskController::class, 'updateNoteVisibility']);
         Route::post('/{id}/attachments', [TaskController::class, 'addAttachment']);
         Route::delete('/{id}/attachments/{attachmentId}', [TaskController::class, 'deleteAttachment']);
         Route::get('/{id}/activity', [TaskController::class, 'getActivity']);
@@ -132,8 +135,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('clients/{id}/profile', [UserController::class, 'clientProfile']);
 
-    // Roles & Permissions Routes (Super Admin)
-    Route::prefix('roles')->group(function () {
+    // Roles & Permissions Routes (Super Admin & Admin)
+    Route::prefix('roles')->middleware('role:super_admin,admin')->group(function () {
         Route::get('/', [RoleController::class, 'index']);
         Route::post('/', [RoleController::class, 'storeRole']);
         Route::put('/{id}', [RoleController::class, 'updateRole']);
@@ -203,7 +206,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('contact-info', [ContactInfoAdminController::class, 'destroy']);
     });
 
-    Route::prefix('internal-projects')->group(function () {
+    Route::prefix('internal-projects')->middleware('role:super_admin,admin,department_manager,account_manager,employee')->group(function () {
         Route::get('/', [InternalProjectController::class, 'index']);
         Route::post('/', [InternalProjectController::class, 'store']);
         Route::get('/{id}', [InternalProjectController::class, 'show']);
@@ -211,14 +214,17 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
     Route::post('/media/cleanup-old', function (\Illuminate\Http\Request $request) {
-        $years = (int) $request->input('years', 2);
+        $validated = $request->validate([
+            'years' => 'nullable|integer|min:1|max:50',
+        ]);
+        $years = (int) ($validated['years'] ?? 2);
         \Illuminate\Support\Facades\Artisan::call('media:cleanup-old', ['--years' => $years]);
         return response()->json([
             'status' => 'success',
             'message' => 'تم الحذف التلقائي للميديا والملفات والأرشيف الأقدم من سنتين بنجاح',
             'output' => \Illuminate\Support\Facades\Artisan::output()
         ]);
-    });
+    })->middleware('role:super_admin,admin');
 
     Route::get('tasks/{taskId}/checklist', [ChecklistController::class, 'index']);
     Route::put('/checklist/{checkListId}/toggle', [ChecklistController::class, 'toggle']);

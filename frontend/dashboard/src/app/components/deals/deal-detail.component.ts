@@ -645,7 +645,7 @@ export class DealDetailComponent implements OnInit {
   }
 
   isClient(): boolean {
-    const userStr = localStorage.getItem('user');
+    const userStr = localStorage.getItem('mediaglow_user') || sessionStorage.getItem('mediaglow_user');
     if (!userStr) return false;
     try {
       const user = JSON.parse(userStr);
@@ -805,18 +805,18 @@ export class DealDetailComponent implements OnInit {
   }
 
   isManagerOrAdmin(): boolean {
-    const userStr = localStorage.getItem('mediaglow_user') || localStorage.getItem('user');
-    if (!userStr) return true;
+    const userStr = localStorage.getItem('mediaglow_user') || sessionStorage.getItem('mediaglow_user');
+    if (!userStr) return false;
     try {
       const user = JSON.parse(userStr);
       return ['super_admin', 'admin', 'department_manager', 'Super Admin'].includes(user.role);
     } catch {
-      return true;
+      return false;
     }
   }
 
   canUploadDealFiles(): boolean {
-    const userStr = localStorage.getItem('mediaglow_user') || localStorage.getItem('user');
+    const userStr = localStorage.getItem('mediaglow_user') || sessionStorage.getItem('mediaglow_user');
     if (!userStr) return false;
     try {
       const u = JSON.parse(userStr);
@@ -827,7 +827,7 @@ export class DealDetailComponent implements OnInit {
   }
 
   canDeleteAttachment(): boolean {
-    const userStr = localStorage.getItem('mediaglow_user') || localStorage.getItem('user');
+    const userStr = localStorage.getItem('mediaglow_user') || sessionStorage.getItem('mediaglow_user');
     if (!userStr) return false;
     try {
       const u = JSON.parse(userStr);

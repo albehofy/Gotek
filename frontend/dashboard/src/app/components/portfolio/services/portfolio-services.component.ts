@@ -164,6 +164,9 @@ export class PortfolioServicesComponent implements OnInit {
         next: () => {
           this.closeDrawer();
           this.loadServices();
+        },
+        error: (err) => {
+          alert(err?.error?.message || 'تعذر تحديث الخدمة');
         }
       });
     } else {
@@ -171,6 +174,9 @@ export class PortfolioServicesComponent implements OnInit {
         next: () => {
           this.closeDrawer();
           this.loadServices();
+        },
+        error: (err) => {
+          alert(err?.error?.message || 'تعذر إضافة الخدمة');
         }
       });
     }
@@ -184,7 +190,10 @@ export class PortfolioServicesComponent implements OnInit {
       cancelText: 'إلغاء',
       type: 'danger',
       accept: () => {
-        this.apiService.deleteService(String(service.id)).subscribe(() => this.loadServices());
+        this.apiService.deleteService(String(service.id)).subscribe({
+          next: () => this.loadServices(),
+          error: (err) => alert(err?.error?.message || 'تعذر حذف الخدمة')
+        });
       }
     });
   }

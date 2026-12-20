@@ -9,7 +9,7 @@ import { TranslationService } from '../../services/translation.service';
 @Component({
   selector: 'app-blogs',
   standalone: true,
-  imports: [CommonModule, RouterModule, TranslatePipe, FormsModule],
+  imports: [CommonModule, RouterModule, FormsModule],
   templateUrl: './blogs.component.html',
   styleUrl: './blogs.component.css'
 })

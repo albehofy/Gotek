@@ -30,7 +30,10 @@ class CleanupOldMedia extends Command
      */
     public function handle()
     {
-        $years = (int) $this->option('years') ?: 2;
+        $years = (int) $this->option('years');
+        if ($years < 1) {
+            $years = 2;
+        }
         $cutoffDate = Carbon::now()->subYears($years);
 
         $this->info("Scanning for media and attachments created before: {$cutoffDate->toDateTimeString()} ({$years} years threshold)...");

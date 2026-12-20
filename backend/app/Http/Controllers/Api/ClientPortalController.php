@@ -54,7 +54,12 @@ class ClientPortalController extends Controller
             ->where('status', '!=', 'cancelled')
             ->sum('client_price');
         $totalBilled += $standaloneBilled;
-        $remainingBalance = max(0, $totalBilled - $totalPaid);
+
+        // Direct payments not tied to a deal + opening balance
+        $directPaid = (float) ClientPayment::where('client_id', $user->id)->whereNull('deal_id')->sum('amount');
+        $totalPaid += $directPaid;
+        $openingBalance = (float) ($user->opening_balance ?? 0);
+        $remainingBalance = round($openingBalance + $totalBilled - $totalPaid, 2);
 
         // 3. Client Main Tasks (deals tasks + standalone client tasks)
         $dealIds = $deals->pluck('id');
@@ -68,6 +73,18 @@ class ClientPortalController extends Controller
             ->with(['attachments', 'notes.user', 'subCategory', 'subtasks.users', 'subtasks.attachments', 'subtasks.notes.user', 'users', 'deal.attachments.uploader'])
             ->latest()
             ->get();
+
+        // Mask staff uploader PII on deal attachments
+        foreach ($deals as $deal) {
+            if ($deal->attachments) {
+                foreach ($deal->attachments as $att) {
+                    if ($att->uploader) {
+                        $att->uploader->makeHidden(['email', 'phone', 'base_salary', 'commission_rate', 'opening_balance']);
+                        $att->uploader->name = 'مسؤول في النظام';
+                    }
+                }
+            }
+        }
 
         // Privacy masking for client: mask employee names as 'مسؤول في النظام' and comments as 'مسؤول' / 'العميل'
         foreach ($tasks as $task) {
@@ -87,15 +104,27 @@ class ClientPortalController extends Controller
                             $su->email = '';
                         }
                     }
+                    if ($st->notes) {
+                        $visibleSubNotes = $st->notes->filter(fn ($n) => $n->visible_to_client !== false)->values();
+                        foreach ($visibleSubNotes as $sn) {
+                            if ($sn->user) {
+                                $sn->user->name = ($sn->user->role === 'client') ? 'العميل' : 'مسؤول';
+                                $sn->user->email = '';
+                            }
+                        }
+                        $st->setRelation('notes', $visibleSubNotes);
+                    }
                 }
             }
             if ($task->notes) {
-                foreach ($task->notes as $n) {
+                $visibleNotes = $task->notes->filter(fn ($n) => $n->visible_to_client !== false)->values();
+                foreach ($visibleNotes as $n) {
                     if ($n->user) {
                         $n->user->name = ($n->user->role === 'client') ? 'العميل' : 'مسؤول';
                         $n->user->email = '';
                     }
                 }
+                $task->setRelation('notes', $visibleNotes);
             }
         }
 
@@ -124,10 +153,20 @@ class ClientPortalController extends Controller
         $user = Auth::user();
         $task = Task::findOrFail($taskId);
 
-        // Verify task belongs to a deal of this client
-        $deal = Deal::where('id', $task->deal_id)->where('client_id', $user->id)->first();
-        if (!$deal && $user->role === 'client') {
-            return response()->json(['message' => 'غير مسموح لك بالملاحظات على هذه المهمة'], 403);
+        // Verify task belongs to this client (via deal or standalone client_id) or authorized staff
+        $isStaffAllowed = in_array(strtolower($user->role ?? ''), ['super_admin', 'admin', 'account_manager'], true)
+            || $user->hasRole('super_admin')
+            || $user->hasRole('admin')
+            || $user->hasRole('account_manager');
+
+        if ($user->role === 'client') {
+            $ownsStandalone = (int) $task->client_id === (int) $user->id;
+            $deal = $task->deal_id ? Deal::where('id', $task->deal_id)->where('client_id', $user->id)->first() : null;
+            if (!$deal && !$ownsStandalone) {
+                return response()->json(['message' => 'غير مسموح لك بالملاحظات على هذه المهمة'], 403);
+            }
+        } elseif (!$isStaffAllowed) {
+            return response()->json(['message' => 'غير مصرح لك باستخدام بوابة العميل لإضافة ملاحظات'], 403);
         }
 
         if ($user->role === 'client') {
@@ -214,8 +253,9 @@ class ClientPortalController extends Controller
             || $user->hasRole('admin');
 
         if ($user->role === 'client') {
-            $deal = Deal::where('id', $task->deal_id)->where('client_id', $user->id)->first();
-            if (!$deal) {
+            $ownsStandalone = (int) $task->client_id === (int) $user->id;
+            $deal = $task->deal_id ? Deal::where('id', $task->deal_id)->where('client_id', $user->id)->first() : null;
+            if (!$deal && !$ownsStandalone) {
                 return response()->json(['message' => 'غير مسموح لك بالموافقة على هذه المهمة'], 403);
             }
 

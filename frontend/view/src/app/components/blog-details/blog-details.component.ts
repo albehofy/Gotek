@@ -1,6 +1,8 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, DestroyRef } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute } from '@angular/router';
+import { combineLatest } from 'rxjs';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { ApiService } from '../../services/api.service';
 import { TranslationService } from '../../services/translation.service';
@@ -16,6 +18,7 @@ export class BlogDetailsComponent implements OnInit {
   apiService = inject(ApiService);
   translationService = inject(TranslationService);
   route = inject(ActivatedRoute);
+  private destroyRef = inject(DestroyRef);
 
   blog: any = null;
   loading = true;
@@ -37,21 +40,16 @@ export class BlogDetailsComponent implements OnInit {
   };
 
   ngOnInit() {
-    this.route.paramMap.subscribe(params => {
-      const id = params.get('id');
-      if (id) {
-        this.loadBlog(id);
-      } else {
-        this.route.queryParamMap.subscribe(q => {
-          const qId = q.get('id');
-          if (qId) {
-            this.loadBlog(qId);
-          } else {
-            this.loadFallback();
-          }
-        });
-      }
-    });
+    combineLatest([this.route.paramMap, this.route.queryParamMap])
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(([params, queryParams]) => {
+        const id = params.get('id') || queryParams.get('id');
+        if (id) {
+          this.loadBlog(id);
+        } else {
+          this.loadFallback();
+        }
+      });
   }
 
   loadBlog(id: string) {

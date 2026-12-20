@@ -202,7 +202,7 @@
               <div class="ud-email">{{ currentUser?.email || '' }}</div>
             </div>
             <a class="ud-row" *ngIf="isAdmin()" (click)="navigateToTab('contact-hub')"><i class="fa-solid fa-inbox" style="color:var(--teal-2)"></i>&nbsp;&nbsp;إدارة الرسائل والطلبات</a>
-            <a class="ud-row" *ngIf="isAdmin()" routerLink="/"><i class="fa-solid fa-globe" style="color:var(--teal-2)"></i>&nbsp;&nbsp;زيارة الموقع الرئيسي</a>
+            <a class="ud-row" *ngIf="isAdmin()" [href]="websiteUrl" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-globe" style="color:var(--teal-2)"></i>&nbsp;&nbsp;زيارة الموقع الرئيسي</a>
             <div class="ud-divider"></div>
             <a class="ud-row danger" (click)="logout()"><i class="fa-solid fa-right-from-bracket"></i>&nbsp;&nbsp;تسجيل الخروج</a>
           </div>

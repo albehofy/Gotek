@@ -417,7 +417,7 @@ export class ClientsListComponent implements OnInit {
   selectedCategoryFilter: string = 'all';
 
   ngOnInit(): void {
-    const userStr = localStorage.getItem('mediaglow_user');
+    const userStr = localStorage.getItem('mediaglow_user') || sessionStorage.getItem('mediaglow_user');
     if (userStr) {
       try {
         this.currentUser = JSON.parse(userStr);

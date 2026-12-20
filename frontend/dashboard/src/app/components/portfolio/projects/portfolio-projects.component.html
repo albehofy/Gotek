@@ -39,7 +39,7 @@
     <div class="project-card" *ngFor="let p of filteredProjects">
       
       <div class="card-img-wrapper">
-        <img [src]="p.image || 'assets/placeholder.png'" alt="Project" class="card-img">
+        <img [src]="p.image || 'assets/media-glow-icon.png'" alt="Project" class="card-img">
         <div class="card-overlay">
           <a [routerLink]="['/portfolio/projects', p.id]" class="action-btn" title="View"><i class="fa-solid fa-eye"></i></a>
           <button class="action-btn" title="Edit" (click)="openEditDrawer(p)"><i class="fa-solid fa-pen-to-square"></i></button>

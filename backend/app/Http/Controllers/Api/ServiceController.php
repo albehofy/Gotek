@@ -79,7 +79,28 @@ class ServiceController extends Controller
 
     // تحديث خدمة
     public function update(Request $request, Service $service) {
-        $data = $request->all();
+        $validated = $request->validate([
+            'title'          => 'sometimes|array',
+            'title.en'       => 'sometimes|nullable|string|max:255',
+            'title.ar'       => 'sometimes|nullable|string|max:255',
+            'title_en'       => 'sometimes|nullable|string|max:255',
+            'title_ar'       => 'sometimes|nullable|string|max:255',
+            'description'    => 'sometimes|array',
+            'description.en' => 'sometimes|nullable|string',
+            'description.ar' => 'sometimes|nullable|string',
+            'description_en' => 'sometimes|nullable|string',
+            'description_ar' => 'sometimes|nullable|string',
+            'slug'           => 'sometimes|nullable|string|max:255',
+            'features'       => 'sometimes|nullable',
+            'stats'          => 'sometimes|nullable',
+            'icon'           => $request->hasFile('icon')
+                ? 'file|image|mimes:jpg,jpeg,png,webp,gif|max:4096'
+                : 'sometimes|nullable|string|max:500',
+            'order'          => 'sometimes|nullable|integer',
+            'is_active'      => 'sometimes|nullable|boolean',
+        ]);
+
+        $data = $validated;
 
         if ($request->hasFile('icon')) {
             if ($service->icon && !filter_var($service->icon, FILTER_VALIDATE_URL)) {

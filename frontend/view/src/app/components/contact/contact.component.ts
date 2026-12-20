@@ -9,7 +9,7 @@ import { TranslationService } from '../../services/translation.service';
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [CommonModule, RouterModule, TranslatePipe, ReactiveFormsModule],
+  imports: [CommonModule, RouterModule, ReactiveFormsModule],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.css'
 })
@@ -22,6 +22,7 @@ export class ContactComponent implements OnInit {
   contactForm!: FormGroup;
   submitting = false;
   formSubmitted = false;
+  submitError = false;
 
   services = [
     { key: 'ads', ar: 'إعلانات ممولة وتسويق رقمي (Meta, Google, TikTok Ads)', en: 'Paid Ads & Performance Marketing' },
@@ -51,14 +52,19 @@ export class ContactComponent implements OnInit {
     }
 
     this.submitting = true;
+    this.submitError = false;
     this.apiService.submitContact(this.contactForm.value).subscribe({
-      next: () => {
+      next: (res: any) => {
         this.submitting = false;
-        this.formSubmitted = true;
+        if (res && res.success === false) {
+          this.submitError = true;
+        } else {
+          this.formSubmitted = true;
+        }
       },
       error: () => {
         this.submitting = false;
-        this.formSubmitted = true; // Fallback success UI
+        this.submitError = true;
       }
     });
   }

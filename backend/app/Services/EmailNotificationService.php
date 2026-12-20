@@ -33,8 +33,10 @@ class EmailNotificationService
             }
 
             $systemUrl = config('app.url', 'https://api.mediaglowegypt.com');
-            $dashboardUrl = config('app.frontend_url', env('FRONTEND_URL', 'https://mediaglowegypt.com'));
-            $fullActionUrl = $actionUrl ?: $dashboardUrl;
+            $dashboardUrl = config('app.frontend_url', 'https://dashboard.mediaglowegypt.com');
+            $candidateUrl = $actionUrl ?: $dashboardUrl;
+            $scheme = strtolower((string) parse_url($candidateUrl, PHP_URL_SCHEME));
+            $fullActionUrl = in_array($scheme, ['http', 'https'], true) ? $candidateUrl : $dashboardUrl;
 
             $htmlContent = self::renderHtmlTemplate($user->name, $title, $messageBody, $fullActionUrl, $actionLabel);
 

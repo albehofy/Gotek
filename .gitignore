@@ -61,8 +61,8 @@ Homestead.yaml
 *.rar
 *.7z
 *.sql
-!backend/database/*.sql
-!backend_production/backend/database/*.sql
+backend_production/
+db_backups/
 
 # Uploads & User-generated files
 uploads/*

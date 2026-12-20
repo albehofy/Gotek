@@ -3,8 +3,10 @@ import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable, catchError, of, map } from 'rxjs';
 import { TranslationService } from './translation.service';
 
-const isLocal = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-const API_BASE_URL = isLocal ? 'http://localhost:8000/api' : 'https://api.mediaglowegypt.com/api';
+import { environment } from '../../environments/environment';
+
+const API_BASE_URL = environment.apiUrl;
+const API_HOST_URL = API_BASE_URL.replace(/\/api\/?$/, '');
 
 @Injectable({
   providedIn: 'root'
@@ -21,7 +23,11 @@ export class ApiService {
       'lang': this.translationService.currentLang()
     });
     
-    const token = localStorage.getItem('mediaglow_client_token') || localStorage.getItem('mediaglow_token') || sessionStorage.getItem('mediaglow_token');
+    const token =
+      localStorage.getItem('mediaglow_client_token') ||
+      localStorage.getItem('mediaglow_token') ||
+      sessionStorage.getItem('mediaglow_client_token') ||
+      sessionStorage.getItem('mediaglow_token');
     if (token) {
       headers = headers.set('Authorization', `Bearer ${token}`);
     }
@@ -40,7 +46,7 @@ export class ApiService {
     if (path.startsWith('http://') || path.startsWith('https://') || path.startsWith('data:') || path.startsWith('blob:')) {
       return path;
     }
-    const baseHost = isLocal ? 'http://localhost:8000' : 'https://api.mediaglowegypt.com';
+    const baseHost = API_HOST_URL;
     const cleanPath = path.replace(/^\/+/, '');
     if (cleanPath.startsWith('uploads/')) {
       return `${baseHost}/${cleanPath}`;
@@ -53,6 +59,10 @@ export class ApiService {
 
   login(email: string, password: string): Observable<any> {
     return this.http.post<any>(`${API_BASE_URL}/login`, { email, password }, { headers: this.getHeaders() });
+  }
+
+  logout(): Observable<any> {
+    return this.http.post<any>(`${API_BASE_URL}/logout`, {}, { headers: this.getHeaders() });
   }
 
 
@@ -165,8 +175,12 @@ export class ApiService {
     return this.http.post<any>(`${API_BASE_URL}/tasks/${id}/assign`, { user_ids: userIds }, { headers: this.getHeaders() });
   }
 
-  addTaskNote(id: string | number, note: string): Observable<any> {
-    return this.http.post<any>(`${API_BASE_URL}/tasks/${id}/notes`, { note }, { headers: this.getHeaders() });
+  addTaskNote(id: string | number, note: string, visibleToClient: boolean = true): Observable<any> {
+    return this.http.post<any>(`${API_BASE_URL}/tasks/${id}/notes`, { note, visible_to_client: visibleToClient }, { headers: this.getHeaders() });
+  }
+
+  updateTaskNoteVisibility(taskId: string | number, noteId: string | number, visibleToClient: boolean): Observable<any> {
+    return this.http.patch<any>(`${API_BASE_URL}/tasks/${taskId}/notes/${noteId}/visibility`, { visible_to_client: visibleToClient }, { headers: this.getHeaders() });
   }
 
   addTaskAttachment(id: string | number, formData: FormData): Observable<any> {
@@ -209,61 +223,8 @@ export class ApiService {
 
   // Departments & Sections
   getDepartments(): Observable<any> {
-    const fallbackDepartments = [
-      {
-        id: 1,
-        name: 'قسم تصميم الهوية والجرافيك',
-        description: 'إبداع التصاميم الرئيسية، الهويات البصرية، شعارات الشركات، والـ Storyboards الإعلانية',
-        manager: { name: 'أحمد محمود - رئيس قسم التصميم' },
-        has_partner: false,
-        sub_categories: [
-          { id: 101, name_ar: 'تصميم شعار وهوية', name_en: 'Branding & Logo' },
-          { id: 102, name_ar: 'تصاميم سوشيال ميديا', name_en: 'Social Media Designs' },
-          { id: 103, name_ar: 'تصاميم طباعة وبانرات', name_en: 'Print & Banners' }
-        ]
-      },
-      {
-        id: 2,
-        name: 'قسم إنتاج الفيديو والموشن جرافيك',
-        description: 'إنتاج إعلانات الفيديو، الريلز، مونتاج المقاطع الحية، والـ Motion Graphics الفاخرة',
-        manager: { name: 'محمود السيد - مدير الإنتاج' },
-        has_partner: true,
-        partner_name: 'استوديو ميديا فيجن',
-        partner_percentage: 60,
-        sub_categories: [
-          { id: 201, name_ar: 'فيديو ريلز وتيك توك', name_en: 'Reels & TikTok' },
-          { id: 202, name_ar: 'موشن جرافيك 2D/3D', name_en: 'Motion Graphics' },
-          { id: 203, name_ar: 'مونتاج وتصحيح ألوان', name_en: 'Video Editing' }
-        ]
-      },
-      {
-        id: 3,
-        name: 'قسم التسويق وإدارة الحملات',
-        description: 'إدارة وتخطيط الحملات الإعلانية الممولة على الفيس بوك، إنستجرام، تيك توك وجوجل',
-        manager: { name: 'سارة خالد - مدير التسويق' },
-        has_partner: false,
-        sub_categories: [
-          { id: 301, name_ar: 'حملات إعلانية ممولة', name_en: 'Paid Ads Campaigns' },
-          { id: 302, name_ar: 'إدارة الحسابات اليومية', name_en: 'Page Management' },
-          { id: 303, name_ar: 'كتابة المحتوى (Copywriting)', name_en: 'Content Writing' }
-        ]
-      },
-      {
-        id: 4,
-        name: 'قسم البرمجة والتطوير',
-        description: 'تطوير وتصميم المواقع الإلكترونية، متاجر سلة وزد، وتطبيقات الهواتف الذكية',
-        manager: { name: 'إبراهيم علي - مدير البرمجيات' },
-        has_partner: false,
-        sub_categories: [
-          { id: 401, name_ar: 'مواقع إلكترونية فريدة', name_en: 'Web Development' },
-          { id: 402, name_ar: 'متاجر إلكترونية', name_en: 'E-commerce Stores' },
-          { id: 403, name_ar: 'تطبيقات الجوال', name_en: 'Mobile Apps' }
-        ]
-      }
-    ];
-
     return this.http.get<any>(`${API_BASE_URL}/departments`, { headers: this.getHeaders() }).pipe(
-      catchError(this.handleError('getDepartments', fallbackDepartments))
+      catchError(this.handleError('getDepartments', []))
     );
   }
 
@@ -339,7 +300,7 @@ export class ApiService {
   }
 
   getEmployeeDashboard(): Observable<any> {
-    return this.http.get<any>(`${API_BASE_URL}/employee-dashboard`, { headers: this.getHeaders() });
+    return this.http.get<any>(`${API_BASE_URL}/employee/dashboard`, { headers: this.getHeaders() });
   }
 
   updateRole(roleId: string | number, data: any): Observable<any> {
@@ -482,20 +443,8 @@ export class ApiService {
 
   // Client Portal
   getClientPortalDashboard(): Observable<any> {
-    const fallbackPortal = {
-      client_name: 'عميل VIP - ميديا جلو',
-      financial_summary: { total_billed: 150000, total_paid: 100000, remaining_balance: 50000 },
-      deals: [
-        { id: 1, title: 'حملة إعلانية وتطوير الهوية البصرية', calculated_total: 100000, calculated_paid: 75000, remaining_balance: 25000, progress: 75, status: 'نشط' },
-        { id: 2, title: 'إنتاج فيديوهات ريلز وسوشيال ميديا', calculated_total: 50000, calculated_paid: 25000, remaining_balance: 25000, progress: 50, status: 'جاري التنفيذ' }
-      ],
-      tasks: [
-        { id: 101, title: 'تصميم الـ Storyboards والمفهوم الإبداعي', status: 'مكتمل', scope: 'تسليم 5 تصاميم رئيسية للهوية', attachments: [], notes: [{ user: { name: 'المصمم' }, note: 'تم رفع النسخة الأولية للاعتماد' }] },
-        { id: 102, title: 'مونتاج والموشن جرافيك للفيديو الترويجي', status: 'بانتظار الاعتماد', scope: 'مراجعة المقطع الإعلاني 30 ثانية', attachments: [], notes: [] }
-      ]
-    };
     return this.http.get<any>(`${API_BASE_URL}/client-portal/dashboard`, { headers: this.getHeaders() }).pipe(
-      catchError(this.handleError('getClientPortalDashboard', fallbackPortal))
+      catchError(this.handleError('getClientPortalDashboard', null))
     );
   }
 
@@ -509,7 +458,15 @@ export class ApiService {
 
   // Legacy website portfolio methods (Preserved for compatibility)
   getProjects(params: any = {}): Observable<any> {
-    return this.http.get(`${API_BASE_URL}/projects`, { headers: this.getHeaders() }).pipe(catchError(this.handleError('getProjects', [])));
+    let httpParams = new HttpParams();
+    if (params && typeof params === 'object') {
+      Object.keys(params).forEach(k => {
+        if (params[k] !== null && params[k] !== undefined && params[k] !== '') {
+          httpParams = httpParams.set(k, String(params[k]));
+        }
+      });
+    }
+    return this.http.get(`${API_BASE_URL}/projects`, { headers: this.getHeaders(), params: httpParams }).pipe(catchError(this.handleError('getProjects', [])));
   }
 
   addProject(formData: FormData): Observable<any> {
@@ -577,7 +534,8 @@ export class ApiService {
   }
 
   getTestimonials(limit: number = 6): Observable<any> {
-    return this.http.get(`${API_BASE_URL}/testimonials`, { headers: this.getHeaders() }).pipe(catchError(this.handleError('getTestimonials', [])));
+    const params = limit ? new HttpParams().set('limit', String(limit)) : undefined;
+    return this.http.get(`${API_BASE_URL}/testimonials`, { headers: this.getHeaders(), params }).pipe(catchError(this.handleError('getTestimonials', [])));
   }
 
   addTestimonial(data: any): Observable<any> {
@@ -651,11 +609,7 @@ export class ApiService {
   }
 
   uploadClientPlan(clientId: number, formData: FormData): Observable<any> {
-    const token = localStorage.getItem('mediaglow_client_token') || localStorage.getItem('mediaglow_token') || sessionStorage.getItem('mediaglow_token');
-    const headers = new HttpHeaders({
-      'Authorization': token ? `Bearer ${token}` : ''
-    });
-    return this.http.post(`${API_BASE_URL}/clients/${clientId}/plans`, formData, { headers });
+    return this.http.post(`${API_BASE_URL}/clients/${clientId}/plans`, formData, { headers: this.getHeaders() });
   }
 
   deleteClientPlan(planId: number): Observable<any> {

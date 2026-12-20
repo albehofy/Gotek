@@ -8,7 +8,7 @@ import { TranslationService } from '../../services/translation.service';
 @Component({
   selector: 'app-service-details',
   standalone: true,
-  imports: [CommonModule, RouterModule, TranslatePipe],
+  imports: [CommonModule, RouterModule],
   templateUrl: './service-details.component.html',
   styleUrl: './service-details.component.css'
 })

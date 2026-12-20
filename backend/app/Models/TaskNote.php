@@ -12,7 +12,12 @@ class TaskNote extends Model
     protected $fillable = [
         'task_id',
         'user_id',
-        'note'
+        'note',
+        'visible_to_client',
+    ];
+
+    protected $casts = [
+        'visible_to_client' => 'boolean',
     ];
 
     public function task()

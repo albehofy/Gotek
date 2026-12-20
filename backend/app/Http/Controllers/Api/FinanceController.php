@@ -38,11 +38,16 @@ class FinanceController extends Controller
         if ($deptId) {
             $incomeQuery->where('department_id', $deptId);
             $expenseQuery->where('department_id', $deptId);
+            $clientPaymentsQuery->whereHas('deal', fn ($dq) => $dq->where('department_id', $deptId));
         }
 
         $ledgerIncome = (float) $incomeQuery->sum('amount');
-        $paymentsIncome = (float) ClientPayment::sum('amount');
-        $tasksIncome = (float) Task::where('status', '!=', 'cancelled')->sum('client_price');
+        $paymentsIncome = (float) $clientPaymentsQuery->sum('amount');
+        $tasksIncomeQuery = Task::where('status', '!=', 'cancelled');
+        if ($deptId) {
+            $tasksIncomeQuery->where('department_id', $deptId);
+        }
+        $tasksIncome = (float) $tasksIncomeQuery->sum('client_price');
         $totalIncome = max($ledgerIncome, $paymentsIncome, $tasksIncome);
 
         $totalExpenses = (float) $expenseQuery->sum('amount');
@@ -74,6 +79,12 @@ class FinanceController extends Controller
                 $cBilled += (float) $d->calculated_total;
                 $cPaid += (float) $d->calculated_paid;
             }
+            $cStandaloneBilled = (float) Task::where('client_id', $c->id)
+                ->whereNull('deal_id')
+                ->whereNull('parent_id')
+                ->where('status', '!=', 'cancelled')
+                ->sum('client_price');
+            $cBilled += $cStandaloneBilled;
             $cDirectPaid = (float) ClientPayment::where('client_id', $c->id)->whereNull('deal_id')->sum('amount');
             $cNet = $cOpening + $cBilled - ($cPaid + $cDirectPaid);
             if ($cNet > 0) {
@@ -111,19 +122,24 @@ class FinanceController extends Controller
             }
             $totalCommissions += $empComm;
 
-            $advances = LedgerEntry::where('employee_id', $employee->id)->where('type', 'expense')->where(function($q) {
+            $monthLedgerBase = LedgerEntry::where('employee_id', $employee->id)
+                ->where('type', 'expense')
+                ->whereYear('date', now()->year)
+                ->whereMonth('date', now()->month);
+
+            $advances = (clone $monthLedgerBase)->where(function($q) {
                 $q->whereHas('category', function($cq) {
                     $cq->where('name_ar', 'like', '%سلف%')->orWhere('name_ar', 'like', '%قرض%');
                 })->orWhere('description', 'like', '%سلف%');
             })->sum('amount');
 
-            $deductions = LedgerEntry::where('employee_id', $employee->id)->where('type', 'expense')->where(function($q) {
+            $deductions = (clone $monthLedgerBase)->where(function($q) {
                 $q->whereHas('category', function($cq) {
                     $cq->where('name_ar', 'like', '%خصم%')->orWhere('name_ar', 'like', '%خصومات%')->orWhere('name_ar', 'like', '%جزاء%');
                 })->orWhere('description', 'like', '%خصم%')->orWhere('description', 'like', '%جزاء%');
             })->sum('amount');
 
-            $bonuses = LedgerEntry::where('employee_id', $employee->id)->where('type', 'expense')->where(function($q) {
+            $bonuses = (clone $monthLedgerBase)->where(function($q) {
                 $q->whereHas('category', function($cq) {
                     $cq->where('name_ar', 'like', '%مكاف%')->orWhere('name_ar', 'like', '%حوافز%')->orWhere('name_ar', 'like', '%حافز%')->orWhere('name_ar', 'like', '%بونص%');
                 })->orWhere('description', 'like', '%مكاف%')->orWhere('description', 'like', '%حافز%')->orWhere('description', 'like', '%حوافز%');
@@ -140,9 +156,15 @@ class FinanceController extends Controller
             $totalMonthlyObligations += $empNet;
         }
 
-        // Breakdowns for Expenses and Income by Category & Payment Method
-        $allExpenseEntries = LedgerEntry::with(['category', 'employee', 'department', 'creator'])->where('type', 'expense')->latest('date')->get();
-        $allIncomeEntries = LedgerEntry::with(['category', 'client', 'deal', 'department', 'creator'])->where('type', 'income')->latest('date')->get();
+        // Breakdowns for Expenses and Income by Category & Payment Method (respecting department filter)
+        $expenseBreakdownQuery = LedgerEntry::with(['category', 'employee', 'department', 'creator'])->where('type', 'expense');
+        $incomeBreakdownQuery = LedgerEntry::with(['category', 'client', 'deal', 'department', 'creator'])->where('type', 'income');
+        if ($deptId) {
+            $expenseBreakdownQuery->where('department_id', $deptId);
+            $incomeBreakdownQuery->where('department_id', $deptId);
+        }
+        $allExpenseEntries = $expenseBreakdownQuery->latest('date')->get();
+        $allIncomeEntries = $incomeBreakdownQuery->latest('date')->get();
 
         $expensesByCategory = [];
         foreach ($allExpenseEntries->groupBy(fn($e) => $e->category?->name_ar ?? 'مصروفات عامة') as $catName => $items) {
@@ -244,7 +266,8 @@ class FinanceController extends Controller
             });
         }
 
-        $entries = $query->paginate($request->get('per_page', 25));
+        $perPage = min(max((int) $request->get('per_page', 25), 1), 100);
+        $entries = $query->paginate($perPage);
         return response()->json(['status' => 'success', 'data' => $entries]);
     }
 
@@ -276,18 +299,28 @@ class FinanceController extends Controller
             }
         }
 
-        // Enforce monthly salary cap for employee salaries/advances/deductions/absences
-        if ($errorResponse = $this->validateEmployeeMonthlySalaryCap($validated)) {
-            return $errorResponse;
-        }
-
         $validated['created_by'] = Auth::id();
 
-        $entry = DB::transaction(function () use ($validated) {
+        $result = DB::transaction(function () use ($validated) {
+            if (!empty($validated['employee_id'])) {
+                User::where('id', $validated['employee_id'])->lockForUpdate()->first();
+            }
+
+            // Enforce monthly salary cap atomically inside transaction
+            if ($errorResponse = $this->validateEmployeeMonthlySalaryCap($validated)) {
+                return $errorResponse;
+            }
+
             $entry = LedgerEntry::create($validated);
             $this->syncIncomeLedgerToClientPayment($entry);
             return $entry;
         });
+
+        if ($result instanceof \Illuminate\Http\JsonResponse) {
+            return $result;
+        }
+
+        $entry = $result;
 
         return response()->json([
             'status' => 'success',
@@ -325,14 +358,23 @@ class FinanceController extends Controller
             }
         }
 
-        if ($errorResponse = $this->validateEmployeeMonthlySalaryCap($validated, $entry->id)) {
-            return $errorResponse;
-        }
+        $updateResult = DB::transaction(function () use ($entry, $validated) {
+            if (!empty($validated['employee_id'])) {
+                User::where('id', $validated['employee_id'])->lockForUpdate()->first();
+            }
 
-        DB::transaction(function () use ($entry, $validated) {
+            if ($errorResponse = $this->validateEmployeeMonthlySalaryCap($validated, $entry->id)) {
+                return $errorResponse;
+            }
+
             $entry->update($validated);
             $this->syncIncomeLedgerToClientPayment($entry->fresh());
+            return $entry;
         });
+
+        if ($updateResult instanceof \Illuminate\Http\JsonResponse) {
+            return $updateResult;
+        }
 
         return response()->json([
             'status' => 'success',
@@ -466,7 +508,7 @@ class FinanceController extends Controller
         $existingPayment = ClientPayment::where('ledger_entry_id', $ledgerEntryId)->first();
         if ($existingPayment) {
             if ($existingPayment->deal_id) {
-                $oldDeal = Deal::find($existingPayment->deal_id);
+                $oldDeal = Deal::where('id', $existingPayment->deal_id)->lockForUpdate()->first();
                 if ($oldDeal) {
                     $newPaid = max(0, (float) $oldDeal->paid_amount - (float) $existingPayment->amount);
                     $oldDeal->update(['paid_amount' => $newPaid]);
@@ -486,7 +528,7 @@ class FinanceController extends Controller
         $existingPayment = ClientPayment::where('ledger_entry_id', $entry->id)->first();
         if ($existingPayment) {
             if ($existingPayment->deal_id) {
-                $oldDeal = Deal::find($existingPayment->deal_id);
+                $oldDeal = Deal::where('id', $existingPayment->deal_id)->lockForUpdate()->first();
                 if ($oldDeal) {
                     $oldDeal->update(['paid_amount' => max(0, (float) $oldDeal->paid_amount - (float) $existingPayment->amount)]);
                 }
@@ -514,7 +556,7 @@ class FinanceController extends Controller
         }
 
         if ($entry->deal_id) {
-            $newDeal = Deal::find($entry->deal_id);
+            $newDeal = Deal::where('id', $entry->deal_id)->lockForUpdate()->first();
             if ($newDeal) {
                 $newDeal->increment('paid_amount', $entry->amount);
                 if ($newDeal->status === 'pending') {
@@ -612,6 +654,13 @@ class FinanceController extends Controller
                 ];
             })->values()->all();
 
+            $standaloneTasksBilled = (float) Task::where('client_id', $client->id)
+                ->whereNull('deal_id')
+                ->whereNull('parent_id')
+                ->where('status', '!=', 'cancelled')
+                ->sum('client_price');
+            $totalBilled += $standaloneTasksBilled;
+
             $openingBalance = (float) ($client->opening_balance ?? 0);
             $directPaid = (float) ClientPayment::where('client_id', $client->id)->whereNull('deal_id')->sum('amount');
             $totalPaidWithDirect = $totalPaid + $directPaid;
@@ -669,20 +718,18 @@ class FinanceController extends Controller
 
         $validated['created_by'] = Auth::id();
 
-        $payment = DB::transaction(function () use ($validated, $user) {
-            $payment = ClientPayment::create($validated);
-
-            // Update deal paid amount
-            $deal = Deal::find($validated['deal_id']);
-            if ($deal) {
-                $deal->increment('paid_amount', $validated['amount']);
-                if ($deal->status === 'pending') {
-                    $deal->update(['status' => 'active']);
-                }
+        $paymentResult = DB::transaction(function () use ($validated, $user) {
+            // Lock deal row and verify client ownership
+            $deal = Deal::where('id', $validated['deal_id'])->lockForUpdate()->first();
+            if ($deal && $deal->client_id && (int) $deal->client_id !== (int) $validated['client_id']) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'العميل المحدد لا يطابق عميل الصفقة'
+                ], 422);
             }
 
-            // Also record in primary ledger for income tracking
-            LedgerEntry::create([
+            // Record in primary ledger first so we can link ledger_entry_id on ClientPayment
+            $ledgerEntry = LedgerEntry::create([
                 'date' => $validated['payment_date'],
                 'type' => 'income',
                 'deal_id' => $deal ? $deal->id : null,
@@ -693,6 +740,18 @@ class FinanceController extends Controller
                 'description' => 'دفعة جزئية للعقد/الصفقة: ' . ($deal ? $deal->title : '') . (!empty($validated['notes']) ? ' - ' . $validated['notes'] : ''),
                 'created_by' => Auth::id()
             ]);
+
+            $payment = ClientPayment::create(array_merge($validated, [
+                'ledger_entry_id' => $ledgerEntry->id,
+            ]));
+
+            // Update deal paid amount
+            if ($deal) {
+                $deal->increment('paid_amount', $validated['amount']);
+                if ($deal->status === 'pending') {
+                    $deal->update(['status' => 'active']);
+                }
+            }
 
             // Record Activity in Deal History
             try {
@@ -737,10 +796,14 @@ class FinanceController extends Controller
             return $payment;
         });
 
+        if ($paymentResult instanceof \Illuminate\Http\JsonResponse) {
+            return $paymentResult;
+        }
+
         return response()->json([
             'status' => 'success',
             'message' => 'تم تسجيل الدفعة وتحديث رصيد العميل بنجاح',
-            'data' => $payment->load(['deal', 'client'])
+            'data' => $paymentResult->load(['deal', 'client'])
         ], 201);
     }
 
@@ -759,80 +822,107 @@ class FinanceController extends Controller
             'notes' => 'nullable|string'
         ]);
 
-        $custody = CustodyAccount::create([
-            'employee_id' => $validated['employee_id'],
-            'issued_amount' => $validated['issued_amount'],
-            'returned_amount' => 0,
-            'spent_amount' => $validated['issued_amount'],
-            'status' => 'open',
-            'notes' => $validated['notes'] ?? null,
-            'created_by' => Auth::id()
-        ]);
+        $custody = DB::transaction(function () use ($validated) {
+            $custody = CustodyAccount::create([
+                'employee_id' => $validated['employee_id'],
+                'issued_amount' => $validated['issued_amount'],
+                'returned_amount' => 0,
+                'spent_amount' => $validated['issued_amount'],
+                'status' => 'open',
+                'notes' => $validated['notes'] ?? null,
+                'created_by' => Auth::id()
+            ]);
 
-        // Record in ledger as custody_issued
-        LedgerEntry::create([
-            'date' => now()->toDateString(),
-            'type' => 'custody_issued',
-            'employee_id' => $validated['employee_id'],
-            'amount' => $validated['issued_amount'],
-            'payment_method' => 'cash',
-            'description' => 'تسليم عهدة للموظف: ' . $custody->employee?->name,
-            'created_by' => Auth::id()
-        ]);
+            // Record in ledger as custody_issued
+            LedgerEntry::create([
+                'date' => now()->toDateString(),
+                'type' => 'custody_issued',
+                'employee_id' => $validated['employee_id'],
+                'amount' => $validated['issued_amount'],
+                'payment_method' => 'cash',
+                'description' => 'تسليم عهدة للموظف: ' . $custody->employee?->name,
+                'created_by' => Auth::id()
+            ]);
+
+            return $custody;
+        });
 
         return response()->json(['status' => 'success', 'data' => $custody], 201);
     }
 
     public function returnCustody(Request $request, $id)
     {
-        $custody = CustodyAccount::findOrFail($id);
         $validated = $request->validate([
             'returned_amount' => 'required|numeric|min:0',
             'spent_category_id' => 'nullable|exists:finance_categories,id',
             'notes' => 'nullable|string'
         ]);
 
-        $returned = (float) $validated['returned_amount'];
-        $issued = (float) $custody->issued_amount;
-        $spent = max(0, $issued - $returned);
+        $result = DB::transaction(function () use ($id, $validated) {
+            $custody = CustodyAccount::where('id', $id)->lockForUpdate()->firstOrFail();
 
-        $custody->update([
-            'returned_amount' => $returned,
-            'spent_amount' => $spent,
-            'status' => 'settled',
-            'notes' => !empty($validated['notes']) ? $custody->notes . ' | ' . $validated['notes'] : $custody->notes
+            if ($custody->status === 'settled') {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'تمت تسوية هذه العهدة مسبقاً ولا يمكن تسويتها مرة أخرى'
+                ], 422);
+            }
 
-        ]);
+            $returned = (float) $validated['returned_amount'];
+            $issued = (float) $custody->issued_amount;
 
-        // Log returned custody as income/incoming custody
-        if ($returned > 0) {
-            LedgerEntry::create([
-                'date' => now()->toDateString(),
-                'type' => 'custody_returned',
-                'employee_id' => $custody->employee_id,
-                'amount' => $returned,
-                'payment_method' => 'cash',
-                'description' => 'استلام المتبقي من العهدة من الموظف: ' . $custody->employee?->name,
-                'created_by' => Auth::id()
+            if ($returned > $issued) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'المبلغ المرتجع لا يمكن أن يتجاوز قيمة العهدة المصروفة'
+                ], 422);
+            }
+
+            $spent = max(0, $issued - $returned);
+
+            $custody->update([
+                'returned_amount' => $returned,
+                'spent_amount' => $spent,
+                'status' => 'settled',
+                'notes' => !empty($validated['notes']) ? $custody->notes . ' | ' . $validated['notes'] : $custody->notes
             ]);
+
+            // Log returned custody as income/incoming custody
+            if ($returned > 0) {
+                LedgerEntry::create([
+                    'date' => now()->toDateString(),
+                    'type' => 'custody_returned',
+                    'employee_id' => $custody->employee_id,
+                    'amount' => $returned,
+                    'payment_method' => 'cash',
+                    'description' => 'استلام المتبقي من العهدة من الموظف: ' . $custody->employee?->name,
+                    'created_by' => Auth::id()
+                ]);
+            }
+
+            // Log net spent amount as expense
+            if ($spent > 0) {
+                $notesSuffix = !empty($validated['notes']) ? ' | البيان والملاحظات: ' . $validated['notes'] : '';
+                LedgerEntry::create([
+                    'date' => now()->toDateString(),
+                    'type' => 'expense',
+                    'category_id' => $validated['spent_category_id'] ?? null,
+                    'employee_id' => $custody->employee_id,
+                    'amount' => $spent,
+                    'payment_method' => 'cash',
+                    'description' => 'مصروف العهدة الفعلي للموظف: ' . $custody->employee?->name . $notesSuffix,
+                    'created_by' => Auth::id()
+                ]);
+            }
+
+            return $custody;
+        });
+
+        if ($result instanceof \Illuminate\Http\JsonResponse) {
+            return $result;
         }
 
-        // Log net spent amount as expense
-        if ($spent > 0) {
-            $notesSuffix = !empty($validated['notes']) ? ' | البيان والملاحظات: ' . $validated['notes'] : '';
-            LedgerEntry::create([
-                'date' => now()->toDateString(),
-                'type' => 'expense',
-                'category_id' => $validated['spent_category_id'] ?? null,
-                'employee_id' => $custody->employee_id,
-                'amount' => $spent,
-                'payment_method' => 'cash',
-                'description' => 'مصروف العهدة الفعلي للموظف: ' . $custody->employee?->name . $notesSuffix,
-                'created_by' => Auth::id()
-            ]);
-        }
-
-        return response()->json(['status' => 'success', 'message' => 'تم تسوية العهدة بنجاح', 'data' => $custody]);
+        return response()->json(['status' => 'success', 'message' => 'تم تسوية العهدة بنجاح', 'data' => $result]);
     }
 
     // --- Partner Profit Split Report ---
@@ -939,6 +1029,7 @@ class FinanceController extends Controller
     // --- Partners & Capital Management ---
     private function recalculatePartnerPercentages(): void
     {
+        Partner::where('is_active', false)->update(['partnership_percentage' => 0]);
         $partners = Partner::where('is_active', true)->get();
         $totalCapital = (float) $partners->sum('paid_amount');
 
@@ -1107,13 +1198,16 @@ class FinanceController extends Controller
                 }
             }
 
-            // Advances, Deductions, Bonuses from ledger
+            // Advances, Deductions, Bonuses from ledger (scoped to requested month/year if no explicit date range)
             $lQuery = LedgerEntry::where('employee_id', $employee->id);
             if ($fromDate) {
                 $lQuery->whereDate('date', '>=', $fromDate);
             }
             if ($toDate) {
                 $lQuery->whereDate('date', '<=', $toDate);
+            }
+            if (!$fromDate && !$toDate) {
+                $lQuery->whereYear('date', (int) $year)->whereMonth('date', (int) $month);
             }
 
             $advances = (clone $lQuery)->where('type', 'expense')->where(function($q) {
@@ -1152,7 +1246,7 @@ class FinanceController extends Controller
             $actualWorkingDays = $payrollRecord ? (int) $payrollRecord->actual_working_days : 30;
             $proratedSalary = round(($baseSalary / 30) * $actualWorkingDays, 2);
 
-            $netPayable = max(0, $proratedSalary + $taskEarnings + $commissionEarnings - $advances - $deductions + $bonuses);
+            $netPayable = max(0, $proratedSalary + $taskEarnings + $commissionEarnings - $advances - $deductions + $bonuses - $salariesPaid);
 
             // Detailed ledger entries for this employee
             $employeeLedgerEntries = (clone $lQuery)->with(['category', 'creator', 'department'])->latest('date')->get();

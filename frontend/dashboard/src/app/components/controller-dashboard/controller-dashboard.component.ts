@@ -303,20 +303,26 @@ export class ControllerDashboardComponent implements OnInit {
       this.loadDataForTab(targetTab);
     });
 
-    let token = localStorage.getItem('mediaglow_client_token');
-    let userStr = localStorage.getItem('mediaglow_user');
+    const token =
+      localStorage.getItem('mediaglow_client_token') ||
+      localStorage.getItem('mediaglow_token') ||
+      sessionStorage.getItem('mediaglow_client_token') ||
+      sessionStorage.getItem('mediaglow_token');
+    const userStr = localStorage.getItem('mediaglow_user') || sessionStorage.getItem('mediaglow_user');
     let user: any = null;
 
-    if (!token) {
-      token = 'demo_super_admin_token';
-      user = { name: 'Media Glow Super Admin', role: 'super_admin', email: 'admin@mediaglow.com' };
-      localStorage.setItem('mediaglow_client_token', token);
-      localStorage.setItem('mediaglow_user', JSON.stringify(user));
-    } else {
-      try {
-        user = userStr ? JSON.parse(userStr) : null;
-      } catch (e) {}
+    if (!token || token.startsWith('demo_') || !userStr) {
+      this.logout();
+      return;
     }
+
+    try {
+      user = JSON.parse(userStr);
+    } catch {
+      this.logout();
+      return;
+    }
+
     this.currentUser = user;
 
     this.loadOverviewData();
@@ -1467,15 +1473,27 @@ export class ControllerDashboardComponent implements OnInit {
   }
 
   logout() {
+    this.apiService.logout().subscribe({ next: () => {}, error: () => {} });
     localStorage.removeItem('mediaglow_client_token');
+    localStorage.removeItem('mediaglow_token');
+    localStorage.removeItem('mediaglow_user');
+    sessionStorage.removeItem('mediaglow_client_token');
+    sessionStorage.removeItem('mediaglow_token');
+    sessionStorage.removeItem('mediaglow_user');
     this.router.navigate(['/login']);
   }
 
   toggleTheme() {
-    this.isLightMode = false;
-    document.documentElement.classList.remove('light-theme');
-    document.body.classList.remove('light-theme');
-    localStorage.setItem('mediaglow_theme', 'dark');
+    this.isLightMode = !this.isLightMode;
+    if (this.isLightMode) {
+      document.documentElement.classList.add('light-theme');
+      document.body.classList.add('light-theme');
+      localStorage.setItem('mediaglow_theme', 'light');
+    } else {
+      document.documentElement.classList.remove('light-theme');
+      document.body.classList.remove('light-theme');
+      localStorage.setItem('mediaglow_theme', 'dark');
+    }
   }
 }
 

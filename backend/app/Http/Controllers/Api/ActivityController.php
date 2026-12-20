@@ -16,23 +16,24 @@ class ActivityController extends Controller
 {
     $user = auth()->user();
 
-    // 1. الأدمن (أحمد) - يرى كل شيء
-    if ($user->role === 'admin') {
+    // 1. السوبر أدمن والأدمن - يرون كل شيء
+    if (in_array(strtolower($user->role ?? ''), ['super_admin', 'admin'], true) || $user->isSuperAdmin()) {
         return response()->json(
             Activity::with('causer')->latest()->paginate(15)
         );
     }
 
-    // 2. مدير القسم - تعديل الفلتر ليكون أكثر مرونة
-    if ($user->role === 'manager') {
+    // 2. مدير القسم - مقيّد بمهام قسمه فقط
+    if (in_array(strtolower($user->role ?? ''), ['manager', 'department_manager'], true)) {
+        if (!$user->department_id) {
+            return response()->json(['data' => [], 'total' => 0]);
+        }
+
         return response()->json(
             Activity::with('causer')
                 ->where('subject_type', 'App\Models\Task')
                 ->whereHasMorph('subject', [\App\Models\Task::class], function ($query) use ($user) {
-                    // لو المدير ملوش قسم، ممكن نخليه يشوف المهام اللي ملهاش قسم برضه (اختياري)
-                    if ($user->department_id) {
-                        $query->where('department_id', $user->department_id);
-                    }
+                    $query->where('department_id', $user->department_id);
                 })
                 ->latest()
                 ->paginate(15)

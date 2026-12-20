@@ -18,8 +18,9 @@ class NotificationController extends Controller
             $query->whereNotIn('type', ['assignment', 'internal_assignment', 'status_change']);
         }
 
+        $perPage = min(max((int) $request->get('per_page', 20), 1), 100);
         $notifications = $query->orderBy('created_at', 'desc')
-            ->paginate($request->get('per_page', 20));
+            ->paginate($perPage);
 
         $unreadCount = (clone $query)->where('is_read', false)->count();
 

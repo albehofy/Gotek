@@ -924,7 +924,7 @@ export class DealsManagementComponent implements OnInit {
   }
 
   isClient(): boolean {
-    const userStr = localStorage.getItem('user');
+    const userStr = localStorage.getItem('mediaglow_user') || sessionStorage.getItem('mediaglow_user');
     if (!userStr) return false;
     try {
       const user = JSON.parse(userStr);
@@ -1163,7 +1163,7 @@ export class DealsManagementComponent implements OnInit {
 
   ngOnInit(): void {
     try {
-      const uStr = localStorage.getItem('mediaglow_user');
+      const uStr = localStorage.getItem('mediaglow_user') || sessionStorage.getItem('mediaglow_user');
       if (uStr) this.currentUser = JSON.parse(uStr);
     } catch(e){}
     this.initForms();

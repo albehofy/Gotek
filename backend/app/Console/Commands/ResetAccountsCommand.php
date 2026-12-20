@@ -13,14 +13,18 @@ class ResetAccountsCommand extends Command
 {
     protected $signature = 'crm:reset-accounts 
                             {--email= : The email of the super admin account to keep}
-                            {--password=Devoryx2026## : The new password for the super admin}
+                            {--password= : The new password for the super admin (prompted if omitted)}
                             {--force : Bypass confirmation prompt}';
 
-    protected $description = 'Delete all user accounts except one Super Admin account and update its password to Devoryx2026##';
+    protected $description = 'Delete all user accounts except one Super Admin account and update its password';
 
     public function handle(): int
     {
-        $password = $this->option('password') ?: 'Devoryx2026##';
+        $password = $this->option('password') ?: $this->secret('Enter new Super Admin password (min 8 chars)');
+        if (empty($password) || strlen($password) < 8) {
+            $this->error('A strong password (at least 8 characters) is required.');
+            return 1;
+        }
         $email = $this->option('email');
 
         // Locate the super admin to keep

@@ -3176,7 +3176,7 @@ export class ClientDetailComponent implements OnInit {
   }
 
   isClient(): boolean {
-    const userStr = localStorage.getItem('mediaglow_user');
+    const userStr = localStorage.getItem('mediaglow_user') || sessionStorage.getItem('mediaglow_user');
     if (!userStr) return false;
     try {
       const user = JSON.parse(userStr);
@@ -3187,7 +3187,7 @@ export class ClientDetailComponent implements OnInit {
   }
 
   isSuperAdmin(): boolean {
-    const userStr = localStorage.getItem('mediaglow_user');
+    const userStr = localStorage.getItem('mediaglow_user') || sessionStorage.getItem('mediaglow_user');
     if (!userStr) return false;
     try {
       const user = JSON.parse(userStr);
@@ -3198,7 +3198,7 @@ export class ClientDetailComponent implements OnInit {
   }
 
   isAdminOnly(): boolean {
-    const userStr = localStorage.getItem('mediaglow_user');
+    const userStr = localStorage.getItem('mediaglow_user') || sessionStorage.getItem('mediaglow_user');
     if (!userStr) return false;
     try {
       const user = JSON.parse(userStr);

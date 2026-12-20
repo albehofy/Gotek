@@ -263,23 +263,22 @@ export class ControllerDashboardComponent implements OnInit {
 
   ngOnInit() {
     // Check auth & role authorization (admin or dashboard_controller roles only)
-    const token = localStorage.getItem('mediaglow_client_token');
-    const userStr = localStorage.getItem('mediaglow_user');
+    const token =
+      localStorage.getItem('mediaglow_client_token') ||
+      localStorage.getItem('mediaglow_token') ||
+      sessionStorage.getItem('mediaglow_client_token') ||
+      sessionStorage.getItem('mediaglow_token');
+    const userStr = localStorage.getItem('mediaglow_user') || sessionStorage.getItem('mediaglow_user');
     let user: any = null;
     try {
       user = userStr ? JSON.parse(userStr) : null;
-    } catch (e) {}
+    } catch {}
 
-    const allowedRoles = ['admin', 'Administrator', 'manager', 'department_manager', 'task_generator', 'dashboard_controller'];
-    if (!token || !user || !allowedRoles.includes(user.role)) {
-      // Clear token & user info and redirect to login
-      localStorage.removeItem('mediaglow_client_token');
-      localStorage.removeItem('mediaglow_user');
-      this.router.navigate(['/login']);
+    const allowedRoles = ['super_admin', 'admin', 'Administrator', 'manager', 'department_manager', 'task_generator', 'dashboard_controller'];
+    if (!token || token.startsWith('demo_') || !user || !allowedRoles.includes(user.role)) {
+      this.logout();
     } else {
       this.initForms();
-      
-      // Admin Loaders - Only load initial Overview metrics & charts on startup
       this.loadOverviewData();
     }
   }
@@ -1313,7 +1312,13 @@ export class ControllerDashboardComponent implements OnInit {
   }
 
   logout() {
+    this.apiService.logout().subscribe({ next: () => {}, error: () => {} });
     localStorage.removeItem('mediaglow_client_token');
+    localStorage.removeItem('mediaglow_token');
+    localStorage.removeItem('mediaglow_user');
+    sessionStorage.removeItem('mediaglow_client_token');
+    sessionStorage.removeItem('mediaglow_token');
+    sessionStorage.removeItem('mediaglow_user');
     this.router.navigate(['/login']);
   }
 }

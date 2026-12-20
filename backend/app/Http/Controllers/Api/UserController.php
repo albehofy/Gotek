@@ -113,8 +113,11 @@ class UserController extends Controller
         }
 
         if ($request->has('per_page') || $request->has('page')) {
-            $perPage = (int) $request->input('per_page', 15);
+            $perPage = min(max((int) $request->input('per_page', 15), 1), 100);
             $paginatedUsers = $query->latest()->paginate($perPage);
+            if ($user && strtolower($user->role ?? '') === 'employee') {
+                $paginatedUsers->getCollection()->makeHidden(['base_salary', 'commission_rate', 'opening_balance', 'payment_type']);
+            }
 
             return response()->json([
                 'status' => 'success',
@@ -123,6 +126,9 @@ class UserController extends Controller
         }
 
         $users = $query->latest()->get();
+        if ($user && strtolower($user->role ?? '') === 'employee') {
+            $users->makeHidden(['base_salary', 'commission_rate', 'opening_balance', 'payment_type']);
+        }
 
         return response()->json([
             'status' => 'success',
@@ -134,6 +140,10 @@ class UserController extends Controller
     {
         $currentUser = Auth::user();
         $user = User::with(['department', 'roleModel', 'roles'])->findOrFail($id);
+
+        if ($currentUser && in_array(strtolower($currentUser->role), ['client', 'employee'], true) && (int) $currentUser->id !== (int) $user->id) {
+            return response()->json(['message' => 'غير مصرح لك بالاطلاع على بيانات هذا المستخدم'], 403);
+        }
 
         if ($currentUser && in_array($currentUser->role, ['department_manager', 'Department Manager']) && in_array(strtolower($user->role), ['client'])) {
             return response()->json(['message' => 'غير مصرح لمدير القسم بالاطلاع على تفاصيل أو حساب العميل'], 403);
@@ -147,8 +157,12 @@ class UserController extends Controller
 
     public function team()
     {
-        $founders = User::with('department')->whereIn('role', ['super_admin', 'admin', 'manager'])->where('is_hold', false)->get()->makeHidden(['base_salary', 'commission_rate', 'payment_type']);
-        $team = User::with('department')->whereIn('role', ['employee', 'department_manager'])->where('is_hold', false)->get()->makeHidden(['base_salary', 'commission_rate', 'payment_type']);
+        $hiddenFields = [
+            'email', 'phone', 'opening_balance', 'is_vip', 'client_category', 'client_code',
+            'base_salary', 'commission_rate', 'payment_type', 'role_id', 'is_hold',
+        ];
+        $founders = User::with('department')->whereIn('role', ['super_admin', 'admin', 'manager'])->where('is_hold', false)->get()->makeHidden($hiddenFields);
+        $team = User::with('department')->whereIn('role', ['employee', 'department_manager'])->where('is_hold', false)->get()->makeHidden($hiddenFields);
 
         return response()->json([
             'status' => 'success',
@@ -161,19 +175,25 @@ class UserController extends Controller
 
     private function getRoleRank(?string $role): int
     {
-        return match (strtolower(trim($role ?? ''))) {
+        $normalized = strtolower(preg_replace('/[\s\-]+/', '_', trim($role ?? '')));
+        return match ($normalized) {
             'super_admin' => 100,
             'admin' => 80,
             'department_manager' => 60,
             'account_manager' => 50,
             'employee' => 30,
             'client' => 10,
-            default => 20,
+            default => 70,
         };
     }
 
     public function store(Request $request)
     {
+        $authUser = Auth::user();
+        if (!$authUser || !in_array(strtolower($authUser->role), ['super_admin', 'admin', 'department_manager', 'account_manager'], true)) {
+            return response()->json(['message' => 'غير مصرح لك بإنشاء حسابات مستخدمين'], 403);
+        }
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
@@ -267,7 +287,32 @@ class UserController extends Controller
     {
         $user = User::findOrFail($id);
         $authUser = Auth::user();
-        $authRank = $this->getRoleRank($authUser?->role);
+
+        if (!$authUser || !in_array(strtolower($authUser->role), ['super_admin', 'admin', 'department_manager', 'account_manager'], true)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'غير مصرح لك بتعديل حسابات المستخدمين.'
+            ], 403);
+        }
+
+        $authRole = strtolower(preg_replace('/[\s\-]+/', '_', trim($authUser->role ?? '')));
+        $targetRole = strtolower(preg_replace('/[\s\-]+/', '_', trim($user->role ?? '')));
+
+        if ($authRole === 'department_manager' && (!$authUser->department_id || (int) $user->department_id !== (int) $authUser->department_id || $targetRole === 'client')) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'يمكن لمدير القسم تعديل موظفي قسمه فقط.'
+            ], 403);
+        }
+
+        if ($authRole === 'account_manager' && $targetRole !== 'client') {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'يمكن لمدير الحسابات تعديل بيانات العملاء فقط.'
+            ], 403);
+        }
+
+        $authRank = $this->getRoleRank($authUser->role);
         $targetCurrentRank = $this->getRoleRank($user->role);
 
         // Non-super-admin cannot edit or modify a super-admin account
@@ -380,6 +425,10 @@ class UserController extends Controller
 
         $user->update($data);
 
+        if (!empty($data['is_hold'])) {
+            $user->tokens()->delete();
+        }
+
         // Sync roles
         if (!empty($validated['role_ids'])) {
             $user->roles()->sync($validated['role_ids']);
@@ -395,7 +444,11 @@ class UserController extends Controller
         $user = User::findOrFail($id);
         $authUser = Auth::user();
 
-        if ($user->isSuperAdmin() && (!$authUser || !$authUser->isSuperAdmin())) {
+        if (!$authUser || !in_array(strtolower($authUser->role), ['super_admin', 'admin'], true)) {
+            return response()->json(['message' => 'غير مصرح لك بتعليق أو تنشيط الحسابات'], 403);
+        }
+
+        if ($user->isSuperAdmin() && !$authUser->isSuperAdmin()) {
             return response()->json(['message' => 'غير مصرح لك بتعليق حساب السوبر أدمن (Super Admin)'], 403);
         }
 
@@ -488,6 +541,13 @@ class UserController extends Controller
             ], 403);
         }
 
+        if ($currentUser && strtolower($currentUser->role) === 'client' && (int) $currentUser->id !== (int) $id) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'غير مصرح لك بالاطلاع على ملف عميل آخر.'
+            ], 403);
+        }
+
         $client = User::with(['roleModel', 'roles'])->findOrFail($id);
 
         // Ensure client code exists
@@ -568,6 +628,24 @@ class UserController extends Controller
             ->latest()
             ->get();
 
+        // Mask internal staff PII and margins when viewer is a client
+        if ($currentUser && strtolower($currentUser->role ?? '') === 'client') {
+            foreach ($deals as $d) {
+                $d->makeHidden(['department_breakdown']);
+            }
+            foreach ($tasks as $t) {
+                $t->employee_price = 0;
+                $t->company_margin = 0;
+                if ($t->users) {
+                    foreach ($t->users as $u) {
+                        $u->name = 'مسؤول في النظام';
+                        $u->email = '';
+                        $u->makeHidden(['base_salary', 'commission_rate', 'opening_balance', 'phone']);
+                    }
+                }
+            }
+        }
+
         return response()->json([
             'status' => 'success',
             'data' => [
@@ -603,7 +681,11 @@ class UserController extends Controller
         $user = User::findOrFail($id);
         $authUser = Auth::user();
 
-        if ($user->isSuperAdmin() && (!$authUser || !$authUser->isSuperAdmin())) {
+        if (!$authUser || !in_array(strtolower(preg_replace('/[\s\-]+/', '_', trim($authUser->role ?? ''))), ['super_admin', 'admin'], true)) {
+            return response()->json(['message' => 'غير مصرح لك بتعديل قسم المستخدمين'], 403);
+        }
+
+        if ($user->isSuperAdmin() && !$authUser->isSuperAdmin()) {
             return response()->json(['message' => 'غير مصرح لك بتعديل قسم السوبر أدمن (Super Admin)'], 403);
         }
 
@@ -753,7 +835,7 @@ class UserController extends Controller
             Log::error('User deletion failed: ' . $e->getMessage());
             return response()->json([
                 'status' => 'error',
-                'message' => 'تعذر حذف المستخدم لوجود ارتباطات في النظام: ' . $e->getMessage()
+                'message' => 'تعذر حذف المستخدم لوجود ارتباطات في النظام'
             ], 422);
         }
     }

@@ -16,6 +16,7 @@ class Task extends Model
         'scope',
         'deal_id',
         'client_id',
+        'created_by',
         'department_id',
         'sub_category_id',
         'parent_id',

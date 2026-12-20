@@ -9,7 +9,7 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, RouterModule, ReactiveFormsModule, TranslatePipe],
+  imports: [CommonModule, RouterModule, ReactiveFormsModule],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css'
 })
@@ -47,11 +47,17 @@ export class LoginComponent implements OnInit {
     this.apiService.login(val.email, val.password).subscribe({
       next: (res) => {
         this.loading = false;
-        if (res && res.success) {
-          localStorage.setItem('mediaglow_client_token', res.token || 'demo_token_123');
-          if (res.user) {
-            localStorage.setItem('mediaglow_user', JSON.stringify(res.user));
-          }
+        if (res && res.success && res.token && res.user) {
+          localStorage.removeItem('mediaglow_client_token');
+          localStorage.removeItem('mediaglow_token');
+          localStorage.removeItem('mediaglow_user');
+          sessionStorage.removeItem('mediaglow_client_token');
+          sessionStorage.removeItem('mediaglow_token');
+          sessionStorage.removeItem('mediaglow_user');
+
+          const storage = val.rememberMe ? localStorage : sessionStorage;
+          storage.setItem('mediaglow_client_token', res.token);
+          storage.setItem('mediaglow_user', JSON.stringify(res.user));
           this.router.navigate(['/controller-dashboard']);
         } else {
           this.showError = true;

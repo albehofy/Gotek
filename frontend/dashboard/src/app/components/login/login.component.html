@@ -8,7 +8,7 @@
 
     <div class="visual-content">
       <!-- Top Brand Logo -->
-      <a routerLink="/" class="brand-logo">
+      <a [href]="websiteUrl" class="brand-logo">
         <div class="logo-badge">
           <img src="/assets/media-glow-icon.png" alt="Media Glow" style="width: 28px; height: 28px; object-fit: contain; display: block;" />
         </div>
@@ -146,7 +146,7 @@
       </form>
 
       <div class="form-footer-nav">
-        <a routerLink="/" class="back-home-link"><i class="fa-solid fa-house"></i> العودة للموقع الرئيسي</a>
+        <a [href]="websiteUrl" class="back-home-link"><i class="fa-solid fa-house"></i> العودة للموقع الرئيسي</a>
       </div>
 
     </div>

@@ -59,6 +59,10 @@
           <i class="fa-solid fa-circle-check"></i>
           <span>{{ translationService.currentLang() === 'ar' ? 'شكراً لاشتراكك! ستصلك رسائلنا الحصرية قريباً.' : 'Thank you for subscribing to Media Glow insights!' }}</span>
         </div>
+        <div *ngIf="newsletterError" class="newsletter-error-msg" style="margin-bottom:8px;color:#fda4af;font-size:0.85rem;display:flex;align-items:center;gap:6px;">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span>{{ translationService.currentLang() === 'ar' ? 'تعذر الاشتراك حالياً، يرجى المحاولة لاحقاً.' : 'Subscription failed, please try again later.' }}</span>
+        </div>
         <form *ngIf="!newsletterSuccess" (ngSubmit)="subscribeNewsletter()" class="newsletter-form">
           <input 
             type="email" 

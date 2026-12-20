@@ -52,11 +52,16 @@ class DealController extends Controller
         }
 
         $isEmployee = $user && $user->role === 'employee' && !$user->hasRole('super_admin') && !$user->hasRole('admin') && !$user->hasRole('department_manager');
+        if ($isEmployee) {
+            $query->whereHas('tasks.users', fn ($q) => $q->where('users.id', $user->id));
+        }
 
-        $perPage = $request->input('per_page', 15);
+        $perPage = min(max((int) $request->input('per_page', 15), 1), 100);
         $deals = $query->latest()->paginate($perPage);
 
-        $deals->getCollection()->transform(function($deal) use ($isEmployee) {
+        $isClient = $user && strtolower($user->role ?? '') === 'client';
+
+        $deals->getCollection()->transform(function($deal) use ($isEmployee, $isClient) {
             $dealTasks = $deal->tasks;
             if ($dealTasks && $dealTasks->count() > 0) {
                 $completedCount = $dealTasks->filter(function($t) {
@@ -81,6 +86,22 @@ class DealController extends Controller
                 $deal->remaining_balance = 0;
                 $deal->sales_commission_value = 0;
                 $deal->unsetRelation('payments');
+                $deal->makeHidden(['department_breakdown', 'gross_total', 'discount_amount']);
+                if ($deal->tasks) {
+                    foreach ($deal->tasks as $t) {
+                        $t->client_price = 0;
+                        $t->employee_price = 0;
+                        $t->company_margin = 0;
+                    }
+                }
+            } elseif ($isClient) {
+                $deal->makeHidden(['department_breakdown']);
+                if ($deal->tasks) {
+                    foreach ($deal->tasks as $t) {
+                        $t->employee_price = 0;
+                        $t->company_margin = 0;
+                    }
+                }
             }
 
             return $deal;
@@ -92,10 +113,17 @@ class DealController extends Controller
     public function store(Request $request)
     {
         $user = Auth::user();
-        if ($user && in_array(strtolower($user->role), ['department_manager', 'department manager', 'employee', 'client'])) {
+        $normalizedRole = strtolower(preg_replace('/[\s\-]+/', '_', trim($user->role ?? '')));
+        $canCreateDeal = $user && (
+            in_array($normalizedRole, ['super_admin', 'admin', 'account_manager', 'manager'], true)
+            || $user->hasRole('super_admin')
+            || $user->hasRole('admin')
+            || $user->hasRole('account_manager')
+        );
+        if (!$canCreateDeal) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'غير مصرح لمدير القسم أو الموظف بإنشاء صفقات أو عقود مالية. تقتصر الصلاحية على السوبر أدمن والإدارة.'
+                'message' => 'غير مصرح لك بإنشاء صفقات أو عقود مالية. تقتصر الصلاحية على السوبر أدمن والإدارة.'
             ], 403);
         }
         if ($request->has('tasks') && is_string($request->input('tasks'))) {
@@ -116,7 +144,14 @@ class DealController extends Controller
             'agreed_scope' => 'nullable|string',
             'reference_link' => 'nullable|string|max:1000',
             'deal_link' => 'nullable|string|max:1000',
-            'attachment' => 'nullable|file|max:20480',
+            'attachment' => 'nullable|file|max:20480|mimes:jpg,jpeg,png,webp,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar,mp4,mov,avi,webm,mp3,wav,psd,ai,eps',
+            'brief_file' => 'nullable|file|max:30720|mimes:jpg,jpeg,png,webp,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar,mp4,mov,avi,webm,mp3,wav,psd,ai,eps',
+            'plan_file' => 'nullable|file|max:30720|mimes:jpg,jpeg,png,webp,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar,mp4,mov,avi,webm,mp3,wav,psd,ai,eps',
+            'contract_file' => 'nullable|file|max:30720|mimes:jpg,jpeg,png,webp,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar,mp4,mov,avi,webm,mp3,wav,psd,ai,eps',
+            'documents' => 'nullable|array',
+            'documents.*' => 'file|max:30720|mimes:jpg,jpeg,png,webp,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar,mp4,mov,avi,webm,mp3,wav,psd,ai,eps',
+            'deal_files' => 'nullable|array',
+            'deal_files.*' => 'file|max:30720|mimes:jpg,jpeg,png,webp,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar,mp4,mov,avi,webm,mp3,wav,psd,ai,eps',
             'start_date' => 'nullable|date',
             'end_date' => 'nullable|date',
             'shooting_date' => 'nullable|date',
@@ -149,7 +184,7 @@ class DealController extends Controller
         ]);
 
         $dealData = $validated;
-        unset($dealData['tasks'], $dealData['attachment']);
+        unset($dealData['tasks'], $dealData['attachment'], $dealData['brief_file'], $dealData['plan_file'], $dealData['contract_file'], $dealData['documents'], $dealData['deal_files']);
         if (!empty($validated['deal_link']) && empty($dealData['reference_link'])) {
             $dealData['reference_link'] = $validated['deal_link'];
         }
@@ -180,18 +215,7 @@ class DealController extends Controller
             }
 
             if (!empty($deal->client_id)) {
-                ClientPayment::create([
-                    'deal_id' => $deal->id,
-                    'client_id' => $deal->client_id,
-                    'amount' => $paidAmount,
-                    'payment_date' => now()->toDateString(),
-                    'payment_method' => $paymentMethod,
-                    'receipt_ref' => 'DEPOSIT-' . $deal->id,
-                    'notes' => 'دفعة مقدمة / عربون عند إنشاء الصفقة: ' . $deal->title,
-                    'created_by' => Auth::id()
-                ]);
-
-                LedgerEntry::create([
+                $ledgerEntry = LedgerEntry::create([
                     'date' => now()->toDateString(),
                     'type' => 'income',
                     'deal_id' => $deal->id,
@@ -200,6 +224,18 @@ class DealController extends Controller
                     'amount' => $paidAmount,
                     'payment_method' => $paymentMethod,
                     'description' => 'عربون / دفعة مقدمة لصفقة: ' . $deal->title,
+                    'created_by' => Auth::id()
+                ]);
+
+                ClientPayment::create([
+                    'deal_id' => $deal->id,
+                    'client_id' => $deal->client_id,
+                    'ledger_entry_id' => $ledgerEntry->id,
+                    'amount' => $paidAmount,
+                    'payment_date' => now()->toDateString(),
+                    'payment_method' => $paymentMethod,
+                    'receipt_ref' => 'DEPOSIT-' . $deal->id,
+                    'notes' => 'دفعة مقدمة / عربون عند إنشاء الصفقة: ' . $deal->title,
                     'created_by' => Auth::id()
                 ]);
             }
@@ -287,9 +323,12 @@ class DealController extends Controller
                     'created_by' => Auth::id()
                 ]);
 
-                // Handle file upload for executive task if provided
+                // Handle file upload for executive task if provided (validated)
                 $taskFileKey = "task_file_{$idx}";
                 if ($request->hasFile($taskFileKey)) {
+                    $request->validate([
+                        $taskFileKey => 'file|max:20480|mimes:jpg,jpeg,png,webp,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar,mp4,mov,avi,webm,mp3,wav,psd,ai,eps',
+                    ]);
                     $tFile = $request->file($taskFileKey);
                     $path = $tFile->store('tasks', 'public');
                     \App\Models\TaskAttachment::create([
@@ -387,8 +426,16 @@ class DealController extends Controller
             return response()->json(['message' => 'غير مسموح لك بعرض هذه الصفقة'], 403);
         }
 
+        if ($user->role === 'sales' && (int) $deal->sales_person_id !== (int) $user->id) {
+            return response()->json(['message' => 'غير مسموح لك بعرض هذه الصفقة'], 403);
+        }
+
         $isEmployee = $user && $user->role === 'employee' && !$user->hasRole('super_admin') && !$user->hasRole('admin') && !$user->hasRole('department_manager');
         if ($isEmployee) {
+            $assignedToDeal = $deal->tasks->contains(fn ($t) => $t->users->contains('id', $user->id));
+            if (!$assignedToDeal) {
+                return response()->json(['message' => 'غير مسموح لك بعرض صفقة لا توجد لك مهام بها'], 403);
+            }
             $deal->total_price = 0;
             $deal->paid_amount = 0;
             $deal->calculated_total = 0;
@@ -396,6 +443,34 @@ class DealController extends Controller
             $deal->remaining_balance = 0;
             $deal->sales_commission_value = 0;
             $deal->unsetRelation('payments');
+            $deal->makeHidden(['department_breakdown', 'gross_total', 'discount_amount']);
+            foreach ($deal->tasks as $t) {
+                $t->client_price = 0;
+                $t->employee_price = 0;
+                $t->company_margin = 0;
+            }
+        } elseif ($user && $user->role === 'client') {
+            $deal->makeHidden(['department_breakdown']);
+            foreach ($deal->tasks as $t) {
+                $t->employee_price = 0;
+                $t->company_margin = 0;
+                if ($t->users) {
+                    foreach ($t->users as $u) {
+                        $u->name = 'مسؤول في النظام';
+                        $u->email = '';
+                    }
+                }
+                if ($t->notes) {
+                    $visibleNotes = $t->notes->filter(fn ($n) => $n->visible_to_client !== false)->values();
+                    foreach ($visibleNotes as $n) {
+                        if ($n->user) {
+                            $n->user->name = ($n->user->role === 'client') ? 'العميل' : 'مسؤول';
+                            $n->user->email = '';
+                        }
+                    }
+                    $t->setRelation('notes', $visibleNotes);
+                }
+            }
         }
 
         return response()->json($deal);
@@ -431,7 +506,14 @@ class DealController extends Controller
             'agreed_scope' => 'nullable|string',
             'reference_link' => 'nullable|string|max:1000',
             'deal_link' => 'nullable|string|max:1000',
-            'attachment' => 'nullable|file|max:20480',
+            'attachment' => 'nullable|file|max:20480|mimes:jpg,jpeg,png,webp,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar,mp4,mov,avi,webm,mp3,wav,psd,ai,eps',
+            'brief_file' => 'nullable|file|max:30720|mimes:jpg,jpeg,png,webp,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar,mp4,mov,avi,webm,mp3,wav,psd,ai,eps',
+            'plan_file' => 'nullable|file|max:30720|mimes:jpg,jpeg,png,webp,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar,mp4,mov,avi,webm,mp3,wav,psd,ai,eps',
+            'contract_file' => 'nullable|file|max:30720|mimes:jpg,jpeg,png,webp,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar,mp4,mov,avi,webm,mp3,wav,psd,ai,eps',
+            'documents' => 'nullable|array',
+            'documents.*' => 'file|max:30720|mimes:jpg,jpeg,png,webp,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar,mp4,mov,avi,webm,mp3,wav,psd,ai,eps',
+            'deal_files' => 'nullable|array',
+            'deal_files.*' => 'file|max:30720|mimes:jpg,jpeg,png,webp,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar,mp4,mov,avi,webm,mp3,wav,psd,ai,eps',
             'start_date' => 'nullable|date',
             'end_date' => 'nullable|date',
             'shooting_date' => 'nullable|date',
@@ -833,9 +915,12 @@ class DealController extends Controller
                         );
                     }
 
-                    // Check for file attachment for this task row
+                    // Check for file attachment for this task row (validated)
                     $taskFileKey = "task_file_{$idx}";
                     if (isset($targetTaskObj) && $request->hasFile($taskFileKey)) {
+                        $request->validate([
+                            $taskFileKey => 'file|max:20480|mimes:jpg,jpeg,png,webp,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar,mp4,mov,avi,webm,mp3,wav,psd,ai,eps',
+                        ]);
                         $tFile = $request->file($taskFileKey);
                         $path = $tFile->store('tasks', 'public');
                         \App\Models\TaskAttachment::create([
@@ -948,6 +1033,14 @@ class DealController extends Controller
                 LedgerEntry::where('deal_id', $deal->id)->update(['deal_id' => null]);
             }
 
+            // Delete deal physical attachments & rows
+            foreach ($deal->attachments as $att) {
+                if ($att->file_path && Storage::disk('public')->exists($att->file_path)) {
+                    Storage::disk('public')->delete($att->file_path);
+                }
+                $att->delete();
+            }
+
             // Delete associated subtasks first, then tasks
             $taskIds = Task::where('deal_id', $deal->id)->pluck('id');
             if ($taskIds->isNotEmpty()) {
@@ -967,7 +1060,7 @@ class DealController extends Controller
             Log::error('Deal destroy failed: ' . $e->getMessage(), ['exception' => $e]);
             return response()->json([
                 'status' => 'error',
-                'message' => 'تعذر حذف الصفقة: ' . $e->getMessage()
+                'message' => 'تعذر حذف الصفقة، يرجى مراجعة البيانات المرتبطة بها'
             ], 422);
         }
     }
@@ -983,8 +1076,11 @@ class DealController extends Controller
         if ($user->role === 'client' && $deal->client_id !== $user->id) {
             return response()->json(['message' => 'غير مصرح لك بعرض هذه الصفقة'], 403);
         }
-        if (in_array($user->role, ['department_manager', 'Department Manager'])) {
-            return response()->json(['message' => 'غير مصرح لمدير القسم بالاطلاع على تفاصيل الصفقات'], 403);
+        if (in_array(strtolower(preg_replace('/[\s\-]+/', '_', trim($user->role ?? ''))), ['department_manager', 'employee'], true)) {
+            return response()->json(['message' => 'غير مصرح لك بالاطلاع على سجل الصفقات المالي'], 403);
+        }
+        if (strtolower($user->role ?? '') === 'sales' && (int) $deal->sales_person_id !== (int) $user->id) {
+            return response()->json(['message' => 'غير مصرح لك بعرض سجل هذه الصفقة'], 403);
         }
 
         $activities = DB::table('activity_log')
@@ -1135,7 +1231,7 @@ class DealController extends Controller
         }
 
         $request->validate([
-            'file' => 'required|file|max:30720',
+            'file' => 'required|file|max:30720|mimes:jpg,jpeg,png,webp,gif,pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,zip,rar,mp4,mov,avi,webm,mp3,wav,psd,ai,eps',
             'category' => 'nullable|string|in:brief,plan,contract,document',
             'description' => 'nullable|string|max:255'
         ]);

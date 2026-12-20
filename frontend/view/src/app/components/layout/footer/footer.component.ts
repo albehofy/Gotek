@@ -9,7 +9,7 @@ import { TranslationService } from '../../../services/translation.service';
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, TranslatePipe],
+  imports: [CommonModule, RouterModule, FormsModule],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.css'
 })
@@ -20,6 +20,7 @@ export class FooterComponent implements OnInit {
   currentYear = new Date().getFullYear();
   newsletterEmail = '';
   newsletterSuccess = false;
+  newsletterError = false;
   newsletterLoading = false;
 
   ngOnInit() {
@@ -36,24 +37,27 @@ export class FooterComponent implements OnInit {
   subscribeNewsletter() {
     if (!this.newsletterEmail || !this.newsletterEmail.includes('@')) return;
     this.newsletterLoading = true;
-    
-    // Call newsletter endpoint or store gracefully
+    this.newsletterError = false;
+
     this.apiService.submitContact({
       name: 'Newsletter Subscriber',
+      phone: '0000000000',
       email: this.newsletterEmail,
       service: 'newsletter',
       details: 'Subscribed to Media Glow VIP Cinema & Marketing newsletter'
     }).subscribe({
-      next: () => {
-        this.newsletterSuccess = true;
+      next: (res: any) => {
         this.newsletterLoading = false;
-        this.newsletterEmail = '';
+        if (res && res.success === false) {
+          this.newsletterError = true;
+        } else {
+          this.newsletterSuccess = true;
+          this.newsletterEmail = '';
+        }
       },
       error: () => {
-        // Still give feedback so user experience is smooth
-        this.newsletterSuccess = true;
         this.newsletterLoading = false;
-        this.newsletterEmail = '';
+        this.newsletterError = true;
       }
     });
   }
